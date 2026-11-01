@@ -15,7 +15,7 @@ const contactLinks = [
     href: `mailto:${siteConfig.email}`,
     icon: (
       <svg
-        className="size-3.5 text-slate-400 transition-colors group-hover:text-primary"
+        className="size-3.5 text-muted-foreground transition-colors group-hover:text-primary"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.8"
@@ -35,7 +35,7 @@ const contactLinks = [
     href: "https://github.com/meghrazchi",
     icon: (
       <svg
-        className="size-3.5 fill-current text-slate-400 transition-colors group-hover:text-primary"
+        className="size-3.5 fill-current text-muted-foreground transition-colors group-hover:text-primary"
         viewBox="0 0 24 24"
         aria-hidden="true"
       >
@@ -52,7 +52,7 @@ const contactLinks = [
     href: "https://www.linkedin.com/in/behzad-meghrazchi/",
     icon: (
       <svg
-        className="size-3.5 fill-current text-slate-400 transition-colors group-hover:text-primary"
+        className="size-3.5 fill-current text-muted-foreground transition-colors group-hover:text-primary"
         viewBox="0 0 24 24"
         aria-hidden="true"
       >
@@ -97,6 +97,7 @@ export function SiteFooter() {
               <a
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded bg-primary px-6 py-2.5 font-mono text-sm font-bold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 sm:w-auto"
                 href={`mailto:${siteConfig.email}`}
+                aria-label={`Email ${siteConfig.name}`}
               >
                 <svg
                   className="size-4"
@@ -117,6 +118,7 @@ export function SiteFooter() {
               <Link
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded border border-border bg-surface-lowest px-5 py-2.5 font-mono text-sm font-semibold text-foreground shadow-sm transition-colors hover:border-primary hover:bg-surface-high sm:w-auto"
                 href="/#experience"
+                aria-label="View experience and download resume"
               >
                 <svg
                   className="size-4 text-muted-foreground"
@@ -166,7 +168,7 @@ export function SiteFooter() {
                     {link.label}
                   </Link>
                   {i < navLinks.length - 1 && (
-                    <span className="text-border/60" aria-hidden="true">
+                    <span className="text-muted-foreground" aria-hidden="true">
                       /
                     </span>
                   )}

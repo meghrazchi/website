@@ -25,12 +25,12 @@ function CodeWindow() {
 
   return (
     <article className="flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden rounded-xl border border-border bg-surface-lowest shadow-lg ring-1 ring-border/20 lg:min-h-0">
-      <div className="flex items-center justify-between border-b border-border/50 bg-surface/90 backdrop-blur-sm px-4 py-3.5">
+      <div className="flex items-center justify-between border-b border-border/50 bg-surface px-4 py-3.5">
         <h2
           id="about-title"
-          className="font-mono text-xs font-medium tracking-tight text-muted-foreground"
+          className="font-mono text-xs font-medium tracking-tight text-foreground"
         >
-          <span className="text-muted-foreground/50">~/profile/</span>
+          <span className="text-muted-foreground">~/profile/</span>
           identity.json
         </h2>
         <TerminalDots />
@@ -42,23 +42,23 @@ function CodeWindow() {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 bg-surface p-4 px-4 font-mono text-[11px] text-muted-foreground select-none">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-semibold text-emerald-600 dark:text-emerald-400">❯</span>
+          <span className="font-semibold text-emerald-800 dark:text-emerald-400">❯</span>
           <span className="text-muted-foreground">jq</span>
-          <span className="font-medium text-amber-600 dark:text-amber-300">{terminalBar.filter}</span>
+          <span className="font-medium text-amber-800 dark:text-amber-300">{terminalBar.filter}</span>
           <span className="text-muted-foreground">{terminalBar.file}</span>
           <span
             className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-primary"
-            aria-hidden
+            aria-hidden="true"
           />
         </div>
         <div className="hidden items-center gap-3 sm:flex">
           <span className="text-muted-foreground">UTF-8</span>
-          <span className="text-muted-foreground/50">•</span>
+          <span className="text-muted-foreground" aria-hidden="true">•</span>
           <span className="text-primary">JSON</span>
-          <span className="text-muted-foreground/50">•</span>
-          <span className="text-emerald-600 dark:text-emerald-400">git:(main) ✔</span>
-          <span className="text-muted-foreground/50">•</span>
-          <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+          <span className="text-muted-foreground" aria-hidden="true">•</span>
+          <span className="text-emerald-800 dark:text-emerald-400">git:(main) ✔</span>
+          <span className="text-muted-foreground" aria-hidden="true">•</span>
+          <span className="rounded border border-primary/30 bg-surface-high px-1.5 py-0.5 text-[10px] font-semibold text-primary">
             200 OK
           </span>
         </div>
@@ -73,10 +73,10 @@ function PhilosophyPanel() {
       <h3 className="mb-3 font-display text-3xl font-bold tracking-tight text-primary-soft-foreground lg:text-[32px]">
         {siteCopy.profile.philosophyTitle}
       </h3>
-      <p className="mb-5 text-[17px] font-medium leading-snug tracking-tight text-primary-soft-foreground/95">
+      <p className="mb-5 text-[17px] font-medium leading-snug tracking-tight text-primary-soft-foreground">
         {siteCopy.profile.philosophyTagline}
       </p>
-      <p className="text-[14.5px] font-normal leading-relaxed text-primary-soft-foreground/90">
+      <p className="text-[14.5px] font-normal leading-relaxed text-primary-soft-foreground">
         {siteCopy.profile.philosophyText}
       </p>
     </article>

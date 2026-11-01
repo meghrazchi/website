@@ -12,19 +12,21 @@
   --surface-highest: #e0e3e5;
   --primary: #004ac6;
   --primary-foreground: #ffffff;
-  --primary-soft: #2563eb;
-  --primary-soft-foreground: #eef0ff;
+  --primary-soft: #1d4ed8;
+  --primary-soft-foreground: #ffffff;
   --muted: #e0e3e5;
   --muted-foreground: #434655;
   --border: #c3c6d7;
   --code-comment: #737686;
-  --method-get: #2563eb;
-  --method-post: #d97706;
+  --method-get: #1d4ed8;
+  --method-get-foreground: #ffffff;
+  --method-post: #92400e;
+  --method-post-foreground: #ffffff;
   --metric-positive: #0053db;
-  --json-key: #0284c7;
+  --json-key: #0369a1;
   --json-string: #1e293b;
-  --json-value-highlight: #15803d;
-  --json-punct: #64748b;
+  --json-value-highlight: #166534;
+  --json-punct: #475569;
   --scrollbar-track: #f1f5f9;
   --scrollbar-thumb: #cbd5e1;
 }
@@ -46,12 +48,14 @@
   --border: #434655;
   --code-comment: #a5a8b8;
   --method-get: #78a2ff;
+  --method-get-foreground: #00174b;
   --method-post: #f5a524;
+  --method-post-foreground: #2d1300;
   --metric-positive: #b4c5ff;
   --json-key: #93c5fd;
   --json-string: #cbd5e1;
   --json-value-highlight: #86efac;
-  --json-punct: #64748b;
+  --json-punct: #94a3b8;
   --scrollbar-track: #0d121c;
   --scrollbar-thumb: #243048;
 }
@@ -73,7 +77,9 @@
   --color-border: var(--border);
   --color-code-comment: var(--code-comment);
   --color-method-get: var(--method-get);
+  --color-method-get-foreground: var(--method-get-foreground);
   --color-method-post: var(--method-post);
+  --color-method-post-foreground: var(--method-post-foreground);
   --color-metric-positive: var(--metric-positive);
   --color-json-key: var(--json-key);
   --color-json-string: var(--json-string);

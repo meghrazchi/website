@@ -71,12 +71,12 @@ export function SeoPageView({ page }: SeoPageViewProps) {
         <Container className="space-y-10 py-10 md:py-14">
           <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted-foreground">
             <ol className="flex flex-wrap items-center gap-1.5">
-              <li>
+              <li className="flex items-center gap-1.5">
                 <Link href="/" className="transition-colors hover:text-primary">
                   GET /
                 </Link>
+                <span aria-hidden="true">/</span>
               </li>
-              <li aria-hidden="true">/</li>
               <li aria-current="page" className="font-semibold text-foreground">
                 GET {page.path.replace(/^\//, "")}
               </li>
@@ -120,6 +120,7 @@ export function SeoPageView({ page }: SeoPageViewProps) {
                   <Link
                     href={item.path}
                     className="font-mono text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                    aria-label={`Read topic: ${item.heading}`}
                   >
                     GET {item.path}
                   </Link>
@@ -129,6 +130,7 @@ export function SeoPageView({ page }: SeoPageViewProps) {
                 <Link
                   href="/#contact"
                   className="font-mono text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
+                  aria-label="Go to contact section"
                 >
                   POST /#contact
                 </Link>
