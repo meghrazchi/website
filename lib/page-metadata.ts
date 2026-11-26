@@ -4,11 +4,21 @@ import { siteConfig } from "@/lib/site";
 
 export function createSeoPageMetadata(page: SeoPage): Metadata {
   const url = page.path.endsWith("/") ? page.path : `${page.path}/`;
-  const ogImage = siteConfig.ogImage ?? "/behzad-meghrazchi-social-square.png";
+  const preview = page.previewImage;
+  const ogImage = preview?.src ?? siteConfig.ogImage ?? "/behzad-meghrazchi-og.webp";
+  const ogType = ogImage.endsWith(".png")
+    ? "image/png"
+    : ogImage.endsWith(".jpg") || ogImage.endsWith(".jpeg")
+    ? "image/jpeg"
+    : "image/webp";
+  const ogWidth = preview?.width ?? 1200;
+  const ogHeight = preview?.height ?? 630;
+  const ogAlt = preview?.alt ?? `${page.heading} | ${siteConfig.name}`;
 
   return {
     title: page.metadataTitle,
     description: page.metaDescription,
+    ...(page.keywords?.length ? { keywords: [...page.keywords] } : {}),
     alternates: {
       canonical: url,
     },
@@ -22,24 +32,24 @@ export function createSeoPageMetadata(page: SeoPage): Metadata {
       images: [
         {
           url: ogImage,
-          type: "image/png",
-          width: 630,
-          height: 630,
-          alt: `${page.heading} | ${siteConfig.name}`,
+          type: ogType,
+          width: ogWidth,
+          height: ogHeight,
+          alt: ogAlt,
         },
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: page.metadataTitle,
       description: page.metaDescription,
       images: [
         {
           url: ogImage,
-          type: "image/png",
-          width: 630,
-          height: 630,
-          alt: `${page.heading} | ${siteConfig.name}`,
+          type: ogType,
+          width: ogWidth,
+          height: ogHeight,
+          alt: ogAlt,
         },
       ],
     },

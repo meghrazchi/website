@@ -16,30 +16,29 @@ export function TimelineList({
   initialCount = 3,
   loadMoreLabel,
 }: TimelineListProps) {
-  const [visibleCount, setVisibleCount] = useState(initialCount);
-  const visibleItems = items.slice(0, visibleCount);
-  const hiddenCount = Math.max(items.length - visibleCount, 0);
-
-  function showMore() {
-    setVisibleCount(items.length);
-  }
+  const [showAll, setShowAll] = useState(false);
+  const hiddenCount = Math.max(items.length - initialCount, 0);
 
   return (
     <div className="relative space-y-8">
       <div className="absolute bottom-0 left-4 top-0 w-px bg-border" />
-      {visibleItems.map((item, index) => (
-        <TimelineRole
-          key={`${item.period}-${item.company}`}
-          item={item}
-          index={index}
-        />
-      ))}
+      {items.map((item, index) => {
+        const isHiddenInitially = index >= initialCount;
+        return (
+          <div
+            key={`${item.period}-${item.company}`}
+            className={isHiddenInitially && !showAll ? "hidden md:block" : ""}
+          >
+            <TimelineRole item={item} index={index} />
+          </div>
+        );
+      })}
 
-      {hiddenCount > 0 ? (
-        <div className="relative pl-12">
+      {!showAll && hiddenCount > 0 ? (
+        <div className="relative pl-12 md:hidden">
           <button
             type="button"
-            onClick={showMore}
+            onClick={() => setShowAll(true)}
             className="inline-flex min-h-11 items-center justify-center rounded border border-border bg-surface-lowest px-4 py-2 font-mono text-sm font-semibold text-foreground transition-colors hover:bg-surface-high"
           >
             {loadMoreLabel} ({hiddenCount})

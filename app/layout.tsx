@@ -1,7 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
 import { ThemeScript } from "@/components/layout/theme-script";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
+});
 
 export const viewport: Viewport = {
   themeColor: [
@@ -41,9 +54,9 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: siteConfig.ogImage ?? "/behzad-meghrazchi-social-square.png",
-        type: "image/png",
-        width: 630,
+        url: siteConfig.ogImage ?? "/behzad-meghrazchi-og.webp",
+        type: "image/webp",
+        width: 1200,
         height: 630,
         alt: `${siteConfig.name} | ${siteConfig.title}`,
       },
@@ -52,14 +65,14 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${siteConfig.name} | ${siteConfig.title}`,
     description: siteConfig.description,
     images: [
       {
-        url: siteConfig.ogImage ?? "/behzad-meghrazchi-social-square.png",
-        type: "image/png",
-        width: 630,
+        url: siteConfig.ogImage ?? "/behzad-meghrazchi-og.webp",
+        type: "image/webp",
+        width: 1200,
         height: 630,
         alt: `${siteConfig.name} | ${siteConfig.title}`,
       },
@@ -79,7 +92,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="dark h-full scroll-smooth antialiased"
+      className={`${inter.variable} ${jetbrainsMono.variable} dark h-full scroll-smooth antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">

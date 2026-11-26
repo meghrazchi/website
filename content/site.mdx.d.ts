@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 
 declare module "@/content/site.mdx" {
   export type MetricTone = "positive" | "neutral";
-  export type HttpMethod = "GET" | "POST";
+  export type HttpMethod = "GET" | "POST" | "CORE";
 
   export const siteConfig: {
     readonly name: string;
@@ -128,9 +128,20 @@ declare module "@/content/site.mdx" {
     readonly method: HttpMethod;
     readonly endpoint: string;
     readonly title: string;
+    readonly subtitle?: string;
+    readonly badge?: string;
+    readonly statusBadge?: string;
+    readonly categories?: readonly ("ai-rag" | "mcp-cli" | "enterprise")[];
     readonly description: string;
     readonly stack: readonly string[];
+    readonly icon?: {
+      readonly src: string;
+      readonly alt: string;
+    };
+    readonly websiteUrl?: string;
     readonly repositoryUrl?: string;
+    readonly caseStudyPath?: string;
+    readonly watermark?: string;
     readonly featured: boolean;
   }[];
 
@@ -157,12 +168,50 @@ declare module "@/content/site.mdx" {
     readonly path: string;
     readonly metadataTitle: string;
     readonly metaDescription: string;
+    readonly keywords?: readonly string[];
     readonly heading: string;
     readonly intro: string;
+    readonly updatedAt?: string;
+    readonly repositoryUrl?: string;
+    readonly tags?: readonly string[];
+    readonly icon?: {
+      readonly src: string;
+      readonly alt: string;
+      readonly width: number;
+      readonly height: number;
+    };
+    readonly previewImage?: {
+      readonly src: string;
+      readonly alt: string;
+      readonly caption: string;
+      readonly width: number;
+      readonly height: number;
+    };
+    readonly highlights?: readonly {
+      readonly label: string;
+      readonly value: string;
+      readonly detail: string;
+    }[];
+    readonly software?: {
+      readonly name: string;
+      readonly applicationCategory: string;
+      readonly operatingSystem: string;
+      readonly programmingLanguage: readonly string[];
+      readonly featureList?: readonly string[];
+    };
     readonly sections: readonly {
+      readonly id?: string;
       readonly heading: string;
       readonly body: string;
       readonly bullets?: readonly string[];
+      readonly codeBlock?: {
+        readonly title: string;
+        readonly code: string;
+      };
+    }[];
+    readonly faqs?: readonly {
+      readonly question: string;
+      readonly answer: string;
     }[];
   }[];
 

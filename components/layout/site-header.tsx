@@ -2,6 +2,7 @@ import Link from "next/link";
 import { navItems, siteConfig, siteCopy } from "@/lib/site";
 import { Container } from "@/components/shared/container";
 import { MobileMenu } from "@/components/layout/mobile-menu";
+import { PrimaryNav } from "@/components/layout/primary-nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 export function SiteHeader() {
@@ -16,25 +17,14 @@ export function SiteHeader() {
           {siteConfig.systemName}
         </Link>
 
-        <nav
-          aria-label={siteCopy.header.navLabel}
-          className="hidden gap-4 overflow-x-auto pb-1 text-sm md:flex md:gap-8 md:overflow-visible md:pb-0"
-        >
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="whitespace-nowrap border-b-2 border-transparent py-1 font-mono text-xs font-semibold text-muted-foreground transition-colors hover:border-primary hover:text-primary md:text-sm"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        <PrimaryNav items={navItems} navLabel={siteCopy.header.navLabel} />
 
         <div className="hidden items-center justify-between gap-4 md:flex md:justify-end">
-          <span className="font-mono text-xs font-medium text-muted-foreground">
-            {siteCopy.header.language}
-          </span>
+          {siteCopy.header.language ? (
+            <span className="font-mono text-xs font-medium text-muted-foreground">
+              {siteCopy.header.language}
+            </span>
+          ) : null}
           <ThemeToggle
             ariaLabel={siteCopy.header.themeAriaLabel}
             label={siteCopy.header.themeLabel}

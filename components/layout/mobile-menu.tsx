@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
@@ -31,6 +33,17 @@ export function MobileMenu({
 }: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuId = useId();
+  const pathname = usePathname() || "/";
+
+  const normalize = (p: string) => (p === "/" ? "/" : p.replace(/\/+$/, ""));
+  const isRouteActive = (href: string) => {
+    if (href.includes("#")) return false;
+    const current = normalize(pathname);
+    const target = normalize(href);
+    if (target === "/") return current === "/";
+    return current === target || current.startsWith(`${target}/`);
+  };
+  const isHomeActive = isRouteActive("/");
 
   useEffect(() => {
     if (!isOpen) {
@@ -117,16 +130,36 @@ export function MobileMenu({
             </div>
 
             <nav className="mt-8 flex flex-col gap-4">
-              {links.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="border-b border-border pb-3 font-mono text-sm font-semibold text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
+              <Link
+                href="/"
+                aria-current={isHomeActive ? "page" : undefined}
+                className={`border-b pb-3 font-mono text-sm font-semibold transition-colors ${
+                  isHomeActive
+                    ? "border-primary text-primary"
+                    : "border-border text-muted-foreground hover:border-primary hover:text-primary"
+                }`}
+                onClick={() => setIsOpen(false)}
+              >
+                Home
+              </Link>
+              {links.map((item) => {
+                const active = isRouteActive(item.href);
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`border-b pb-3 font-mono text-sm font-semibold transition-colors ${
+                      active
+                        ? "border-primary text-primary"
+                        : "border-border text-muted-foreground hover:border-primary hover:text-primary"
+                    }`}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </nav>
 
             <div className="mt-auto space-y-4 border-t border-border pt-6">

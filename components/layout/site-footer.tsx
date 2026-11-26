@@ -113,12 +113,12 @@ export function SiteFooter() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span>POST /contact</span>
+                <span>Get in Touch</span>
               </a>
               <Link
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded border border-border bg-surface-lowest px-5 py-2.5 font-mono text-sm font-semibold text-foreground shadow-sm transition-colors hover:border-primary hover:bg-surface-high sm:w-auto"
-                href="/#experience"
-                aria-label="View experience and download resume"
+                href="/experience/"
+                aria-label="View professional experience and track record"
               >
                 <svg
                   className="size-4 text-muted-foreground"
@@ -129,12 +129,12 @@ export function SiteFooter() {
                   aria-hidden="true"
                 >
                   <path
-                    d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
+                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span>GET /resume.pdf</span>
+                <span>View Experience</span>
               </Link>
             </div>
           </div>

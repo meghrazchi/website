@@ -14,7 +14,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "ProfilePage",
-      name: `${siteConfig.name} Portfolio`,
+      name: `${siteConfig.name} - Senior Backend & AI Platform Engineer`,
       url: `${siteConfig.url}/`,
       description: siteConfig.description,
       mainEntity: {
@@ -33,7 +33,15 @@ const jsonLd = {
           addressLocality: siteCopy.structuredData.addressLocality,
           addressCountry: siteCopy.structuredData.addressCountry,
         },
+        areaServed: ["Munich", "Germany", "European Union"],
+        knowsLanguage: ["en", "de"],
         knowsAbout: siteCopy.structuredData.knowsAbout,
+        hasOccupation: {
+          "@type": "Occupation",
+          name: "Senior Backend & AI Platform Engineer",
+          occupationalCategory: "15-1252.00",
+          skills: "Distributed Systems, RAG, Model Context Protocol (MCP), Kubernetes, Rust, Python, Go, TypeScript",
+        },
       },
     },
     {

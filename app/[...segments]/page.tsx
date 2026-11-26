@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ProjectsCatalogView } from "@/components/projects/projects-catalog-view";
 import { SeoPageView } from "@/components/seo/seo-page-view";
 import { createSeoPageMetadata } from "@/lib/page-metadata";
 import { seoPagePaths, seoPagesByPath } from "@/lib/seo-pages";
@@ -35,6 +36,9 @@ export default async function SeoContentPage({ params }: PageProps) {
   const page = getPage(segments);
   if (!page) {
     notFound();
+  }
+  if (page.path === "/projects") {
+    return <ProjectsCatalogView page={page} />;
   }
   return <SeoPageView page={page} />;
 }

@@ -17,6 +17,11 @@ export function MetricsGrid() {
           <p className="font-display text-3xl font-semibold text-foreground">
             {metric.value}
           </p>
+          {"headline" in metric && metric.headline ? (
+            <p className="mt-1 font-mono text-xs font-semibold text-foreground">
+              {metric.headline}
+            </p>
+          ) : null}
           <p
             className={`mt-1 font-mono text-xs font-medium ${
               metric.tone === "positive"

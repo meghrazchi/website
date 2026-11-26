@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profileCode, siteCopy, statusItems } from "@/lib/site";
 import { IdentityJsonView } from "@/components/portfolio/identity-json-view";
 import { TerminalDots } from "@/components/shared/terminal-dots";
@@ -116,6 +117,20 @@ function StatusPanel() {
           </li>
         ))}
       </ul>
+      <div className="mt-6 flex flex-wrap gap-3 border-t border-border/50 pt-4 font-mono text-xs">
+        <Link
+          href="/backend-architecture/"
+          className="font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          Backend Architecture →
+        </Link>
+        <Link
+          href="/ai-engineering/"
+          className="font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          AI &amp; MCP Engineering →
+        </Link>
+      </div>
     </article>
   );
 }
