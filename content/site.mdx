@@ -1359,11 +1359,11 @@ docker compose up -d`,
     path: "/projects",
     metadataTitle: "Engineering Projects & Architecture Case Studies",
     metaDescription:
-      "Technical case studies: Rudix (self-hosted RAG), Fossil (Rust & MCP disk analyzer), Wandel (parallel media converter), BillPilot, and Word Ladder.",
+      "Technical case studies: Rudix (self-hosted RAG), Wandel (parallel media converter), Fossil (Rust & MCP disk analyzer), BillPilot, and Word Ladder.",
     keywords: [
       "Behzad Meghrazchi projects",
       "open source RAG platform Rudix",
-      "Rust MCP server Fossil Wandel",
+      "Rust MCP server Wandel Fossil",
       "Spring Boot Kotlin case study BillPilot",
       "NestJS pgvector PWA Word Ladder",
       "backend and AI engineering portfolio",
@@ -1383,21 +1383,21 @@ docker compose up -d`,
         ],
       },
       {
-        heading: "Fossil - Fast Disk Space Analyzer & MCP Server",
-        body: "Cross-platform storage cleaner and disk usage analyzer built in Rust. Features an arena memory allocator, multi-core parallel scanning, desktop app (Tauri + Svelte), CLI, and a Model Context Protocol (MCP) server for AI assistants. Read the case study at /projects/fossil/ or view source at github.com/meghrazchi/fossil.",
-        bullets: [
-          "Rust workspace: zero-dependency core, all-core Rayon traversal, packed binary IPC",
-          "Native MCP server supporting stdio and Streamable HTTP with Bearer auth",
-          "Case study: /projects/fossil · Repository: github.com/meghrazchi/fossil",
-        ],
-      },
-      {
         heading: "Wandel - Fast Parallel Media Converter & MCP Server",
         body: "100% offline parallel media converter for images, video, audio, and PDFs across macOS, Windows, and Linux. Built in Rust with SIMD + Rayon parallelism, GPU hardware acceleration (Apple VideoToolbox, NVIDIA, Intel, AMD), watch folders, a headless CLI, and a sandboxed MCP server.",
         bullets: [
           "Unified conversion for WebP/AVIF/JXL images, GPU-accelerated video/audio, and pure-Rust PDF tools",
           "Sandboxed MCP server (`--allowed-dir`) with composable multi-step `wandel_pipeline` recipes",
           "Case study: /projects/wandel · Repository: github.com/meghrazchi/wandel",
+        ],
+      },
+      {
+        heading: "Fossil - Fast Disk Space Analyzer & MCP Server",
+        body: "Cross-platform storage cleaner and disk usage analyzer built in Rust. Features an arena memory allocator, multi-core parallel scanning, desktop app (Tauri + Svelte), CLI, and a Model Context Protocol (MCP) server for AI assistants. Read the case study at /projects/fossil/ or view source at github.com/meghrazchi/fossil.",
+        bullets: [
+          "Rust workspace: zero-dependency core, all-core Rayon traversal, packed binary IPC",
+          "Native MCP server supporting stdio and Streamable HTTP with Bearer auth",
+          "Case study: /projects/fossil · Repository: github.com/meghrazchi/fossil",
         ],
       },
       {

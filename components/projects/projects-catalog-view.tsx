@@ -69,32 +69,6 @@ const flagshipProjects: readonly FlagshipProject[] = [
     websiteUrl: "https://getrudix.com",
   },
   {
-    id: "fossil",
-    categories: ["mcp-cli"],
-    statusLabel: "macOS, Windows & Linux",
-    title: "Fossil",
-    subtitle: "Disk Space Analyzer & Storage Cleaner",
-    icon: {
-      src: "/projects/fossil/fossil-icon-96.webp",
-      alt: "Fossil disk space analyzer icon",
-    },
-    description:
-      "Fast, lightweight disk space analyzer and visual storage cleaner for macOS, Windows, and Linux. Powered by a pure-Rust engine with a flat FileNode arena allocator, all-core Rayon parallel scanning, compact Tauri + Svelte desktop UI, standalone CLI, and native Model Context Protocol (MCP) server.",
-    pillars: [
-      { label: "INSTALLER", value: "~6-12 MB", tone: "positive" },
-      { label: "MEMORY", value: "Flat Arena", tone: "default" },
-      { label: "CLIENT", value: "Tauri + Svelte", tone: "default" },
-      { label: "ASSISTANT", value: "MCP Server", tone: "primary" },
-    ],
-    stack: ["Rust", "Tauri", "Svelte", "MCP Server", "CLI", "Rayon"],
-    caseStudyPath: "/projects/fossil/",
-    caseStudyLabel: "View Case Study",
-    repositoryUrl: "https://github.com/meghrazchi/fossil",
-  },
-];
-
-const secondaryProjects: readonly SecondaryProject[] = [
-  {
     id: "wandel",
     categories: ["mcp-cli"],
     statusLabel: "100% Offline",
@@ -106,11 +80,37 @@ const secondaryProjects: readonly SecondaryProject[] = [
     },
     description:
       "Fast, 100% offline parallel media converter for images, video, audio, and PDFs. Built in Rust with SIMD + Rayon parallelism, GPU acceleration (Apple VideoToolbox, NVIDIA, Intel, AMD), CLI, and a sandboxed MCP server.",
-    metricLabel: "ACCELERATION",
-    metricValue: "CPU + GPU + MCP",
+    pillars: [
+      { label: "PRIVACY", value: "100% Offline", tone: "positive" },
+      { label: "PARALLELISM", value: "SIMD + Rayon", tone: "default" },
+      { label: "ACCELERATION", value: "CPU + GPU", tone: "default" },
+      { label: "ASSISTANT", value: "MCP Server", tone: "primary" },
+    ],
     stack: ["Rust", "TypeScript", "Tauri", "FFmpeg", "MCP", "CLI"],
     caseStudyPath: "/projects/wandel/",
+    caseStudyLabel: "View Case Study",
     repositoryUrl: "https://github.com/meghrazchi/wandel",
+  },
+];
+
+const secondaryProjects: readonly SecondaryProject[] = [
+  {
+    id: "fossil",
+    categories: ["mcp-cli"],
+    statusLabel: "macOS, Windows & Linux",
+    title: "Fossil",
+    subtitle: "Disk Space Analyzer & Storage Cleaner",
+    icon: {
+      src: "/projects/fossil/fossil-icon-96.webp",
+      alt: "Fossil disk space analyzer icon",
+    },
+    description:
+      "Fast, lightweight disk space analyzer and visual storage cleaner for macOS, Windows, and Linux. Powered by a pure-Rust engine with a flat FileNode arena allocator, all-core Rayon parallel scanning, compact Tauri + Svelte desktop UI, standalone CLI, and native Model Context Protocol (MCP) server.",
+    metricLabel: "INSTALLER",
+    metricValue: "~6-12 MB + MCP",
+    stack: ["Rust", "Tauri", "Svelte", "MCP Server", "CLI", "Rayon"],
+    caseStudyPath: "/projects/fossil/",
+    repositoryUrl: "https://github.com/meghrazchi/fossil",
     repositoryLabel: "GitHub",
   },
   {
