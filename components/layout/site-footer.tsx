@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import { siteConfig } from "@/lib/site";
+import { siteConfig, siteCopy } from "@/lib/site";
+import { BrandLogo } from "@/components/layout/brand-logo";
 
 const navLinks = [
   { label: "Backend Architecture", href: "/backend-architecture/" },
@@ -81,15 +82,16 @@ export function SiteFooter() {
                   <span className="inline-flex size-2.5 rounded-full bg-primary" />
                 </span>
                 <span className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  status: &quot;Open for Innovation &amp; Strategic Collaboration&quot;
+                  status: &quot;{siteCopy.hero.identityStatus}&quot;
                 </span>
               </div>
               <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 Ready to build or scale your distributed backend &amp; AI platform?
               </h2>
               <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Available for Senior/Lead architectural consulting, high-throughput distributed
-                microservices, and enterprise LLM/RAG platform engineering.
+                Open for innovation and strategic collaboration on Senior/Lead backend
+                architecture, high-throughput distributed microservices, and enterprise LLM/RAG AI
+                platforms.
               </p>
             </div>
 
@@ -144,7 +146,8 @@ export function SiteFooter() {
         <div className="border-t border-border pt-8 font-mono text-xs text-muted-foreground">
           <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
             {/* Signature: Order 3 on mobile/tablet, Order 1 on desktop */}
-            <div className="order-3 flex items-center justify-center text-center text-xs text-muted-foreground lg:order-1 lg:justify-start lg:text-left">
+            <div className="order-3 flex items-center justify-center gap-2.5 text-center text-xs text-muted-foreground lg:order-1 lg:justify-start lg:text-left">
+              <BrandLogo size={24} className="size-6" />
               <span className="whitespace-normal sm:whitespace-nowrap">
                 © 2026{" "}
                 <span className="font-semibold text-primary">TERMINAL_ENGINEER</span>

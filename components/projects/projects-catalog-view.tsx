@@ -79,7 +79,7 @@ const flagshipProjects: readonly FlagshipProject[] = [
       alt: "Wandel parallel media converter icon",
     },
     description:
-      "Fast, 100% offline parallel media converter for images, video, audio, and PDFs. Built in Rust with SIMD + Rayon parallelism, GPU acceleration (Apple VideoToolbox, NVIDIA, Intel, AMD), CLI, and a sandboxed MCP server.",
+      "Fully offline media converter for images, video, audio, and PDFs on macOS, Windows, and Linux. Convert and compress photos to WebP or AVIF, encode video with GPU acceleration, and clean or number PDFs without cloud uploads. Built in Rust with SIMD and Rayon parallelism, plus watch folders, a headless CLI, and a sandboxed MCP server.",
     pillars: [
       { label: "PRIVACY", value: "100% Offline", tone: "positive" },
       { label: "PARALLELISM", value: "SIMD + Rayon", tone: "default" },
@@ -308,12 +308,12 @@ export function ProjectsCatalogView({ page }: ProjectsCatalogViewProps) {
               </ol>
             </nav>
 
-            <div className="max-w-3xl space-y-3">
-              <h1 className="font-display text-3xl font-semibold leading-tight text-foreground md:text-5xl md:leading-[1.15]">
+            <div className="space-y-3">
+              <h1 className="font-display text-3xl font-semibold leading-tight text-foreground md:whitespace-nowrap md:text-4xl lg:text-5xl lg:leading-[1.15]">
                 Engineering Projects &amp;{" "}
                 <span className="text-primary">Case Studies</span>
               </h1>
-              <p className="text-base leading-7 text-muted-foreground md:text-lg">
+              <p className="max-w-3xl text-base leading-7 text-muted-foreground md:text-lg">
                 Production AI platforms, MCP-enabled desktop and CLI tools, and multi-tenant backend systems with full architecture breakdowns.
               </p>
             </div>
