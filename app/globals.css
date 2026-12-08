@@ -29,7 +29,7 @@
   --json-punct: #475569;
   --scrollbar-track: #f1f5f9;
   --scrollbar-thumb: #cbd5e1;
-  --success: #16a34a;
+  --success: #15803d;
 }
 
 .dark {
@@ -191,6 +191,95 @@ body {
 .spotlight-progress {
   transform-origin: left center;
   animation: spotlight-progress var(--spotlight-duration, 8s) linear forwards;
+}
+
+/*
+ * Project spotlight switch.
+ * - Leaving project: its text fades up and out quickly; its preview stays put.
+ * - Incoming preview "transforms" in on top: from soft focus and a slight zoom to sharp.
+ * - Incoming text arrives block by block (header, story, each feature, each button),
+ *   ordered by --i on each block; items inside a [data-reveal-group] follow one by one.
+ */
+@keyframes spotlight-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spotlight-morph {
+  from {
+    opacity: 0;
+    filter: blur(14px) saturate(1.3);
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes spotlight-text-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.spotlight-enter [data-reveal],
+.spotlight-enter [data-reveal-group] > * {
+  animation: spotlight-reveal 450ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(140ms + (var(--i, 0) + var(--n, 0)) * 70ms);
+}
+
+[data-reveal-group] > :nth-child(2) {
+  --n: 1;
+}
+
+[data-reveal-group] > :nth-child(3) {
+  --n: 2;
+}
+
+[data-reveal-group] > :nth-child(4) {
+  --n: 3;
+}
+
+.spotlight-enter .spotlight-image {
+  animation: spotlight-morph 750ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.spotlight-leave .spotlight-text {
+  animation: spotlight-text-out 180ms ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-enter [data-reveal],
+  .spotlight-enter [data-reveal-group] > *,
+  .spotlight-enter .spotlight-image,
+  .spotlight-leave .spotlight-text {
+    animation: none;
+  }
+
+  .spotlight-leave {
+    visibility: hidden;
+  }
+}
+
+/* Home stats strip: each stat rises in after the previous one (CSS only, so it runs before hydration). */
+.metric-reveal {
+  animation: spotlight-reveal 600ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(250ms + var(--i, 0) * 110ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metric-reveal {
+    animation: none;
+  }
 }
 
 /* Hide scrollbars on horizontally scrolling chip rows while keeping them scrollable. */

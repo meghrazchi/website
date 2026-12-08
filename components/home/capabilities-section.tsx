@@ -30,13 +30,13 @@ export function CapabilitiesSection() {
           {techStack.map((group) => (
             <article
               key={group.label}
-              className="flex w-full flex-col gap-3 rounded-xl border border-border bg-surface-low p-4 sm:w-[calc((100%-0.75rem)/2)] md:w-[calc((100%-1.5rem)/3)]"
+              className="flex w-[calc((100%-0.75rem)/2)] flex-col gap-3 rounded-xl border border-border bg-surface-low p-3 sm:p-4 md:w-[calc((100%-1.5rem)/3)]"
             >
-              <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold leading-6 text-foreground">
-                <Icon name={group.icon} className="size-[18px] text-primary" />
+              <h3 className="flex items-start gap-2 font-display text-sm font-semibold leading-5 text-foreground sm:text-[15px] sm:leading-6">
+                <Icon name={group.icon} className="mt-px size-[18px] text-primary sm:mt-[3px]" />
                 {group.label}
               </h3>
-              <ul className="flex list-disc flex-col gap-2 border-t border-border pt-3 pl-4 font-mono text-xs text-foreground marker:text-primary">
+              <ul className="flex list-disc flex-col gap-2 border-t border-border pt-3 pl-4 break-words font-mono text-[11px] leading-4 text-foreground marker:text-primary sm:text-xs">
                 {group.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

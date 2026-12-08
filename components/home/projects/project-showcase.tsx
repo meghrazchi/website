@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/shared/icon";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -61,11 +62,43 @@ export function ProjectShowcase() {
             </Link>
           }
         />
-        <ProjectSpotlight
-          projects={projects}
-          categories={projectCategories}
-          copy={copy}
-        />
+        {/* Phones and tablets: plain cards that link straight to each case study. */}
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:hidden">
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <Link
+                href={project.caseStudyPath}
+                className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface-low transition-colors duration-150 hover:border-primary"
+              >
+                <Image
+                  src={project.thumbnail}
+                  alt=""
+                  width={448}
+                  height={280}
+                  sizes="(min-width: 640px) 50vw, 45vw"
+                  className="aspect-[16/10] w-full border-b border-border object-cover object-top"
+                />
+                <span className="flex flex-1 flex-col gap-1.5 p-3 sm:p-4">
+                  <span className="flex items-center gap-2">
+                    <Image src={project.icon.src} alt="" width={24} height={24} className="size-5 rounded-md sm:size-6" />
+                    <span className="min-w-0 truncate font-display text-[15px] font-semibold text-foreground transition-colors group-hover:text-primary sm:text-base">
+                      {project.title}
+                    </span>
+                  </span>
+                  <span className="font-mono text-[10px] uppercase text-primary">{project.categoryLabels[0]}</span>
+                  <span className="text-pretty text-[13px] leading-5 text-muted-foreground sm:text-sm">
+                    {project.tagline}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* Desktop: interactive spotlight (also in the HTML on small screens, just not displayed). */}
+        <div className="hidden lg:block">
+          <ProjectSpotlight projects={projects} categories={projectCategories} copy={copy} />
+        </div>
       </div>
     </section>
   );

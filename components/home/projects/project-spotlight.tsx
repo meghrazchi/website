@@ -89,13 +89,28 @@ export function ProjectSpotlight({ projects, categories, copy }: ProjectSpotligh
   // Derived: if the filter hides the selected project, fall back to the first visible one.
   const active = visibleProjects.find((p) => p.slug === selectedSlug) ?? visibleProjects[0];
 
-  // Full-size previews load only once a project has been shown (cards already show thumbnails).
+  // Full-size previews load once a project is shown or is next in line, so the
+  // upcoming image is already downloaded when the spotlight switches to it.
   // Updating state during render is React's pattern for deriving from previous renders.
   const [shownSlugs, setShownSlugs] = useState<ReadonlySet<string>>(
     () => new Set(projects[0] ? [projects[0].slug] : []),
   );
-  if (active && !shownSlugs.has(active.slug)) {
-    setShownSlugs(new Set(shownSlugs).add(active.slug));
+  const activeIndex = active ? visibleProjects.indexOf(active) : -1;
+  const upcoming = activeIndex >= 0 ? visibleProjects[(activeIndex + 1) % visibleProjects.length] : undefined;
+  if ((active && !shownSlugs.has(active.slug)) || (upcoming && !shownSlugs.has(upcoming.slug))) {
+    const next = new Set(shownSlugs);
+    if (active) next.add(active.slug);
+    if (upcoming) next.add(upcoming.slug);
+    setShownSlugs(next);
+  }
+
+  // Switch animation: remember which panel is leaving, so it can fade its text out
+  // while its preview stays underneath the incoming one.
+  const [transition, setTransition] = useState<{ current: string; leaving?: string }>(() => ({
+    current: projects[0]?.slug ?? "",
+  }));
+  if (active && active.slug !== transition.current) {
+    setTransition({ current: active.slug, leaving: transition.current });
   }
 
   const canRotate = !reducedMotion && visibleProjects.length > 1;
@@ -245,6 +260,13 @@ export function ProjectSpotlight({ projects, categories, copy }: ProjectSpotligh
               id={panelId(project.slug)}
               labelledBy={tabId(project.slug)}
               active={project.slug === active.slug}
+              phase={
+                project.slug === active.slug && transition.leaving
+                  ? "enter"
+                  : project.slug === transition.leaving
+                    ? "leave"
+                    : undefined
+              }
               loadPreview={shownSlugs.has(project.slug)}
             />
           ))}
@@ -322,10 +344,15 @@ type ProjectPanelProps = {
   id: string;
   labelledBy: string;
   active: boolean;
+  /** Set while switching: this panel is coming in or going out. */
+  phase?: "enter" | "leave";
   loadPreview: boolean;
 };
 
-function ProjectPanel({ project, copy, id, labelledBy, active, loadPreview }: ProjectPanelProps) {
+/** Order in which a block appears when its project comes in (see .spotlight-enter in globals.css). */
+const step = (i: number) => ({ "--i": i }) as CSSProperties;
+
+function ProjectPanel({ project, copy, id, labelledBy, active, phase, loadPreview }: ProjectPanelProps) {
   return (
     <div
       id={id}
@@ -334,13 +361,17 @@ function ProjectPanel({ project, copy, id, labelledBy, active, loadPreview }: Pr
       // visibility:hidden + inert removes inactive panels from view, focus and the
       // accessibility tree while they keep their space in the shared grid cell.
       inert={!active}
-      className={`col-start-1 row-start-1 grid grid-cols-1 gap-8 p-5 transition-opacity duration-200 ease-out sm:p-8 lg:grid-cols-12 ${
-        active ? "visible opacity-100" : "invisible opacity-0"
-      }`}
+      // The leaving panel stays visible underneath: its text fades out at once, its
+      // preview remains until the incoming preview has transformed in over it.
+      className={`col-start-1 row-start-1 grid grid-cols-1 gap-8 p-5 sm:p-8 lg:grid-cols-12 ${
+        active ? "visible z-10" : phase === "leave" ? "visible z-0" : "invisible z-0"
+      } ${phase === "enter" ? "spotlight-enter" : phase === "leave" ? "spotlight-leave" : ""}`}
     >
-      <div className="flex flex-col gap-6 lg:col-span-6">
-        <header className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex items-center gap-4">
+      <div className="spotlight-text flex flex-col gap-6 lg:col-span-6">
+        {/* Same structure for every project: icon + title (+ badge) + one-line subtitle,
+            so switching projects never reflows the header. */}
+        <header data-reveal style={step(0)}>
+          <div className="flex min-w-0 items-center gap-4">
             <Image
               src={project.icon.src}
               alt={project.icon.alt}
@@ -348,20 +379,24 @@ function ProjectPanel({ project, copy, id, labelledBy, active, loadPreview }: Pr
               height={44}
               className="size-11 rounded-xl"
             />
-            <div className="flex flex-col gap-0.5">
-              <h3 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <h3 className="flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight text-foreground">
                 {project.title}
+                {project.badge ? (
+                  <span className="rounded-full bg-primary/15 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-primary">
+                    {project.badge}
+                  </span>
+                ) : null}
               </h3>
-              <p className="text-[13px] leading-5 text-muted-foreground">{project.subtitle}</p>
+              <p title={project.subtitle} className="truncate text-[13px] leading-5 text-muted-foreground">
+                {project.subtitle}
+              </p>
             </div>
           </div>
-          <p className="font-mono text-[11px] text-primary">
-            {[project.badge, ...project.categoryLabels].filter(Boolean).join(" · ")}
-          </p>
         </header>
 
         {/* Problem → solution read as a short story (stacked, full-width lines), then scannable capability cards. */}
-        <ol className="flex flex-col border-t border-border pt-5">
+        <ol data-reveal-group style={step(1)} className="flex flex-col border-t border-border pt-5">
           <li className="grid grid-cols-[2rem_1fr] gap-x-3">
             <span aria-hidden="true" className="flex flex-col items-center">
               <span className="flex size-8 items-center justify-center rounded-full border border-border bg-surface-high text-muted-foreground">
@@ -395,6 +430,8 @@ function ProjectPanel({ project, copy, id, labelledBy, active, loadPreview }: Pr
         {/* Plain content, not boxed: these are facts, and boxes would read as clickable like the buttons below. */}
         <ul
           aria-label={`${project.title} key capabilities`}
+          data-reveal-group
+          style={step(3)}
           className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3"
         >
           {project.keyFeatures.map((feature) => (
@@ -409,7 +446,7 @@ function ProjectPanel({ project, copy, id, labelledBy, active, loadPreview }: Pr
 
         {/* Actions close the text column, right after the pitch. Phones: primary full width, secondaries paired. */}
         <div className="mt-auto border-t border-border pt-5">
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          <div data-reveal-group style={step(6)} className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             <ButtonLink href={project.caseStudyPath} className="col-span-2">
               {copy.caseStudyLabel}
               <Icon name="arrow-right" />
@@ -455,40 +492,51 @@ function ProjectPanel({ project, copy, id, labelledBy, active, loadPreview }: Pr
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 lg:col-span-6 lg:justify-center lg:border-l lg:border-border lg:pl-8">
-        <p className="flex items-center justify-between font-mono text-[11px] uppercase text-muted-foreground">
-          <span>{copy.previewLabel}</span>
-          <span className="normal-case text-primary">{project.flow}</span>
-        </p>
-
-        <Link
-          href={project.caseStudyPath}
-          aria-label={`${copy.caseStudyLabel}: ${project.title}`}
-          // The card thumbnail (already loaded) shows through until the full preview arrives.
-          style={{ backgroundImage: `url(${project.thumbnail})` }}
-          className="block overflow-hidden rounded-xl border border-border bg-surface-high bg-cover bg-top"
-        >
-          {project.preview && loadPreview ? (
-            // Plain <img>: with `images.unoptimized` (static export) next/image cannot emit a srcset.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={project.preview.src}
-              srcSet={project.preview.srcSet}
-              sizes={PREVIEW_SIZES}
-              alt={project.preview.alt}
-              width={project.preview.width}
-              height={project.preview.height}
-              // Below the fold: lazy keeps it out of the critical path (and stops React
-              // from preloading it ahead of the hero photo). The thumbnail shows meanwhile.
-              loading="lazy"
-              decoding="async"
-              className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 ease-out hover:scale-[1.02]"
-            />
-          ) : (
-            <span className="block aspect-[16/10]" />
-          )}
-        </Link>
-
+      <div className="flex flex-col lg:col-span-6 lg:justify-center lg:border-l lg:border-border lg:pl-8">
+        {/* One framed card: the screenshot with its caption (categories + flow) attached below. */}
+        <figure className="overflow-hidden rounded-xl border border-border bg-surface-lowest">
+          <Link
+            href={project.caseStudyPath}
+            aria-label={`${copy.caseStudyLabel}: ${project.title}`}
+            // The card thumbnail (already loaded) shows through until the full preview arrives.
+            style={{ backgroundImage: `url(${project.thumbnail})` }}
+            className="spotlight-image block overflow-hidden border-b border-border bg-surface-high bg-cover bg-top"
+          >
+            {project.preview && loadPreview ? (
+              // Plain <img>: with `images.unoptimized` (static export) next/image cannot emit a srcset.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={project.preview.src}
+                srcSet={project.preview.srcSet}
+                sizes={PREVIEW_SIZES}
+                alt={project.preview.alt}
+                width={project.preview.width}
+                height={project.preview.height}
+                // Below the fold: lazy keeps it out of the critical path (and stops React
+                // from preloading it ahead of the hero photo). The thumbnail shows meanwhile.
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 ease-out hover:scale-[1.02]"
+              />
+            ) : (
+              <span className="block aspect-[16/10]" />
+            )}
+          </Link>
+          <figcaption
+            data-reveal
+            style={step(1)}
+            className="spotlight-text flex flex-col gap-1 px-4 py-3 font-mono text-[11px] leading-4"
+          >
+            <span className="truncate uppercase tracking-wide text-primary">
+              <span className="sr-only">Categories: </span>
+              {project.categoryLabels.join(" · ")}
+            </span>
+            <span className="truncate text-muted-foreground">
+              <span className="sr-only">How it works: </span>
+              {project.flow}
+            </span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   );

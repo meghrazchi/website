@@ -40,9 +40,9 @@ export function FocusSection() {
           </ul>
         </div>
 
-        <ol className="divide-y divide-border border-y border-border lg:col-span-7">
+        <ol className="flex flex-col gap-8 lg:col-span-7">
           {statusItems.map((item, index) => (
-            <li key={item.label} className="flex items-start gap-4 py-6">
+            <li key={item.label} className="flex items-start gap-4">
               <span className="pt-0.5 font-mono text-[13px] font-medium text-primary" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>

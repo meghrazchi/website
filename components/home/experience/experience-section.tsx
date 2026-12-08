@@ -32,9 +32,16 @@ export function ExperienceSection() {
             return (
               <li
                 key={`${role.company}-${role.period}`}
-                className="group grid grid-cols-1 gap-2 lg:grid-cols-12 lg:gap-0"
+                className="group relative grid grid-cols-1 gap-2 border-l border-border pl-6 lg:grid-cols-12 lg:gap-0 lg:border-l-0 lg:pl-0"
               >
-                <div className="flex items-baseline justify-between gap-2 lg:col-span-3 lg:flex-col lg:items-end lg:justify-start lg:pt-5 lg:pr-8 lg:text-right">
+                {/* Phones/tablets: timeline dot on the line, beside the date. */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-0.5 -left-2 size-4 rounded-full border-4 border-background lg:hidden ${
+                    isCurrent ? "bg-primary ring-4 ring-primary/20" : "bg-surface-high ring-2 ring-border"
+                  }`}
+                />
+                <div className="flex flex-col gap-0.5 lg:col-span-3 lg:flex-col lg:items-end lg:justify-start lg:pt-5 lg:pr-8 lg:text-right">
                   <p
                     className={`font-mono text-[13px] font-medium tabular-nums ${
                       isCurrent ? "text-primary" : `text-foreground transition-colors duration-150 group-hover:text-primary`
@@ -54,7 +61,7 @@ export function ExperienceSection() {
                         : "bg-surface-high ring-2 ring-border transition-colors group-hover:ring-primary"
                     }`}
                   />
-                  <article className="flex flex-col gap-3 border-t border-border pt-4 lg:border-t-0">
+                  <article className="flex flex-col gap-3 pt-1 lg:pt-4">
                     <header className="flex flex-col justify-between gap-2 md:flex-row md:items-start">
                       <div className="flex flex-col gap-1">
                         <p
@@ -98,7 +105,7 @@ export function ExperienceSection() {
 
         <Link
           href={copy.detailLink.href}
-          className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary hover:underline lg:ml-[25%] lg:pl-8"
+          className="inline-flex w-fit items-center gap-1.5 pl-6 text-sm font-semibold text-primary hover:underline lg:ml-[25%] lg:pl-8"
         >
           {copy.detailLink.label}
           <Icon name="arrow-right" />
