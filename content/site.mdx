@@ -81,42 +81,28 @@ export const siteCopy = {
       "Production AI platforms, MCP-enabled desktop and CLI tools, and multi-tenant backend systems, each with a full architecture case study.",
     filterLabel: "Filter projects by category",
     allLabel: "All",
-    searchLabel: "Search projects by name or technology",
-    searchPlaceholder: "Search projects or stack…",
+    searchLabel: "Filter projects by stack or name",
+    searchPlaceholder: "Filter by stack or name…",
+    emptyTitle: "No matching projects",
+    emptyText: "Try clearing your search or switching back to All.",
     resultsLabel: "Showing {shown} of {total} projects",
-    emptyLabel: "No projects match your search.",
-    resetLabel: "Reset filters",
     flagshipSlugs: ["rudix", "wandel"],
-    flagship: { title: "Flagship Platforms", meta: "2 Flagship Systems" },
-    more: { title: "More Production Systems", meta: "Desktop, SaaS & FinOps" },
+    flagshipLabel: "Flagship",
     caseStudyLabel: "View Case Study",
-    caseStudyShortLabel: "Case Study",
-    standards: {
-      eyebrow: "Engineering Standards",
-      title: "How I Build Production Software",
-      items: [
-        {
-          title: "Observable by Design",
-          description:
-            "Structured logs, distributed traces, and operational metrics via OpenTelemetry, Prometheus, Grafana, and Langfuse across backend and AI paths.",
-        },
-        {
-          title: "Performance & Scale",
-          description:
-            "Arena memory layouts, parallel execution, Redis caching tiers, and query tuning engineered for predictable low-latency workloads.",
-        },
-        {
-          title: "Strict Type-Safe Contracts",
-          description:
-            "Explicit domain boundaries enforced with typed schemas, OpenAPI contracts, and backward-compatible API evolution.",
-        },
-        {
-          title: "Deterministic Agent Guardrails",
-          description:
-            "Scoped Model Context Protocol (MCP) tools with explicit permissions, workspace isolation, and auditable operations for LLM workflows.",
-        },
-      ],
-    },
+  },
+  caseStudy: {
+    breadcrumbHome: "Home",
+    breadcrumbProjects: "Projects",
+    githubLabel: "View on GitHub",
+    gitlabLabel: "View on GitLab",
+    websiteLabel: "Visit Website",
+    downloadLabel: "Download",
+    statsLabel: "Key project specifications",
+    relatedTitle: "Related Systems & Guides",
+    guides: [
+      { label: "AI Platform Engineering & MCP", href: "/ai-engineering/" },
+      { label: "Backend & Distributed Systems Architecture", href: "/backend-architecture/" },
+    ],
   },
   metrics: {
     ariaLabel: "Engineering metrics",
@@ -957,6 +943,77 @@ export const seoPages = [
       width: 1024,
       height: 695,
     },
+    showcase: {
+      title: { lead: "See What Fills Your Disk and", highlight: "Reclaim It Safely." },
+      summary:
+        "Fossil scans millions of files across every CPU core and maps them in an interactive treemap. One pure-Rust engine powers a ~6-12 MB desktop app, a zero-GUI CLI, and a native MCP server.",
+      explorer: {
+        eyebrow: "Interactive Command Explorer",
+        title: "Pick a Task. Inspect CLI & MCP Execution.",
+        note: "Trash-first, never a permanent delete",
+        ctaLabel: "Try Command Explorer",
+        tablistLabel: "Select a disk task",
+        presets: [
+          {
+            id: "scan",
+            title: "Scan a Project Folder",
+            description: "Top 15 space consumers grouped by category",
+            tag: "SCAN",
+            panelLabel: "CLI + MCP Output // Folder Scan",
+            result: "All-Core Rayon Scan",
+            code: `$ fossil scan ~/Projects --top 15 --group category
+# Category breakdown + top consumers, read-only`,
+            facts: [
+              { label: "MCP Tool", value: "scan" },
+              { label: "Engine", value: "Flat arena + StringPool" },
+            ],
+          },
+          {
+            id: "largest",
+            title: "Find Old, Large Videos",
+            description: "Largest files untouched for 180+ days",
+            tag: "AGE",
+            panelLabel: "CLI + MCP Output // Largest Files",
+            result: "Size & Age Filters",
+            code: `$ fossil largest ~ --limit 20 --category video --min-age-days 180
+# Cloud-only iCloud / OneDrive placeholders are never downloaded`,
+            facts: [
+              { label: "MCP Tool", value: "largest" },
+              { label: "Categories", value: "Compile-time PHF lookup" },
+            ],
+          },
+          {
+            id: "bloat",
+            title: "Hunt Developer Bloat",
+            description: "node_modules, target & .gradle build caches",
+            tag: "BLOAT",
+            panelLabel: "CLI + MCP Output // Build Caches",
+            result: "Regeneratable Caches Only",
+            code: `$ fossil bloat ~/Projects --json
+# Then move what you pick to the OS Trash: fossil trash <path>`,
+            facts: [
+              { label: "MCP Tool", value: "bloat · trash" },
+              { label: "Output", value: "JSON for scripts & CI" },
+            ],
+          },
+          {
+            id: "mcp",
+            title: "Connect an AI Assistant",
+            description: "One-command MCP setup or an HTTP server",
+            tag: "MCP",
+            panelLabel: "MCP Setup // AI Assistants",
+            result: "stdio + Streamable HTTP",
+            code: `$ fossil mcp install claude-code
+$ fossil mcp serve --http --port 7742`,
+            facts: [
+              { label: "Transport", value: "stdio · Streamable HTTP" },
+              { label: "Auth", value: "Bearer token" },
+            ],
+          },
+        ],
+        footer: { text: "Works with Claude Code, Gemini & Antigravity", tag: "7 structured MCP tools" },
+      },
+    },
     highlights: [
       {
         label: "INSTALLER SIZE",
@@ -997,6 +1054,8 @@ export const seoPages = [
     sections: [
       {
         id: "why-fossil",
+        eyebrow: "Why Fossil",
+        note: "Visual Disk Analysis",
         heading: "Why Fossil: Instant Visual Disk Analysis Without Bloat",
         body: "Most desktop disk usage analyzers either ship heavy runtimes, consume hundreds of megabytes of RAM on large drives, or lock users into a single operating system. Fossil solves this with a single pure-Rust engine that scans millions of files in seconds while keeping memory overhead tight and installer size around 6 to 12 MB across macOS, Windows, and Linux.",
         bullets: [
@@ -1008,6 +1067,8 @@ export const seoPages = [
       },
       {
         id: "architecture",
+        eyebrow: "Scanning Engine",
+        note: "Arena Memory + Rayon",
         heading: "Rust Cargo Workspace & Arena Memory Architecture",
         body: "Fossil is engineered as a modular Cargo workspace with a clean separation between core filesystem traversal (`fossil-core`), the Model Context Protocol layer (`fossil-mcp`), the standalone CLI binary (`fossil-cli`), and the Tauri + Svelte desktop shell (`src-tauri`). Instead of heap-allocating millions of nested tree nodes, Fossil stores entries in a flat arena with an interned string pool.",
         bullets: [
@@ -1019,6 +1080,8 @@ export const seoPages = [
       },
       {
         id: "cli",
+        eyebrow: "Zero-GUI CLI",
+        note: "Scripts & SSH",
         heading: "Zero-GUI Command-Line Tool (CLI) for Scripts & SSH",
         body: "When you need fast storage diagnostics in a terminal, CI runner, or remote SSH session, the standalone `fossil` CLI runs the exact same parallel Rust engine with zero GUI overhead. Every inspection command supports `--json` for structured machine-readable pipelines.",
         bullets: [
@@ -1037,6 +1100,8 @@ fossil bloat ~/Projects --json`,
       },
       {
         id: "mcp-server",
+        eyebrow: "MCP Server",
+        note: "stdio + Streamable HTTP",
         heading: "Native Model Context Protocol (MCP) Server for AI Assistants",
         body: "Fossil includes a full-featured MCP server so AI assistants, including Claude Desktop, Claude Code, Gemini CLI, Google Antigravity, OpenAI Codex, Cursor, VS Code, and ChatGPT, can inspect storage, search files across all CPU cores, locate build bloat, and safely move unwanted files to Trash with explicit user oversight.",
         bullets: [
@@ -1058,6 +1123,13 @@ fossil mcp serve --http --port 7742`,
       },
       {
         id: "safety-and-privacy",
+        eyebrow: "Safety & Privacy",
+        note: "Trash-First Deletion",
+        platforms: [
+          { os: "macos", label: "macOS", title: "iCloud Drive Aware", detail: "Cloud-only placeholders never downloaded" },
+          { os: "windows", label: "Windows", title: "OneDrive Aware", detail: "Recycle Bin-first deletion" },
+          { os: "linux", label: "Linux", title: "External & Network Drives", detail: "exFAT, FAT32, SMB & FUSE" },
+        ],
         heading: "Safety Guardrails & 100% Local Privacy",
         body: "Storage cleaners and AI-connected tools require strict safety defaults. Fossil runs completely locally with zero telemetry, zero accounts, and zero cloud uploads. Delete actions always route through the operating system Trash or Recycle Bin by default, and critical system directories are guarded against accidental removal.",
         bullets: [
@@ -1132,6 +1204,63 @@ fossil mcp serve --http --port 7742`,
       width: 1024,
       height: 706,
     },
+    showcase: {
+      title: { lead: "Convert Images, Video, Audio & PDFs at", highlight: "Full Hardware Speed." },
+      summary:
+        "Zero cloud uploads. Zero file-size caps. Wandel unifies a lightweight Tauri desktop app, a scriptable headless CLI, and a sandboxed MCP server on top of one multi-core Rust engine.",
+      explorer: {
+        eyebrow: "Interactive Pipeline Simulator",
+        title: "Pick a Workload. Inspect CLI & MCP Execution.",
+        note: "Non-destructive output by default",
+        ctaLabel: "Try Pipeline Simulator",
+        tablistLabel: "Select a media workload",
+        presets: [
+          {
+            id: "webp",
+            title: "Photos → WebP Batch",
+            description: "Max 1920px width, quality 82, multi-core Rayon",
+            tag: "SIMD",
+            panelLabel: "CLI + MCP Output // Image Batch",
+            result: "-74% Payload · 10 Cores",
+            code: `$ wandel convert ./photos --to webp --quality 82 --max-width 1920
+# Safe output: ./photos/apricot_wandel.webp (originals untouched)`,
+            facts: [
+              { label: "MCP Tool", value: "wandel_pipeline (dry-run)" },
+              { label: "Sandbox", value: "--allowed-dir ./photos" },
+            ],
+          },
+          {
+            id: "video",
+            title: "4K Video → H.265 + Reframe",
+            description: "Apple VideoToolbox GPU + 9:16 blur-pad",
+            tag: "GPU",
+            panelLabel: "CLI + MCP Output // GPU Video",
+            result: "hevc_videotoolbox · EBU R128",
+            code: `$ wandel video ./raw.mov --codec hevc --gpu --reframe 9:16 --denoise
+# Encoder: Apple VideoToolbox · Loudness: -14 LUFS`,
+            facts: [
+              { label: "Hardware", value: "VideoToolbox / NVENC / VAAPI" },
+              { label: "Audio", value: "FFT Denoise + Normalize" },
+            ],
+          },
+          {
+            id: "pdf",
+            title: "PDF → Scrub & Page Number",
+            description: "Strip metadata & stamp a footer in pure Rust",
+            tag: "RUST",
+            panelLabel: "CLI + MCP Output // Pure-Rust PDF",
+            result: "0 External Deps · Offline",
+            code: `$ wandel pdf-clean report.pdf -o clean.pdf
+$ wandel pdf-number clean.pdf -o ready.pdf --format "Page {n} of {total}"`,
+            facts: [
+              { label: "Operations", value: "Merge · Split · Stamp · Scrub" },
+              { label: "MCP Start", value: "wandel mcp --allowed-dir" },
+            ],
+          },
+        ],
+        footer: { text: "Compatible with Claude Desktop, Cursor, Windsurf & Antigravity", tag: "wandel_pipeline JSON" },
+      },
+    },
     highlights: [
       {
         label: "PRIVACY",
@@ -1170,6 +1299,8 @@ fossil mcp serve --http --port 7742`,
     sections: [
       {
         id: "why-wandel",
+        eyebrow: "Why Wandel",
+        note: "Private by Default",
         heading: "Why Wandel: Private, High-Speed Media Processing Without Cloud Uploads",
         body: "Online file converters force users to upload private photos, screen recordings, and confidential PDFs to slow, ad-filled servers with file-size caps. Wandel replaces dozens of single-purpose web tools with one offline desktop application, CLI, and MCP server that runs locally at full hardware speed with zero accounts or subscriptions.",
         bullets: [
@@ -1181,6 +1312,12 @@ fossil mcp serve --http --port 7742`,
       },
       {
         id: "media-capabilities",
+        eyebrow: "Parallel Media Engine",
+        note: "SIMD + Rayon + FFmpeg",
+        bars: [
+          { label: "Wandel (Multi-Core Rayon + GPU)", value: "Full Hardware Speed", percent: 92 },
+          { label: "Browser / Cloud Converters", value: "Upload + Queue Bottleneck", percent: 25, muted: true },
+        ],
         heading: "Unified Image, Video, Audio & Pure-Rust PDF Toolkit",
         body: "Wandel handles full-spectrum media pipelines in one interface: modern image formats, GPU video encoding, audio cleanup, and lossless PDF editing backed by a pure-Rust PDF stack.",
         bullets: [
@@ -1191,6 +1328,8 @@ fossil mcp serve --http --port 7742`,
       },
       {
         id: "cli-and-automation",
+        eyebrow: "Headless CLI",
+        note: "Batch Scripts & CI",
         heading: "Headless CLI for Batch Scripts & CI Pipelines",
         body: "For automated developer workflows, build pipelines, and terminal power users, the standalone `wandel` CLI exposes the same parallel Rust conversion engine without launching a GUI.",
         bullets: [
@@ -1210,6 +1349,8 @@ wandel pdf-number clean.pdf -o ready.pdf --format "Page {n} of {total}"`,
       },
       {
         id: "mcp-server",
+        eyebrow: "MCP Server",
+        note: "Sandboxed for AI Agents",
         heading: "Sandboxed Model Context Protocol (MCP) Server for AI Agents",
         body: "Wandel ships with a built-in Model Context Protocol server (`wandel mcp`) so AI assistants such as Claude Desktop, Cursor, Windsurf, and Antigravity can convert, resize, compress, and process local media safely through parallel tool execution and multi-step composable pipelines.",
         bullets: [
@@ -1226,6 +1367,13 @@ wandel mcp --allowed-dir ~/Documents/media`,
       },
       {
         id: "architecture",
+        eyebrow: "Architecture & Releases",
+        note: "Rust Workspace + Tauri",
+        platforms: [
+          { os: "macos", label: "macOS", title: "Apple Silicon + Intel", detail: "VideoToolbox H.264/HEVC" },
+          { os: "windows", label: "Windows", title: "64-bit Native", detail: "NVIDIA, Intel & AMD encoders" },
+          { os: "linux", label: "Linux", title: "AppImage · .deb · .rpm", detail: "Hardware encoders & multi-core" },
+        ],
         heading: "Rust, SIMD, Rayon & GPU Hardware Architecture",
         body: "Wandel separates its high-throughput Rust processing crates from the TypeScript + Tauri desktop shell. Image pipelines combine SIMD and Rayon thread pools, video encoding dynamically selects platform hardware encoders via local FFmpeg sidecars, and PDF operations run natively in pure Rust.",
         bullets: [
@@ -1301,6 +1449,81 @@ wandel mcp --allowed-dir ~/Documents/media`,
       width: 738,
       height: 715,
     },
+    showcase: {
+      title: { lead: "Ask Your Company Knowledge and Get", highlight: "Cited, Auditable Answers." },
+      summary:
+        "Rudix syncs Google Drive, Notion, Confluence, and uploaded documents into a self-hosted RAG platform with source citations, confidence scores, RBAC, and Langfuse tracing, using cloud or fully local models.",
+      explorer: {
+        eyebrow: "Interactive Pipeline Explorer",
+        title: "Pick a Stage. Trace the RAG Pipeline.",
+        note: "Deterministic retrieval before generation",
+        ctaLabel: "Explore the Pipeline",
+        tablistLabel: "Select a pipeline stage",
+        presets: [
+          {
+            id: "deploy",
+            title: "Self-Host with Docker",
+            description: "Clone, configure, and start the full stack",
+            tag: "DOCKER",
+            panelLabel: "Deployment // Docker Compose",
+            result: "Your Infrastructure",
+            code: `$ git clone https://github.com/meghrazchi/rudix.git && cd rudix
+$ cp .env.example .env
+$ docker compose up -d`,
+            facts: [
+              { label: "Models", value: "OpenAI · Ollama · vLLM · LiteLLM" },
+              { label: "Mode", value: "Cloud or air-gapped" },
+            ],
+          },
+          {
+            id: "ingest",
+            title: "Ingest Knowledge",
+            description: "Connectors and uploads, processed asynchronously",
+            tag: "CELERY",
+            panelLabel: "Pipeline Trace // Ingestion",
+            result: "Async Celery Workers",
+            code: `# Sources: Google Drive · Notion · Confluence · PDF · DOCX · TXT
+→ OCR → chunking → embeddings
+→ Qdrant vector index`,
+            facts: [
+              { label: "API", value: "FastAPI" },
+              { label: "Vector Store", value: "Qdrant" },
+            ],
+          },
+          {
+            id: "ask",
+            title: "Ask with Citations",
+            description: "Permission-aware retrieval, grounded answers",
+            tag: "RAG",
+            panelLabel: "Pipeline Trace // Query",
+            result: "Citations + Confidence",
+            code: `→ permission-aware retrieval (organization scope + RBAC)
+→ deterministic Qdrant search before generation
+→ answer with source citations, confidence score & conflict checks`,
+            facts: [
+              { label: "Surfaces", value: "Web · Slack · Teams" },
+              { label: "Tracing", value: "Langfuse (redacted)" },
+            ],
+          },
+          {
+            id: "agents",
+            title: "Agentic Mode via MCP",
+            description: "Tools, resources & prompts for AI agents",
+            tag: "MCP",
+            panelLabel: "Pipeline Trace // MCP Server",
+            result: "Scoped Agent Retrieval",
+            code: `# MCP server exposes tools, resources & prompts
+→ agentic retrieval within explicit scope boundaries
+→ citation-grounded answers with an audit trail`,
+            facts: [
+              { label: "Access", value: "Organization-scoped" },
+              { label: "Audit", value: "Ingestion + query paths" },
+            ],
+          },
+        ],
+        footer: { text: "Web workspace, Slack & Microsoft Teams bots, and an MCP server", tag: "getrudix.com" },
+      },
+    },
     highlights: [
       {
         label: "DEPLOYMENT",
@@ -1340,6 +1563,8 @@ wandel mcp --allowed-dir ~/Documents/media`,
     sections: [
       {
         id: "architecture",
+        eyebrow: "Architecture",
+        note: "FastAPI + Celery + Qdrant",
         heading: "Architecture & Pipeline Flow",
         body: "Upload or connector sync → OCR and parsing → semantic chunking → embeddings → Qdrant vector search → permission-filtered context assembly → LLM generation. Asynchronous ingestion and indexing run on Celery workers so the FastAPI backend stays responsive under heavy document loads, paired with a Next.js workspace and Docker Compose deployment.",
         bullets: [
@@ -1358,6 +1583,8 @@ docker compose up -d`,
       },
       {
         id: "connectors-and-models",
+        eyebrow: "Models & Agents",
+        note: "Bring Your Own Model",
         heading: "Bring Your Own Model, Agentic Mode & MCP Server",
         body: "Rudix is OpenAI-compatible out of the box and supports fully local, offline inference via Ollama, vLLM, or LiteLLM for both generation and embeddings. It also includes an MCP server deployment mode and agentic capabilities so external AI tools such as Claude, Cursor, and Antigravity can query organization knowledge safely.",
         bullets: [
@@ -1369,6 +1596,8 @@ docker compose up -d`,
       },
       {
         id: "security",
+        eyebrow: "Security",
+        note: "Organization-Scoped RBAC",
         heading: "Multi-Tenant Security & Access Control",
         body: "Built for multi-organization deployments from the start. Every protected API route verifies authentication, organization membership, and document ownership before retrieval so context isolation is enforced before prompts ever reach the model.",
         bullets: [
@@ -1379,6 +1608,8 @@ docker compose up -d`,
       },
       {
         id: "observability",
+        eyebrow: "Trust & Observability",
+        note: "Langfuse Tracing",
         heading: "Trust, Evaluation & Observability",
         body: "Every response traces back to exact source passages with confidence scoring and source-conflict detection. Built-in Langfuse LLM observability, audit logs, and usage/cost analytics make retrieval quality, latency, and token spend measurable in production.",
         bullets: [
@@ -1450,6 +1681,81 @@ docker compose up -d`,
       width: 695,
       height: 1061,
     },
+    showcase: {
+      title: { lead: "Run Team Finance in One", highlight: "Workspace-Scoped Platform." },
+      summary:
+        "BillPilot brings accounts, transfers, budgets, recurring invoices, receipt intake, and cashflow reporting into one workspace, built on Spring Boot, Kotlin, Angular 19, PostgreSQL, and Auth0.",
+      explorer: {
+        eyebrow: "Interactive Workflow Explorer",
+        title: "Pick a Workflow. Trace the Request Path.",
+        note: "Every request scoped to one workspace",
+        ctaLabel: "Explore Workflows",
+        tablistLabel: "Select a finance workflow",
+        presets: [
+          {
+            id: "receipt",
+            title: "Receipt Intake",
+            description: "OpenAI extraction with human confirmation",
+            tag: "AI",
+            panelLabel: "Workflow Trace // Receipt Intake",
+            result: "Human-in-the-Loop",
+            code: `→ upload receipt (attachment stored with the transaction)
+→ OpenAI extracts merchant · date · amount · category
+→ operator reviews & confirms → ledger transaction`,
+            facts: [
+              { label: "Validation", value: "Deterministic checks" },
+              { label: "Commit", value: "Only after confirmation" },
+            ],
+          },
+          {
+            id: "scoped-request",
+            title: "Scoped API Request",
+            description: "Auth0 JWT plus an explicit workspace header",
+            tag: "AUTH",
+            panelLabel: "Request Trace // Spring Boot API",
+            result: "No Cross-Tenant Reads",
+            code: `→ Angular 19 client: Auth0 OIDC login → JWT
+→ Authorization: Bearer <jwt> + X-Workspace-Id
+→ verify signature, role claims & membership → query PostgreSQL`,
+            facts: [
+              { label: "Identity", value: "Auth0 OIDC / JWT" },
+              { label: "Tenancy", value: "X-Workspace-Id" },
+            ],
+          },
+          {
+            id: "recurring",
+            title: "Recurring Invoices",
+            description: "Templates, rules & execution history",
+            tag: "RULES",
+            panelLabel: "Workflow Trace // Recurring Rules",
+            result: "Auditable Runs",
+            code: `→ define recurring transaction or invoice template
+→ scheduled execution creates the entries
+→ execution history recorded per template`,
+            facts: [
+              { label: "Budgets", value: "Monthly per category" },
+              { label: "Notifications", value: "Resend email" },
+            ],
+          },
+          {
+            id: "reporting",
+            title: "Cashflow Reporting",
+            description: "Operator views across the workspace",
+            tag: "KPI",
+            panelLabel: "Workflow Trace // Reporting",
+            result: "7 Reporting Views",
+            code: `# Overview · Cashflow · Budgets · Invoices · Risk · Forecast · Operations
+→ balances across connected accounts
+→ spending by budget category & reserve trend`,
+            facts: [
+              { label: "Data", value: "PostgreSQL + Flyway" },
+              { label: "Frontend", value: "Angular 19 dashboards" },
+            ],
+          },
+        ],
+        footer: { text: "Spring Boot + Kotlin API · Angular 19 · PostgreSQL · Auth0 · OpenAI", tag: "Workspace-first" },
+      },
+    },
     highlights: [
       {
         label: "TENANCY",
@@ -1488,6 +1794,8 @@ docker compose up -d`,
     sections: [
       {
         id: "overview",
+        eyebrow: "Financial Operations",
+        note: "Workspace-First",
         heading: "Workspace-First Financial Operations",
         body: "Teams often split day-to-day finance across spreadsheets, receipt folders, and disconnected invoice trackers. BillPilot consolidates workspace accounts, transfers, budgets, recurring rules, and operator reporting into a single workspace-scoped application with strict consistency checks.",
         bullets: [
@@ -1499,6 +1807,8 @@ docker compose up -d`,
       },
       {
         id: "architecture",
+        eyebrow: "Architecture",
+        note: "Spring Boot + Kotlin",
         heading: "Spring Boot, Kotlin & Angular 19 Architecture",
         body: "The backend is engineered as a modular Spring Boot API in Kotlin backed by PostgreSQL and Flyway schema migrations. The Angular 19 frontend handles OIDC login via Auth0, passes JWT tokens alongside an explicit `X-Workspace-Id` header on every request, and integrates Resend for transactional emails and dedicated attachment storage for receipts.",
         bullets: [
@@ -1509,6 +1819,8 @@ docker compose up -d`,
       },
       {
         id: "ai-receipt-intake",
+        eyebrow: "AI Receipt Intake",
+        note: "Human-in-the-Loop",
         heading: "Human-in-the-Loop AI Receipt Extraction",
         body: "Instead of treating AI as an unchecked black box, BillPilot uses OpenAI to ingest uploaded receipts and extract structured fields (merchant, date, amount, category) into a review step so operators confirm entries before they become ledger transactions.",
         bullets: [
@@ -1519,6 +1831,8 @@ docker compose up -d`,
       },
       {
         id: "security",
+        eyebrow: "Multi-Tenant Security",
+        note: "Auth0 + X-Workspace-Id",
         heading: "Multi-Tenant Isolation & Auth0 Permissions",
         body: "Financial data demands clear authorization boundaries. Every protected endpoint validates Auth0 JWT signatures, role claims, and workspace membership before querying or mutating records.",
         bullets: [
@@ -1580,6 +1894,81 @@ docker compose up -d`,
       width: 1215,
       height: 1003,
     },
+    showcase: {
+      title: { lead: "Learn Vocabulary with Spaced Repetition and", highlight: "AI Conversation Practice." },
+      summary:
+        "Word Ladder combines focused flashcard study, pgvector semantic search, AI conversation practice, and progress tracking in an offline-ready PWA built on NestJS, Fastify, React, Prisma, and PostgreSQL.",
+      explorer: {
+        eyebrow: "Interactive Flow Explorer",
+        title: "Pick a Flow. Trace the Learning Stack.",
+        note: "Typed TypeScript end to end",
+        ctaLabel: "Explore Learning Flows",
+        tablistLabel: "Select a learning flow",
+        presets: [
+          {
+            id: "study",
+            title: "Daily Study Session",
+            description: "Single-card focus with spaced repetition",
+            tag: "SRS",
+            panelLabel: "Flow Trace // Study Session",
+            result: "Streaks & Weekly Goals",
+            code: `→ next due card from the spaced repetition schedule
+→ answer → schedule updated → activity points
+→ milestones, streaks & weekly goals tracked`,
+            facts: [
+              { label: "Client", value: "Offline-ready PWA" },
+              { label: "Health", value: "Live API heartbeat" },
+            ],
+          },
+          {
+            id: "search",
+            title: "Semantic Word Search",
+            description: "Meaning-based lookup with pgvector",
+            tag: "VECTOR",
+            panelLabel: "Flow Trace // Semantic Search",
+            result: "One Database",
+            code: `→ query → OpenAI-compatible embedding
+→ pgvector similarity search in PostgreSQL
+→ learner data & vectors stay in one store`,
+            facts: [
+              { label: "ORM", value: "Prisma" },
+              { label: "Models", value: "Configurable endpoints" },
+            ],
+          },
+          {
+            id: "practice",
+            title: "AI Conversation Practice",
+            description: "Chat practice and writing feedback",
+            tag: "AI",
+            panelLabel: "Flow Trace // AI Practice",
+            result: "Token Accounting",
+            code: `→ learner message → OpenAI-compatible chat endpoint
+→ feedback on vocabulary & writing
+→ token accounting + global rate limiting in the API`,
+            facts: [
+              { label: "API", value: "NestJS + Fastify" },
+              { label: "Limits", value: "Global rate limiting" },
+            ],
+          },
+          {
+            id: "deploy",
+            title: "Ship to Production",
+            description: "Tested, containerized GitLab delivery",
+            tag: "CI/CD",
+            panelLabel: "Flow Trace // Delivery",
+            result: "Automated Pipeline",
+            code: `→ git hooks: lint & tests before commit
+→ GitLab CI: test → build → Docker image
+→ containerized deployment`,
+            facts: [
+              { label: "Auth", value: "JWT refresh + Google OAuth" },
+              { label: "Runtime", value: "Docker Compose" },
+            ],
+          },
+        ],
+        footer: { text: "React + Vite PWA · NestJS + Fastify API · PostgreSQL + pgvector", tag: "Docker + GitLab CI" },
+      },
+    },
     highlights: [
       {
         label: "EXPERIENCE",
@@ -1618,6 +2007,8 @@ docker compose up -d`,
     sections: [
       {
         id: "study-workflow",
+        eyebrow: "Study Workflow",
+        note: "Spaced Repetition",
         heading: "Focused Study Workflow & Spaced Repetition",
         body: "Word Ladder presents one active vocabulary card at a time with lemma details, pronunciation, personal notes, and contextual example sentences. Learners choose from three explicit review outcomes (`Retry later`, `Easy pass`, or `Pass & schedule review`), while lower stat cards track queue size, streaks, weekly goals, milestones, and AI token consumption.",
         bullets: [
@@ -1628,6 +2019,8 @@ docker compose up -d`,
       },
       {
         id: "semantic-search-and-ai",
+        eyebrow: "Semantic Search & AI",
+        note: "pgvector + OpenAI",
         heading: "pgvector Semantic Search & AI Practice",
         body: "Rather than relying only on exact keyword matching, Word Ladder generates vector embeddings (`text-embedding-3-small`) stored directly in PostgreSQL with `pgvector`. Learners can search their vocabulary semantically by meaning or context, practice conversations, and receive AI writing feedback.",
         bullets: [
@@ -1638,6 +2031,8 @@ docker compose up -d`,
       },
       {
         id: "architecture-and-cicd",
+        eyebrow: "Backend & Delivery",
+        note: "NestJS + GitLab CI",
         heading: "NestJS + Fastify Backend & Production Delivery",
         body: "The stack pairs a Vite + React frontend with a high-throughput NestJS + Fastify backend and Prisma ORM. Authentication supports JWT access/refresh tokens plus optional Google OAuth, while Docker Compose and GitLab CI/CD automate linting, testing, container builds, and SSH deployments.",
         bullets: [

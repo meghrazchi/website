@@ -4,6 +4,30 @@ declare module "@/content/site.mdx" {
   export type MetricTone = "positive" | "neutral";
   export type IconName = import("@/components/shared/icon").IconName;
   export type ProjectCategoryId = "ai-rag" | "mcp-cli" | "enterprise";
+  export type ProjectShowcase = {
+    readonly title: { readonly lead: string; readonly highlight: string };
+    readonly summary: string;
+    readonly explorer: {
+      readonly eyebrow: string;
+      readonly title: string;
+      readonly note: string;
+      /** Hero button that jumps to the explorer. */
+      readonly ctaLabel: string;
+      readonly tablistLabel: string;
+      readonly presets: readonly {
+        readonly id: string;
+        readonly title: string;
+        readonly description: string;
+        readonly tag: string;
+        readonly panelLabel: string;
+        readonly result: string;
+        /** Terminal lines: commands start with "$ ", comments with "# ", steps with "→ ". */
+        readonly code: string;
+        readonly facts: readonly { readonly label: string; readonly value: string }[];
+      }[];
+      readonly footer: { readonly text: string; readonly tag: string };
+    };
+  };
   type LinkCopy = { readonly label: string; readonly href: string };
 
   export const siteConfig: {
@@ -86,20 +110,24 @@ declare module "@/content/site.mdx" {
       readonly allLabel: string;
       readonly searchLabel: string;
       readonly searchPlaceholder: string;
-      /** Uses {shown} and {total} placeholders. */
+      readonly emptyTitle: string;
+      readonly emptyText: string;
       readonly resultsLabel: string;
-      readonly emptyLabel: string;
-      readonly resetLabel: string;
       readonly flagshipSlugs: readonly string[];
-      readonly flagship: { readonly title: string; readonly meta: string };
-      readonly more: { readonly title: string; readonly meta: string };
+      readonly flagshipLabel: string;
       readonly caseStudyLabel: string;
-      readonly caseStudyShortLabel: string;
-      readonly standards: {
-        readonly eyebrow: string;
-        readonly title: string;
-        readonly items: readonly { readonly title: string; readonly description: string }[];
-      };
+    };
+    /** Project case study pages (/projects/<slug>). */
+    readonly caseStudy: {
+      readonly breadcrumbHome: string;
+      readonly breadcrumbProjects: string;
+      readonly githubLabel: string;
+      readonly gitlabLabel: string;
+      readonly websiteLabel: string;
+      readonly downloadLabel: string;
+      readonly statsLabel: string;
+      readonly relatedTitle: string;
+      readonly guides: readonly LinkCopy[];
     };
     readonly metrics: {
       readonly ariaLabel: string;
@@ -431,7 +459,25 @@ declare module "@/content/site.mdx" {
         readonly title: string;
         readonly code: string;
       };
+      /** Case studies: short label on the right of the section eyebrow. */
+      readonly note?: string;
+      /** Case studies: qualitative comparison bars (percent = bar fill, 0-100). */
+      readonly bars?: readonly {
+        readonly label: string;
+        readonly value: string;
+        readonly percent: number;
+        readonly muted?: boolean;
+      }[];
+      /** Case studies: supported platforms / builds. */
+      readonly platforms?: readonly {
+        readonly os: "macos" | "windows" | "linux";
+        readonly label: string;
+        readonly title: string;
+        readonly detail: string;
+      }[];
     }[];
+    /** Case studies: hero copy and the interactive scenario explorer. */
+    readonly showcase?: ProjectShowcase;
     readonly faqs?: readonly {
       readonly question: string;
       readonly answer: string;

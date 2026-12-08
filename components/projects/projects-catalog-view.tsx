@@ -2,32 +2,27 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Container } from "@/components/shared/container";
-import { ProjectCard, type CatalogProject } from "@/components/projects/project-card";
-import { ProjectCatalog, type CatalogGroup } from "@/components/projects/project-catalog";
+import { Icon } from "@/components/shared/icon";
+import { cardSrcSet } from "@/components/projects/card-image";
+import { GitHubMark } from "@/components/projects/case-study/parts";
+import { ProjectFilter, type FilterItem } from "@/components/projects/project-filter";
 import { seoPagesByPath, type SeoPage } from "@/lib/seo-pages";
 import { highlights, projectCategories, siteConfig, siteCopy } from "@/lib/site";
 
-type ProjectsCatalogViewProps = {
-  page: SeoPage;
-};
-
 const copy = siteCopy.projectsPage;
+/** The image takes 5 of 12 columns of the max-w-5xl list from lg up (~380px). */
+const IMAGE_SIZES = "(min-width: 1024px) 380px, calc(100vw - 32px)";
 
-function caseStudyPage(path: string) {
-  return seoPagesByPath[path.replace(/\/$/, "") as SeoPage["path"]];
-}
-
-const projects: CatalogProject[] = highlights.map((project) => ({
-  ...project,
-  previewAlt:
-    project.previewAlt ??
-    caseStudyPage(project.caseStudyPath)?.previewImage?.alt ??
-    `${project.title} application preview`,
-}));
+type Project = (typeof highlights)[number];
 
 const categoryLabel = Object.fromEntries(projectCategories.map((c) => [c.id, c.label]));
 
-function keywordsFor(project: CatalogProject) {
+function previewAlt(project: Project) {
+  const page = seoPagesByPath[project.caseStudyPath.replace(/\/$/, "") as SeoPage["path"]];
+  return project.previewAlt ?? page?.previewImage?.alt ?? `${project.title} application preview`;
+}
+
+function keywordsFor(project: Project) {
   return [
     project.title,
     project.subtitle,
@@ -40,54 +35,121 @@ function keywordsFor(project: CatalogProject) {
     .toLowerCase();
 }
 
-export function ProjectsCatalogView({ page }: ProjectsCatalogViewProps) {
-  const flagship = projects.filter((p) => copy.flagshipSlugs.includes(p.slug));
-  const more = projects.filter((p) => !copy.flagshipSlugs.includes(p.slug));
+function linkHost(url: string) {
+  return new URL(url).host.replace(/^www\./, "");
+}
 
-  const groups: CatalogGroup[] = [
-    {
-      id: "flagship",
-      title: copy.flagship.title,
-      meta: copy.flagship.meta,
-      layout: "flagship",
-      items: flagship.map((project, index) => ({
-        slug: project.slug,
-        categories: project.categories,
-        keywords: keywordsFor(project),
-        card: (
-          <ProjectCard
-            project={project}
-            variant="flagship"
-            caseStudyLabel={copy.caseStudyLabel}
-            eager
-            highPriority={index === 0}
-          />
-        ),
-      })),
-    },
-    {
-      id: "more-systems",
-      title: copy.more.title,
-      meta: copy.more.meta,
-      layout: "grid",
-      items: more.map((project) => ({
-        slug: project.slug,
-        categories: project.categories,
-        keywords: keywordsFor(project),
-        card: (
-          <ProjectCard project={project} variant="compact" caseStudyLabel={copy.caseStudyShortLabel} />
-        ),
-      })),
-    },
-  ];
+const metaLinkClass =
+  "inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground";
+
+function ProjectRow({ project, eager }: { project: Project; eager: boolean }) {
+  const flagship = copy.flagshipSlugs.includes(project.slug);
+  const isGitLab = project.repositoryUrl?.includes("gitlab.com");
+
+  return (
+    <article
+      aria-labelledby={`${project.slug}-title`}
+      className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8"
+    >
+      <Link
+        href={project.caseStudyPath}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="group block overflow-hidden rounded-2xl border border-border bg-surface-low lg:col-span-5"
+      >
+        {/* Plain <img>: with `images.unoptimized` next/image cannot emit a srcset. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={project.cardImage.src}
+          srcSet={cardSrcSet(project.cardImage)}
+          sizes={IMAGE_SIZES}
+          alt={previewAlt(project)}
+          width={project.cardImage.width}
+          height={project.cardImage.height}
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
+          decoding="async"
+          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+        />
+      </Link>
+
+      <div className="flex flex-col gap-3 lg:col-span-7">
+        {flagship ? (
+          <p className="flex items-center gap-2 font-mono text-[11px] font-medium text-success">
+            <span className="size-1.5 shrink-0 rounded-full bg-success" aria-hidden="true" />
+            {project.status} · {copy.flagshipLabel}
+          </p>
+        ) : (
+          <p className="font-mono text-[11px] font-medium text-primary">
+            {categoryLabel[project.categories[0]]} · {project.status}
+          </p>
+        )}
+
+        <h2
+          id={`${project.slug}-title`}
+          className="text-balance font-display text-2xl font-semibold leading-8 tracking-tight text-foreground"
+        >
+          <Link href={project.caseStudyPath} className="transition-colors hover:text-primary">
+            {project.title}: {project.subtitle}
+          </Link>
+        </h2>
+
+        <p className="text-pretty text-[15px] leading-6 text-muted-foreground">{project.summary}</p>
+
+        <p className="font-mono text-[11px] font-medium text-muted-foreground">{project.stack.join(" · ")}</p>
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2">
+          <Link
+            href={project.caseStudyPath}
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-primary transition-opacity hover:opacity-80"
+          >
+            {copy.caseStudyLabel}
+            <Icon name="arrow-right" className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          {project.websiteUrl ? (
+            <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" className={metaLinkClass}>
+              {linkHost(project.websiteUrl)}
+              <Icon name="external-link" className="size-3.5" />
+            </a>
+          ) : null}
+          {project.repositoryUrl ? (
+            <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" className={metaLinkClass}>
+              {isGitLab ? <Icon name="code" className="size-3.5" /> : <GitHubMark />}
+              {isGitLab ? "GitLab" : "GitHub"}
+            </a>
+          ) : null}
+          {project.downloadUrl ? (
+            <a href={project.downloadUrl} target="_blank" rel="noopener noreferrer" className={metaLinkClass}>
+              <Icon name="download" className="size-3.5" />
+              {siteCopy.caseStudy.downloadLabel}
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * /projects: minimal header with category pills and a search box over a single-column list,
+ * one row per project (screenshot left, story right). The site footer carries the contact card.
+ */
+export function ProjectsCatalogView({ page }: { page: SeoPage }) {
+  const projects = highlights;
+
+  const items: FilterItem[] = projects.map((project, index) => ({
+    slug: project.slug,
+    categories: project.categories,
+    keywords: keywordsFor(project),
+    row: <ProjectRow project={project} eager={index === 0} />,
+  }));
 
   const categories = projectCategories.map((category) => ({
     ...category,
-    count: projects.filter((p) => p.categories.includes(category.id)).length,
+    count: projects.filter((project) => project.categories.includes(category.id)).length,
   }));
 
   const pageUrl = `${siteConfig.url}/projects/`;
-  const ordered = [...flagship, ...more];
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -104,8 +166,8 @@ export function ProjectsCatalogView({ page }: ProjectsCatalogViewProps) {
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         mainEntity: {
           "@type": "ItemList",
-          numberOfItems: ordered.length,
-          itemListElement: ordered.map((project, index) => ({
+          numberOfItems: projects.length,
+          itemListElement: projects.map((project, index) => ({
             "@type": "ListItem",
             position: index + 1,
             name: project.title,
@@ -134,75 +196,44 @@ export function ProjectsCatalogView({ page }: ProjectsCatalogViewProps) {
       />
       <SiteHeader />
       <main id="top" className="flex-1">
-        <Container className="flex flex-col gap-12 pt-10 pb-4 md:gap-14 md:pt-12">
-          <div className="flex flex-col gap-8">
-            <header className="flex flex-col gap-4">
-              <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted-foreground">
-                <ol className="flex items-center gap-2">
-                  <li className="flex items-center gap-2">
-                    <Link href="/" className="transition-colors duration-150 hover:text-foreground">
-                      {copy.breadcrumbHome}
-                    </Link>
-                    <span aria-hidden="true">/</span>
-                  </li>
-                  <li aria-current="page" className="text-foreground">
-                    {copy.breadcrumbCurrent}
-                  </li>
-                </ol>
-              </nav>
-              <div className="flex flex-col gap-3">
-                <h1 className="max-w-4xl font-display text-[32px] leading-[38px] font-bold tracking-tight text-balance text-foreground md:text-5xl md:leading-[56px]">
-                  {copy.titleLead} <span className="text-primary">{copy.titleHighlight}</span>
-                </h1>
-                <p className="max-w-3xl text-lg leading-7 text-pretty text-muted-foreground">
-                  {copy.description}
-                </p>
-              </div>
-            </header>
+        <Container>
+          <div className="mx-auto flex max-w-5xl flex-col gap-4 pb-16 pt-12 md:pb-20 md:pt-14">
+            <nav aria-label="Breadcrumb" className="font-mono text-[11px] text-muted-foreground">
+              <ol className="flex items-center gap-2">
+                <li className="flex items-center gap-2">
+                  <Link href="/" className="transition-colors hover:text-foreground">
+                    {copy.breadcrumbHome}
+                  </Link>
+                  <span aria-hidden="true">/</span>
+                </li>
+                <li aria-current="page" className="text-foreground">
+                  {copy.breadcrumbCurrent}
+                </li>
+              </ol>
+            </nav>
 
-            <ProjectCatalog
-              groups={groups}
+            <h1 className="text-balance font-display text-[32px] font-bold leading-[38px] tracking-tight text-foreground md:text-5xl md:leading-[56px]">
+              {copy.titleLead} <span className="text-primary">{copy.titleHighlight}</span>
+            </h1>
+
+            <p className="max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg">
+              {copy.description}
+            </p>
+
+            <ProjectFilter
+              items={items}
               categories={categories}
               copy={{
                 filterLabel: copy.filterLabel,
                 allLabel: copy.allLabel,
                 searchLabel: copy.searchLabel,
                 searchPlaceholder: copy.searchPlaceholder,
+                emptyTitle: copy.emptyTitle,
+                emptyText: copy.emptyText,
                 resultsLabel: copy.resultsLabel,
-                emptyLabel: copy.emptyLabel,
-                resetLabel: copy.resetLabel,
               }}
             />
           </div>
-
-          <section
-            aria-labelledby="standards-heading"
-            className="flex flex-col gap-6 border-t border-border pt-12 md:pt-14"
-          >
-            <div className="flex flex-col gap-1">
-              <p className="font-mono text-xs font-medium tracking-wide text-primary uppercase">
-                {copy.standards.eyebrow}
-              </p>
-              <h2
-                id="standards-heading"
-                className="font-display text-[28px] leading-9 font-bold tracking-tight text-foreground md:text-[32px] md:leading-10"
-              >
-                {copy.standards.title}
-              </h2>
-            </div>
-            <ul className="grid grid-cols-1 gap-6 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
-              {copy.standards.items.map((item) => (
-                <li key={item.title} className="flex flex-col gap-1.5">
-                  <h3 className="font-display text-base leading-6 font-semibold text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="text-[13px] leading-5 text-pretty text-muted-foreground">
-                    {item.description}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
         </Container>
       </main>
       <SiteFooter />

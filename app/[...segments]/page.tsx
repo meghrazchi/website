@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ProjectPageView } from "@/components/projects/case-study/project-page-view";
 import { ProjectsCatalogView } from "@/components/projects/projects-catalog-view";
 import { AiPageView } from "@/components/ai/ai-page-view";
 import { BackendPageView } from "@/components/backend/backend-page-view";
@@ -47,6 +48,9 @@ export default async function SeoContentPage({ params }: PageProps) {
   }
   if (page.path === "/ai-engineering") {
     return <AiPageView page={page} />;
+  }
+  if (page.path.startsWith("/projects/")) {
+    return <ProjectPageView page={page} />;
   }
   return <SeoPageView page={page} />;
 }
