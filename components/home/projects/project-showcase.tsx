@@ -36,7 +36,7 @@ export function ProjectShowcase() {
     return {
       ...project,
       categoryLabels: project.categories.map((id) => categoryLabels.get(id) ?? id),
-      preview: preview ? spotlightPreview(project.spotlightImages, preview.alt) : null,
+      preview: preview ? spotlightPreview(project.spotlightImages, project.previewAlt ?? preview.alt) : null,
     };
   });
 

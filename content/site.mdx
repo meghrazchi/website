@@ -306,8 +306,9 @@ export const highlights = [
       { label: "Models", value: "Cloud / Local" },
       { label: "Protocol", value: "MCP Native" },
     ],
-    cardImage: { src: "/projects/rudix/rudix-card.webp", width: 960, height: 600 },
-    spotlightImages: [{ src: "/projects/rudix/rudix-spotlight-640.webp", width: 640 }, { src: "/projects/rudix/rudix-spotlight-1024.webp", width: 1024 }],
+    cardImage: { src: "/projects/rudix/rudix-card.webp", width: 738, height: 461 },
+    spotlightImages: [{ src: "/projects/rudix/rudix-spotlight-640.webp", width: 640 }, { src: "/projects/rudix/rudix-spotlight-738.webp", width: 738 }],
+    previewAlt: "Rudix chat answering a question about Q4 enterprise ARR and SOC 2 audit results with a verified, cited answer, 96.4% confidence, a linked source PDF, and a quoted passage",
     problem:
       "Teams lose hours searching Google Drive, Notion, and Confluence, and cannot tell whether an AI answer is grounded in the right source.",
     solution:
@@ -500,7 +501,6 @@ export const stackGraph = {
     allLabel: "All Domains",
     graphLabel: "Knowledge graph connecting engineering domains to core technologies and the production systems they power",
     columns: { domains: "Domains", technologies: "Core Technologies", systems: "Production Systems" },
-    hint: "Hover, focus, or click a node to trace the stack",
     defaultBadge: "Core Architecture",
     defaultTitle: "Production Systems Graph",
     defaultDescription: "{domains} domains → {technologies} core technologies → {systems} production systems",
@@ -1294,12 +1294,12 @@ wandel mcp --allowed-dir ~/Documents/media`,
       height: 1024,
     },
     previewImage: {
-      src: "/projects/rudix/rudix-rag-pipeline-explorer-preview.webp",
-      alt: "Rudix RAG Pipeline Explorer showing document ingestion stages (upload, extract, chunk, embed, upsert) and query stages (retrieve, rerank, LLM) with node inputs, outputs, and metrics",
+      src: "/projects/rudix/rudix-chat-preview.webp",
+      alt: "Rudix chat answering a question about Q4 enterprise ARR and SOC 2 audit results with a verified, cited answer, 96.4% confidence, a linked source PDF, and a quoted passage",
       caption:
-        "Rudix Pipeline Explorer tracing a document through ingestion (upload, extract, chunk, embed, upsert) and the query path (retrieve, rerank, LLM) with per-node inputs, outputs, config, and metrics.",
-      width: 1024,
-      height: 761,
+        "Rudix chat: a verified answer grounded in 14,820 workspace documents, with inline citations, a confidence score, the linked source page, and the quoted passage it relies on.",
+      width: 738,
+      height: 715,
     },
     highlights: [
       {

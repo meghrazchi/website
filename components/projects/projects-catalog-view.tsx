@@ -20,7 +20,9 @@ function caseStudyPage(path: string) {
 const projects: CatalogProject[] = highlights.map((project) => ({
   ...project,
   previewAlt:
-    caseStudyPage(project.caseStudyPath)?.previewImage?.alt ?? `${project.title} application preview`,
+    project.previewAlt ??
+    caseStudyPage(project.caseStudyPath)?.previewImage?.alt ??
+    `${project.title} application preview`,
 }));
 
 const categoryLabel = Object.fromEntries(projectCategories.map((c) => [c.id, c.label]));

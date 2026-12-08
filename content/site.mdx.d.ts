@@ -218,6 +218,8 @@ declare module "@/content/site.mdx" {
     };
     /** 16:10 top crops for the home spotlight preview, smallest first (rendered as a srcset). */
     readonly spotlightImages: readonly { readonly src: string; readonly width: number }[];
+    /** Alt text for the card/spotlight screenshot when it differs from the case study preview. */
+    readonly previewAlt?: string;
     readonly problem: string;
     readonly solution: string;
     readonly keyFeatures: readonly { readonly icon: IconName; readonly label: string }[];
@@ -242,7 +244,6 @@ declare module "@/content/site.mdx" {
       readonly allLabel: string;
       readonly graphLabel: string;
       readonly columns: { readonly domains: string; readonly technologies: string; readonly systems: string };
-      readonly hint: string;
       readonly defaultBadge: string;
       readonly defaultTitle: string;
       readonly defaultDescription: string;
