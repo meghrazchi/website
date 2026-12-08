@@ -8,7 +8,7 @@ export function HeroSection() {
   const { hero } = siteCopy;
 
   return (
-    <section aria-labelledby="hero-title" className="pt-10 pb-12 md:pt-14">
+    <section aria-labelledby="hero-title" className="pt-10 pb-6 md:pt-14">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="flex flex-col gap-6 lg:col-span-7">
           <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-surface-low px-3 py-1.5 font-mono text-xs text-muted-foreground">

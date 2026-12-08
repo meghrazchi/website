@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { highlights, projectCategories, siteCopy } from "@/lib/site";
 import { seoPagesByPath, type SeoPage } from "@/lib/seo-pages";
 import { ProjectSpotlight, type ShowcaseProject } from "./project-spotlight";
+import { thumbnailSrcSet } from "./thumbnail";
 
 function toSeoPath(caseStudyPath: string) {
   return caseStudyPath.replace(/\/+$/, "") as SeoPage["path"];
@@ -70,12 +71,17 @@ export function ProjectShowcase() {
                 href={project.caseStudyPath}
                 className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface-low transition-colors duration-150 hover:border-primary"
               >
-                <Image
+                {/* Plain <img>: with `images.unoptimized` next/image cannot emit a srcset. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={project.thumbnail}
+                  srcSet={thumbnailSrcSet(project.thumbnail)}
+                  sizes="(min-width: 640px) 50vw, 46vw"
                   alt=""
                   width={448}
                   height={280}
-                  sizes="(min-width: 640px) 50vw, 45vw"
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[16/10] w-full border-b border-border object-cover object-top"
                 />
                 <span className="flex flex-1 flex-col gap-1.5 p-3 sm:p-4">

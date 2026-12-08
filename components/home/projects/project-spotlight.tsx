@@ -14,6 +14,7 @@ import {
 import type { highlights, ProjectCategoryId, siteCopy } from "@/content/site.mdx";
 import { ButtonLink } from "@/components/shared/button-link";
 import { Icon } from "@/components/shared/icon";
+import { thumbnailSrcSet, thumbnailVariant } from "./thumbnail";
 
 /** Rendered preview width per breakpoint (measured): full width minus padding below lg, ~510px max beside the details. */
 const PREVIEW_SIZES =
@@ -304,11 +305,18 @@ export function ProjectSpotlight({ projects, categories, copy }: ProjectSpotligh
                 isActive ? "border-primary ring-1 ring-primary" : "border-border"
               }`}
             >
-              <Image
+              {/* Plain <img>: with `images.unoptimized` next/image cannot emit a srcset. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={project.thumbnail}
+                srcSet={thumbnailSrcSet(project.thumbnail)}
+                // Five tabs share the row from lg up (~225px at the 1280px container cap).
+                sizes="(min-width: 1280px) 230px, (min-width: 1024px) 18vw, 240px"
                 alt=""
                 width={448}
                 height={280}
+                loading="lazy"
+                decoding="async"
                 className="aspect-[16/10] w-full border-b border-border object-cover object-top"
               />
               <span className="flex flex-1 flex-col p-3.5">
@@ -500,7 +508,7 @@ function ProjectPanel({ project, copy, id, labelledBy, active, phase, loadPrevie
             href={project.caseStudyPath}
             aria-label={`${copy.caseStudyLabel}: ${project.title}`}
             // The card thumbnail (already loaded) shows through until the full preview arrives.
-            style={{ backgroundImage: `url(${project.thumbnail})` }}
+            style={{ backgroundImage: `url(${thumbnailVariant(project.thumbnail, 240)})` }}
             className="spotlight-image block overflow-hidden border-b border-border bg-surface-high bg-cover bg-top"
           >
             {project.preview && loadPreview ? (
