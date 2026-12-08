@@ -283,7 +283,7 @@ body {
   }
   to {
     opacity: 1;
-    filter: none;
+    filter: blur(0);
     transform: none;
   }
 }
@@ -301,7 +301,9 @@ body {
 
 .hero-word {
   display: inline-block;
-  animation: hero-word 650ms cubic-bezier(0.2, 0, 0, 1) both;
+  /* "backwards", not "both": holding the end frame keeps a filter applied, and mobile
+     Safari can then leave the words rasterized blurry after the animation finishes. */
+  animation: hero-word 650ms cubic-bezier(0.2, 0, 0, 1) backwards;
   animation-delay: calc(80ms + var(--i, 0) * 45ms);
 }
 
