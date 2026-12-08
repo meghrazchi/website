@@ -1,58 +1,75 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Container } from "@/components/shared/container";
-import { HeroSection } from "@/components/portfolio/hero-section";
-import { HighlightsSection } from "@/components/portfolio/highlights-section";
-import { MetricsGrid } from "@/components/portfolio/metrics-grid";
-import { ProfileSection } from "@/components/portfolio/profile-section";
-import { SkillsSection } from "@/components/portfolio/skills-section";
-import { TimelineSection } from "@/components/portfolio/timeline-section";
-import { siteConfig, siteCopy } from "@/lib/site";
+import { CapabilitiesSection } from "@/components/home/capabilities-section";
+import { ExperienceSection } from "@/components/home/experience/experience-section";
+import { FocusSection } from "@/components/home/focus-section";
+import { HeroSection } from "@/components/home/hero-section";
+import { ProjectShowcase } from "@/components/home/projects/project-showcase";
+import { highlights, siteConfig, siteCopy, timeline } from "@/lib/site";
+
+const personId = `${siteConfig.url}/#person`;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "ProfilePage",
-      name: `${siteConfig.name} - Senior Backend & AI Platform Engineer`,
+      "@id": `${siteConfig.url}/#profile`,
+      name: `${siteConfig.name} - ${siteConfig.title}`,
       url: `${siteConfig.url}/`,
       description: siteConfig.description,
-      mainEntity: {
-        "@type": "Person",
-        name: siteConfig.name,
-        jobTitle: siteConfig.title,
-        url: siteConfig.url,
-        image: `${siteConfig.url}${siteConfig.ogImage ?? siteConfig.image}`,
-        email: siteConfig.email,
-        sameAs: [
-          "https://www.linkedin.com/in/behzad-meghrazchi/",
-          "https://github.com/meghrazchi",
-        ],
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: siteCopy.structuredData.addressLocality,
-          addressCountry: siteCopy.structuredData.addressCountry,
-        },
-        areaServed: ["Munich", "Germany", "European Union"],
-        knowsLanguage: ["en", "de"],
-        knowsAbout: siteCopy.structuredData.knowsAbout,
-        hasOccupation: {
-          "@type": "Occupation",
-          name: "Senior Backend & AI Platform Engineer",
-          occupationalCategory: "15-1252.00",
-          skills: "Distributed Systems, RAG, Model Context Protocol (MCP), Kubernetes, Rust, Python, Go, TypeScript",
-        },
+      mainEntity: { "@id": personId },
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: siteConfig.name,
+      jobTitle: siteConfig.title,
+      url: siteConfig.url,
+      image: `${siteConfig.url}${siteConfig.ogImage ?? siteConfig.image}`,
+      email: siteConfig.email,
+      sameAs: [
+        "https://www.linkedin.com/in/behzad-meghrazchi/",
+        "https://github.com/meghrazchi",
+      ],
+      worksFor: {
+        "@type": "Organization",
+        name: timeline[0]?.company,
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: siteCopy.structuredData.addressLocality,
+        addressCountry: siteCopy.structuredData.addressCountry,
+      },
+      areaServed: ["Munich", "Germany", "European Union"],
+      knowsLanguage: ["en", "de"],
+      knowsAbout: siteCopy.structuredData.knowsAbout,
+      hasOccupation: {
+        "@type": "Occupation",
+        name: siteConfig.title,
+        occupationalCategory: "15-1252.00",
+        skills:
+          "Distributed Systems, RAG, Model Context Protocol (MCP), Kubernetes, Rust, Python, Go, TypeScript",
       },
     },
     {
       "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
       name: `${siteConfig.name} - Technical Portfolio`,
       url: `${siteConfig.url}/`,
       description: siteConfig.description,
-      author: {
-        "@type": "Person",
-        name: siteConfig.name,
-      },
+      author: { "@id": personId },
+    },
+    {
+      "@type": "ItemList",
+      name: siteCopy.home.projects.title,
+      itemListElement: highlights.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${siteConfig.url}${project.caseStudyPath}`,
+        name: `${project.title} - ${project.subtitle}`,
+      })),
     },
   ],
 };
@@ -62,17 +79,17 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        // Escape "<" so content can never close the script tag early.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <SiteHeader />
-      <main>
-        <Container className="space-y-16 py-8 md:py-12">
+      <main id="top" className="flex-1">
+        <Container>
           <HeroSection />
-          <MetricsGrid />
-          <ProfileSection />
-          <HighlightsSection />
-          <SkillsSection />
-          <TimelineSection />
+          <FocusSection />
+          <ProjectShowcase />
+          <CapabilitiesSection />
+          <ExperienceSection />
         </Container>
       </main>
       <SiteFooter />

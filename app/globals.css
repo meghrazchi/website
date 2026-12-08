@@ -29,6 +29,7 @@
   --json-punct: #475569;
   --scrollbar-track: #f1f5f9;
   --scrollbar-thumb: #cbd5e1;
+  --success: #16a34a;
 }
 
 .dark {
@@ -58,6 +59,7 @@
   --json-punct: #94a3b8;
   --scrollbar-track: #0d121c;
   --scrollbar-thumb: #243048;
+  --success: #22c55e;
 }
 
 @theme inline {
@@ -85,9 +87,10 @@
   --color-json-string: var(--json-string);
   --color-json-value-highlight: var(--json-value-highlight);
   --color-json-punct: var(--json-punct);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "SFMono-Regular", Consolas, monospace;
+  --color-success: var(--success);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-code), "SFMono-Regular", Consolas, monospace;
 }
 
 * {
@@ -112,6 +115,17 @@ body {
 
 :where(a, button) {
   outline-offset: 4px;
+}
+
+/* Tailwind v4 resets buttons to the default cursor; restore the pointer for clickable controls
+   (project cards, filters, theme toggle, menus). */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  [role="tab"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
 }
 
 :where(a, button):focus-visible {
@@ -161,6 +175,31 @@ body {
   background-image: 
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Home: project spotlight auto-rotation timer. The bar's animation *is* the timer:
+   pausing the animation pauses rotation, and animationend advances to the next project. */
+@keyframes spotlight-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.spotlight-progress {
+  transform-origin: left center;
+  animation: spotlight-progress var(--spotlight-duration, 8s) linear forwards;
+}
+
+/* Hide scrollbars on horizontally scrolling chip rows while keeping them scrollable. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

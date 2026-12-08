@@ -2,7 +2,19 @@ import type { ComponentType } from "react";
 
 declare module "@/content/site.mdx" {
   export type MetricTone = "positive" | "neutral";
-  export type HttpMethod = "GET" | "POST" | "CORE";
+  export type IconName =
+    | "network"
+    | "sparkles"
+    | "cloud"
+    | "gauge"
+    | "users"
+    | "code"
+    | "layers"
+    | "database"
+    | "send"
+    | "shield";
+  export type ProjectCategoryId = "ai-rag" | "mcp-cli" | "enterprise";
+  type LinkCopy = { readonly label: string; readonly href: string };
 
   export const siteConfig: {
     readonly name: string;
@@ -38,6 +50,66 @@ declare module "@/content/site.mdx" {
       readonly secondaryCta: {
         readonly label: string;
         readonly href: string;
+      };
+      readonly portraitCaption: string;
+    };
+    readonly home: {
+      readonly overview: {
+        readonly eyebrow: string;
+        readonly title: string;
+        readonly description: string;
+        readonly principles: readonly string[];
+      };
+      readonly projects: {
+        readonly eyebrow: string;
+        readonly title: string;
+        readonly description: string;
+        readonly allLabel: string;
+        readonly caseStudyLabel: string;
+        readonly repositoryLabel: string;
+        readonly websiteLabel: string;
+        readonly downloadLabel: string;
+        readonly problemLabel: string;
+        readonly solutionLabel: string;
+        readonly previewLabel: string;
+        readonly pauseLabel: string;
+        readonly playLabel: string;
+        readonly catalogLink: LinkCopy;
+      };
+      readonly capabilities: {
+        readonly eyebrow: string;
+        readonly title: string;
+        readonly description: string;
+      };
+      readonly experience: {
+        readonly title: string;
+        readonly description: string;
+        readonly detailLink: LinkCopy;
+      };
+    };
+    readonly projectsPage: {
+      readonly breadcrumbHome: string;
+      readonly breadcrumbCurrent: string;
+      readonly titleLead: string;
+      readonly titleHighlight: string;
+      readonly description: string;
+      readonly filterLabel: string;
+      readonly allLabel: string;
+      readonly searchLabel: string;
+      readonly searchPlaceholder: string;
+      /** Uses {shown} and {total} placeholders. */
+      readonly resultsLabel: string;
+      readonly emptyLabel: string;
+      readonly resetLabel: string;
+      readonly flagshipSlugs: readonly string[];
+      readonly flagship: { readonly title: string; readonly meta: string };
+      readonly more: { readonly title: string; readonly meta: string };
+      readonly caseStudyLabel: string;
+      readonly caseStudyShortLabel: string;
+      readonly standards: {
+        readonly eyebrow: string;
+        readonly title: string;
+        readonly items: readonly { readonly title: string; readonly description: string }[];
       };
     };
     readonly metrics: {
@@ -120,40 +192,106 @@ declare module "@/content/site.mdx" {
   };
 
   export const statusItems: readonly {
+    readonly icon: IconName;
     readonly label: string;
     readonly description: string;
+    readonly proof: string;
+    readonly stack: string;
+  }[];
+
+  export const projectCategories: readonly {
+    readonly id: ProjectCategoryId;
+    readonly label: string;
   }[];
 
   export const highlights: readonly {
-    readonly method: HttpMethod;
-    readonly endpoint: string;
+    readonly slug: string;
     readonly title: string;
-    readonly subtitle?: string;
+    readonly subtitle: string;
     readonly badge?: string;
-    readonly statusBadge?: string;
-    readonly categories?: readonly ("ai-rag" | "mcp-cli" | "enterprise")[];
-    readonly description: string;
-    readonly stack: readonly string[];
-    readonly icon?: {
+    readonly tagline: string;
+    readonly categories: readonly ProjectCategoryId[];
+    readonly icon: {
       readonly src: string;
       readonly alt: string;
     };
+    readonly thumbnail: string;
+    /** Short status pill shown on the projects catalog (e.g. "100% Offline"). */
+    readonly status: string;
+    /** One-paragraph description used on the projects catalog. */
+    readonly summary: string;
+    readonly specs: readonly { readonly label: string; readonly value: string }[];
+    /** 16:10 preview crop for catalog cards. */
+    readonly cardImage: {
+      readonly src: string;
+      readonly width: number;
+      readonly height: number;
+    };
+    /** 16:10 top crops for the home spotlight preview, smallest first (rendered as a srcset). */
+    readonly spotlightImages: readonly { readonly src: string; readonly width: number }[];
+    readonly problem: string;
+    readonly solution: string;
+    readonly keyFeatures: readonly string[];
+    readonly flow: string;
+    readonly stack: readonly string[];
     readonly websiteUrl?: string;
     readonly repositoryUrl?: string;
-    readonly caseStudyPath?: string;
-    readonly watermark?: string;
-    readonly featured: boolean;
+    /** GitHub Releases "latest" URL for downloadable desktop apps. */
+    readonly downloadUrl?: string;
+    readonly caseStudyPath: string;
   }[];
 
   export const techStack: readonly {
     readonly label: string;
+    readonly icon: IconName;
     readonly items: readonly string[];
   }[];
+
+  export const stackGraph: {
+    readonly copy: {
+      readonly filterLabel: string;
+      readonly allLabel: string;
+      readonly graphLabel: string;
+      readonly columns: { readonly domains: string; readonly technologies: string; readonly systems: string };
+      readonly hint: string;
+      readonly defaultBadge: string;
+      readonly defaultTitle: string;
+      readonly defaultDescription: string;
+      readonly badges: { readonly domain: string; readonly technology: string; readonly system: string };
+      readonly powersLabel: string;
+      readonly usesLabel: string;
+      readonly caseStudyLabel: string;
+      readonly repositoryLabel: string;
+    };
+    readonly domains: readonly {
+      readonly id: string;
+      readonly label: string;
+      readonly color: string;
+      readonly description: string;
+    }[];
+    readonly technologies: readonly {
+      readonly id: string;
+      readonly domain: string;
+      readonly label: string;
+      readonly description: string;
+      readonly powers: readonly string[];
+    }[];
+    readonly systems: readonly {
+      readonly id: string;
+      readonly label: string;
+      readonly sub: string;
+      readonly href: string;
+      readonly description: string;
+    }[];
+  };
 
   export const timeline: readonly {
     readonly period: string;
     readonly title: string;
     readonly company: string;
+    readonly sector: string;
+    readonly impact: string;
+    readonly stack: string;
     readonly description: string;
     readonly bullets: readonly string[];
     readonly tags?: readonly string[];

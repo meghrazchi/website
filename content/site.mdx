@@ -28,11 +28,95 @@ export const siteCopy = {
     identityStatus: "Available for Innovation, Backend Engineering & AI Architecture",
     primaryCta: {
       label: "Explore Projects",
-      href: "/projects/",
+      href: "#projects",
     },
     secondaryCta: {
       label: "View Experience",
-      href: "/experience/",
+      href: "#experience",
+    },
+    portraitCaption: "10+ Years · Backend & AI Architecture",
+  },
+  home: {
+    overview: {
+      eyebrow: "Core Focus · 10+ Years",
+      title: "Core Focus & Engineering Philosophy",
+      description:
+        "How I architect systems that stay fast, observable, and predictable under real production load.",
+      principles: ["Observability First", "Zero-Trust by Default", "Measurable AI"],
+    },
+    projects: {
+      eyebrow: "Open Source · Case Studies",
+      title: "Featured Engineering Projects",
+      description:
+        "Select a project to see the problem it solves, how it works, and the stack behind it. The spotlight rotates automatically until you hover or focus it.",
+      allLabel: "All",
+      caseStudyLabel: "View Case Study",
+      repositoryLabel: "Repository",
+      websiteLabel: "Website",
+      downloadLabel: "Download",
+      problemLabel: "Why it exists",
+      solutionLabel: "How it works",
+      previewLabel: "Project Preview",
+      pauseLabel: "Pause project rotation",
+      playLabel: "Resume project rotation",
+      catalogLink: { label: "All case studies", href: "/projects/" },
+    },
+    capabilities: {
+      eyebrow: "Stack",
+      title: "Technical Stack & Capabilities",
+      description: "Core technologies I use to design, build, and run production systems.",
+    },
+    experience: {
+      title: "Experience & Track Record",
+      description:
+        "10+ years as a Senior Backend Engineer and Tech Lead, building distributed systems, cloud-native platforms, and production AI across robotics, energy, healthcare, and telecom.",
+      detailLink: { label: "Full experience", href: "/experience/" },
+    },
+  },
+  projectsPage: {
+    breadcrumbHome: "Home",
+    breadcrumbCurrent: "Projects",
+    titleLead: "Engineering Projects &",
+    titleHighlight: "Case Studies",
+    description:
+      "Production AI platforms, MCP-enabled desktop and CLI tools, and multi-tenant backend systems, each with a full architecture case study.",
+    filterLabel: "Filter projects by category",
+    allLabel: "All",
+    searchLabel: "Search projects by name or technology",
+    searchPlaceholder: "Search projects or stack…",
+    resultsLabel: "Showing {shown} of {total} projects",
+    emptyLabel: "No projects match your search.",
+    resetLabel: "Reset filters",
+    flagshipSlugs: ["rudix", "wandel"],
+    flagship: { title: "Flagship Platforms", meta: "2 Flagship Systems" },
+    more: { title: "More Production Systems", meta: "Desktop, SaaS & FinOps" },
+    caseStudyLabel: "View Case Study",
+    caseStudyShortLabel: "Case Study",
+    standards: {
+      eyebrow: "Engineering Standards",
+      title: "How I Build Production Software",
+      items: [
+        {
+          title: "Observable by Design",
+          description:
+            "Structured logs, distributed traces, and operational metrics via OpenTelemetry, Prometheus, Grafana, and Langfuse across backend and AI paths.",
+        },
+        {
+          title: "Performance & Scale",
+          description:
+            "Arena memory layouts, parallel execution, Redis caching tiers, and query tuning engineered for predictable low-latency workloads.",
+        },
+        {
+          title: "Strict Type-Safe Contracts",
+          description:
+            "Explicit domain boundaries enforced with typed schemas, OpenAPI contracts, and backward-compatible API evolution.",
+        },
+        {
+          title: "Deterministic Agent Guardrails",
+          description:
+            "Scoped Model Context Protocol (MCP) tools with explicit permissions, workspace isolation, and auditable operations for LLM workflows.",
+        },
+      ],
     },
   },
   metrics: {
@@ -153,160 +237,311 @@ export const profileCode = {
 
 export const statusItems = [
   {
+    icon: "network",
     label: "Distributed Systems & Backend Architecture",
     description:
       "Decomposing legacy monoliths, designing event-driven microservices, and hardening APIs with Kafka, RabbitMQ, and OPA policy enforcement.",
+    proof: "120k+ req/s · 2M+ users",
+    stack: "Kafka · RabbitMQ · NATS · OPA",
   },
   {
+    icon: "sparkles",
     label: "Production AI, RAG & MCP Systems",
     description:
-      "Engineering end-to-end RAG pipelines (Rudix) and building native Model Context Protocol (MCP) servers (Fossil) for AI agents.",
+      "Engineering end-to-end RAG pipelines (Rudix) and building native Model Context Protocol (MCP) servers (Fossil, Wandel) for AI agents.",
+    proof: "3 open-source MCP servers",
+    stack: "Qdrant · pgvector · MCP · Langfuse",
   },
   {
+    icon: "cloud",
     label: "Cloud-Native & Kubernetes Operations",
     description:
       "Operating infrastructure on AWS/GCP with Terraform, Helm, Docker, and multi-tenant isolation patterns.",
+    proof: "15% lower MTTR",
+    stack: "Kubernetes · Helm · Terraform · AWS CDK",
   },
   {
+    icon: "gauge",
     label: "High-Performance Systems",
     description:
       "Writing multi-core, memory-efficient systems in Rust and Go, tuning database queries, and cutting p99 response times.",
+    proof: "10x faster · 40% lower latency",
+    stack: "Rust · Go · PostgreSQL · Redis",
   },
   {
+    icon: "users",
     label: "Technical Leadership & Delivery",
     description:
       "Setting architecture standards, conducting code reviews, mentoring engineers, and executing dependable production releases.",
+    proof: "Leading teams since 2016",
+    stack: "Architecture reviews · Mentoring · CI/CD",
   },
 ];
 
+export const projectCategories = [
+  { id: "ai-rag", label: "AI & RAG" },
+  { id: "mcp-cli", label: "MCP & CLI" },
+  { id: "enterprise", label: "Enterprise" },
+];
+
 export const highlights = [
+  // Order matters: the home page spotlight starts with the first project and rotates in this order.
   {
-    method: "POST",
-    endpoint: "/open-source/rudix",
+    slug: "rudix",
     title: "Rudix",
-    subtitle: "Enterprise Knowledge Search & Agent Orchestration",
-    badge: "FLAGSHIP PLATFORM",
-    statusBadge: "Self-hosted & Air-gapped",
+    subtitle: "Self-Hosted RAG Platform & Enterprise Knowledge Search",
+    badge: "Flagship",
+    tagline: "Self-hosted RAG with cited, auditable answers.",
     categories: ["ai-rag", "mcp-cli", "enterprise"],
     icon: {
       src: "/projects/rudix/rudix-icon-96.webp",
       alt: "Rudix self-hosted RAG platform logo",
     },
-    description:
-      "Self-hosted Retrieval-Augmented Generation (RAG) platform for AI document Q&A, enterprise knowledge search, and internal AI assistants. Connect Google Drive, Notion, and Confluence or upload PDFs, Word files, and text documents to get source-grounded answers with citations, confidence scores, and audit trails. Supports OpenAI or offline local LLMs (Ollama, vLLM, LiteLLM), organization RBAC, Langfuse observability, Slack and Teams bots, and a native MCP server.",
-    stack: ["RAG", "FastAPI", "Next.js", "Qdrant", "Celery", "MCP", "Langfuse"],
+    thumbnail: "/projects/rudix/rudix-thumb.webp",
+    status: "Self-Hosted & Air-Gapped",
+    summary:
+      "Self-hosted RAG platform for AI document Q&A and enterprise knowledge search. Connect Google Drive, Notion, and Confluence or upload PDFs to get cited answers with confidence scores, RBAC access control, Langfuse observability, Slack and Teams bots, and a native MCP server.",
+    specs: [
+      { label: "Vector DB", value: "Qdrant" },
+      { label: "Workers", value: "Celery Async" },
+      { label: "Models", value: "Cloud / Local" },
+      { label: "Protocol", value: "MCP Native" },
+    ],
+    cardImage: { src: "/projects/rudix/rudix-card.webp", width: 960, height: 600 },
+    spotlightImages: [{ src: "/projects/rudix/rudix-spotlight-640.webp", width: 640 }, { src: "/projects/rudix/rudix-spotlight-1024.webp", width: 1024 }],
+    problem:
+      "Teams lose hours searching Google Drive, Notion, and Confluence, and cannot tell whether an AI answer is grounded in the right source.",
+    solution:
+      "Ingests documents through async Celery pipelines into Qdrant, then answers with source citations, confidence scores, RBAC filtering, and audit trails on OpenAI or fully local LLMs.",
+    keyFeatures: ["Source-grounded citations", "Cloud or offline local LLMs", "MCP server + Slack/Teams bots"],
+    flow: "Docs → Qdrant → Cited answers",
+    stack: ["FastAPI", "Next.js", "Qdrant", "Celery", "Langfuse", "MCP"],
     websiteUrl: "https://getrudix.com",
     repositoryUrl: "https://github.com/meghrazchi/rudix",
     caseStudyPath: "/projects/rudix/",
-    watermark: "RAG",
-    featured: true,
   },
   {
-    method: "CORE",
-    endpoint: "/projects/fossil",
-    title: "Fossil",
-    subtitle: "Disk Space Analyzer & Storage Cleaner",
-    categories: ["mcp-cli"],
-    icon: {
-      src: "/projects/fossil/fossil-icon-96.webp",
-      alt: "Fossil disk space analyzer logo",
-    },
-    description:
-      "Fast, lightweight disk space analyzer and storage cleaner for macOS, Windows, and Linux. Built as a high-performance Rust core with an arena memory model, all-core parallel scanning, desktop GUI (Tauri + Svelte), standalone CLI, and a Model Context Protocol (MCP) server for AI assistants.",
-    stack: ["Rust", "Tauri", "Svelte", "MCP", "CLI"],
-    repositoryUrl: "https://github.com/meghrazchi/fossil",
-    caseStudyPath: "/projects/fossil/",
-    watermark: "DISK",
-    featured: false,
-  },
-  {
-    method: "CORE",
-    endpoint: "/projects/wandel",
+    slug: "wandel",
     title: "Wandel",
-    subtitle: "Hardware-Accelerated Media Converter",
+    subtitle: "Offline Parallel Media Converter, CLI & MCP Server",
+    tagline: "Convert images, video, audio & PDFs offline with GPU speed.",
     categories: ["mcp-cli"],
     icon: {
       src: "/projects/wandel/wandel-icon-96.webp",
       alt: "Wandel parallel media converter logo",
     },
-    description:
-      "Fast, 100% offline parallel media converter for images, video, audio, and PDFs on macOS, Windows, and Linux. Built in Rust with SIMD + Rayon parallelism, GPU hardware acceleration (Apple VideoToolbox, NVIDIA, Intel, AMD), a Tauri desktop app, headless CLI, and a sandboxed Model Context Protocol (MCP) server.",
-    stack: ["Rust", "TypeScript", "Tauri", "FFmpeg", "MCP", "CLI"],
+    thumbnail: "/projects/wandel/wandel-thumb.webp",
+    status: "100% Offline",
+    summary:
+      "Fully offline media converter for images, video, audio, and PDFs on macOS, Windows, and Linux. Built in Rust with SIMD and Rayon parallelism, GPU acceleration, watch folders, a headless CLI, and a sandboxed MCP server, with zero cloud uploads.",
+    specs: [
+      { label: "Privacy", value: "100% Offline" },
+      { label: "Parallelism", value: "SIMD + Rayon" },
+      { label: "Acceleration", value: "CPU + GPU" },
+      { label: "Assistant", value: "MCP Server" },
+    ],
+    cardImage: { src: "/projects/wandel/wandel-card.webp", width: 960, height: 600 },
+    spotlightImages: [{ src: "/projects/wandel/wandel-spotlight-640.webp", width: 640 }, { src: "/projects/wandel/wandel-spotlight-1024.webp", width: 1024 }],
+    problem:
+      "Online converters upload private photos, recordings, and PDFs to third-party servers, with file-size caps and slow batch jobs.",
+    solution:
+      "A Rust engine converts media 100% offline using SIMD, Rayon, and GPU encoders (VideoToolbox, NVIDIA, Intel, AMD), exposed as a desktop app, headless CLI, and sandboxed MCP server.",
+    keyFeatures: ["100% offline & private", "CPU + GPU acceleration", "Headless CLI & sandboxed MCP"],
+    flow: "Media → Rust + GPU → CLI/MCP",
+    stack: ["Rust", "TypeScript", "Tauri", "FFmpeg", "MCP"],
     repositoryUrl: "https://github.com/meghrazchi/wandel",
+    downloadUrl: "https://github.com/meghrazchi/wandel/releases/latest",
     caseStudyPath: "/projects/wandel/",
-    watermark: "MEDIA",
-    featured: false,
   },
   {
-    method: "GET",
-    endpoint: "/open-source/word-ladder",
+    slug: "fossil",
+    title: "Fossil",
+    subtitle: "Rust Disk Space Analyzer, CLI & MCP Server",
+    tagline: "Scan and clean millions of files at Rust speed.",
+    categories: ["mcp-cli"],
+    icon: {
+      src: "/projects/fossil/fossil-icon-96.webp",
+      alt: "Fossil disk space analyzer logo",
+    },
+    thumbnail: "/projects/fossil/fossil-thumb.webp",
+    status: "macOS, Windows & Linux",
+    summary:
+      "Fast, lightweight disk space analyzer for macOS, Windows, and Linux. A pure-Rust engine with a flat arena allocator and Rayon parallel scanning powers a Tauri + Svelte app, a standalone CLI, and a native MCP server.",
+    specs: [{ label: "Installer", value: "~6–12 MB + MCP" }],
+    cardImage: { src: "/projects/fossil/fossil-card.webp", width: 640, height: 400 },
+    spotlightImages: [{ src: "/projects/fossil/fossil-card.webp", width: 640 }, { src: "/projects/fossil/fossil-spotlight-1024.webp", width: 1024 }],
+    problem:
+      "Disk analyzers ship heavy runtimes, slow down on drives with millions of files, and cannot be queried safely by AI assistants.",
+    solution:
+      "A pure-Rust arena-memory scanner traverses every core in parallel and powers a ~6–12 MB Tauri app, a JSON CLI, and an MCP server with Trash-first safety guards.",
+    keyFeatures: ["Arena memory, all-core scanning", "Cross-platform desktop & CLI", "MCP server with safe deletes"],
+    flow: "Disk → Rust core → GUI/CLI/MCP",
+    stack: ["Rust", "Tauri", "Svelte", "MCP", "CLI"],
+    repositoryUrl: "https://github.com/meghrazchi/fossil",
+    downloadUrl: "https://github.com/meghrazchi/fossil/releases/latest",
+    caseStudyPath: "/projects/fossil/",
+  },
+  {
+    slug: "word-ladder",
     title: "Word Ladder",
-    subtitle: "AI Vocabulary & Spaced Repetition",
+    subtitle: "AI Vocabulary Learning Platform & PWA",
+    tagline: "Learn vocabulary with spaced repetition and AI practice.",
     categories: ["ai-rag"],
     icon: {
       src: "/projects/word-ladder/word-ladder-icon-96.webp",
       alt: "Word Ladder vocabulary learning platform logo",
     },
-    description:
-      "Offline-ready AI vocabulary learning platform with spaced repetition flashcards, pgvector semantic search, AI conversation practice, and progress tracking. Engineered with NestJS, Fastify, React, Prisma, PostgreSQL, and automated Docker and GitLab CI/CD pipelines.",
-    stack: ["React", "NestJS", "Prisma", "pgvector", "OpenAI"],
+    thumbnail: "/projects/word-ladder/word-ladder-thumb.webp",
+    status: "Offline PWA",
+    summary:
+      "Offline-ready AI vocabulary learning platform with spaced repetition flashcards, pgvector semantic search, AI conversation practice, and progress tracking. Built with NestJS, Fastify, React, Prisma, PostgreSQL, and Docker/GitLab CI.",
+    specs: [{ label: "Search Layer", value: "pgvector Semantic" }],
+    cardImage: { src: "/projects/word-ladder/word-ladder-card.webp", width: 640, height: 400 },
+    spotlightImages: [{ src: "/projects/word-ladder/word-ladder-card.webp", width: 640 }, { src: "/projects/word-ladder/word-ladder-spotlight-1024.webp", width: 1024 }],
+    problem:
+      "Generic flashcard apps rely on exact keyword matches and do not adapt to how each learner actually remembers vocabulary.",
+    solution:
+      "A focused spaced-repetition study flow with pgvector semantic search, AI conversation practice, and writing feedback, delivered as an offline-ready PWA.",
+    keyFeatures: ["Spaced repetition scheduling", "pgvector semantic search", "Offline-ready PWA"],
+    flow: "Words → pgvector → AI coach",
+    stack: ["React", "NestJS", "Fastify", "Prisma", "pgvector"],
     repositoryUrl: "https://gitlab.com/benza-group/word-ladder",
     caseStudyPath: "/projects/word-ladder/",
-    watermark: "VOCAB",
-    featured: false,
   },
   {
-    method: "GET",
-    endpoint: "/open-source/bill-pilot",
+    slug: "bill-pilot",
     title: "BillPilot",
-    subtitle: "Multi-Tenant Financial Operations",
+    subtitle: "Multi-Tenant Financial Operations Platform",
+    tagline: "Team finance with Auth0 RBAC and AI receipt intake.",
     categories: ["enterprise"],
     icon: {
       src: "/projects/billpilot/billpilot-icon-96.webp",
       alt: "BillPilot financial operations platform logo",
     },
-    description:
-      "Multi-tenant financial operations platform for teams to manage accounts, transactions, monthly budgets, recurring invoices, and cashflow reporting in one workspace. Built with Spring Boot, Kotlin, Angular, PostgreSQL, Auth0 RBAC, and AI-powered receipt extraction.",
-    stack: ["Spring Boot", "Kotlin", "Angular", "PostgreSQL", "OpenAI"],
+    thumbnail: "/projects/billpilot/billpilot-thumb.webp",
+    status: "Multi-Tenant",
+    summary:
+      "Multi-tenant financial operations platform for managing accounts, transactions, budgets, recurring invoices, and cashflow reporting in one workspace. Built with Spring Boot, Kotlin, Angular, PostgreSQL, Auth0 RBAC, and AI receipt extraction.",
+    specs: [{ label: "Architecture", value: "Spring Boot + Kotlin" }],
+    cardImage: { src: "/projects/billpilot/billpilot-card.webp", width: 640, height: 400 },
+    spotlightImages: [{ src: "/projects/billpilot/billpilot-spotlight-640.webp", width: 640 }, { src: "/projects/billpilot/billpilot-spotlight-695.webp", width: 695 }],
+    problem:
+      "Teams split day-to-day finance across spreadsheets, receipt folders, and disconnected invoice trackers.",
+    solution:
+      "One workspace-scoped platform for accounts, budgets, recurring invoices, and cashflow reporting, with Auth0 RBAC isolation and human-reviewed AI receipt extraction.",
+    keyFeatures: ["Multi-tenant Auth0 RBAC", "AI receipt extraction", "Cashflow & budget reporting"],
+    flow: "Receipts → AI → Ledger",
+    stack: ["Spring Boot", "Kotlin", "Angular", "PostgreSQL", "Auth0"],
     repositoryUrl: "https://gitlab.com/benza-group/bill-pilot",
     caseStudyPath: "/projects/bill-pilot/",
-    watermark: "FINOPS",
-    featured: false,
   },
 ];
 
 export const techStack = [
   {
-    label: "AI & LLM ENGINEERING",
-    items: ["RAG Architecture", "Model Context Protocol (MCP)", "Langfuse", "Embeddings & Vector Search", "Prompt Engineering & Evals", "OpenAI / Anthropic APIs"],
+    label: "AI & LLM Engineering",
+    icon: "sparkles",
+    items: ["RAG Architecture", "Model Context Protocol (MCP)", "Langfuse", "Embeddings & Vector Search", "Prompt Engineering & Evals", "OpenAI / Anthropic APIs", "Ollama / vLLM / LiteLLM"],
   },
   {
-    label: "LANGUAGES & RUNTIMES",
+    label: "Backend & Frameworks",
+    icon: "layers",
+    items: ["NestJS", "Spring Boot", "FastAPI", "Fastify / Express", "Next.js / React", "Angular", "Tauri / Svelte"],
+  },
+  {
+    label: "Languages & Runtimes",
+    icon: "code",
     items: ["TypeScript", "Python", "Go", "Java / Kotlin", "Node.js", "Rust"],
   },
   {
-    label: "CLOUD & INFRASTRUCTURE",
-    items: ["AWS / GCP", "Kubernetes", "Docker", "Terraform", "Helm", "GitLab CI/CD"],
+    label: "Cloud & Infrastructure",
+    icon: "cloud",
+    items: ["AWS / GCP", "Kubernetes", "Docker", "Terraform", "AWS CDK", "Helm", "GitLab CI/CD"],
   },
   {
-    label: "DATABASES & VECTOR SEARCH",
-    items: ["PostgreSQL", "Qdrant", "pgvector", "Redis", "MongoDB", "Milvus"],
+    label: "Databases & Vector Search",
+    icon: "database",
+    items: ["PostgreSQL", "Qdrant", "pgvector", "Redis", "Elasticsearch (k-NN)", "MongoDB", "Milvus"],
   },
   {
-    label: "MESSAGING & STREAMING",
-    items: ["Apache Kafka", "RabbitMQ", "NATS", "MQTT / Mosquitto"],
+    label: "Messaging & Streaming",
+    icon: "send",
+    items: ["Apache Kafka", "RabbitMQ", "NATS", "Celery", "WebSocket", "MQTT / Mosquitto"],
   },
   {
-    label: "SECURITY & OBSERVABILITY",
-    items: ["Open Policy Agent (OPA)", "OAuth2 / OIDC", "OpenTelemetry", "Prometheus & Grafana", "Datadog", "Keycloak"],
+    label: "Security & Observability",
+    icon: "shield",
+    items: ["Open Policy Agent (OPA)", "OAuth2 / OIDC", "Auth0 / Keycloak", "OpenTelemetry", "Prometheus & Grafana", "New Relic / Datadog"],
   },
 ];
+
+export const stackGraph = {
+  copy: {
+    filterLabel: "Filter the stack graph by domain",
+    allLabel: "All Domains",
+    graphLabel: "Knowledge graph connecting engineering domains to core technologies and the production systems they power",
+    columns: { domains: "Domains", technologies: "Core Technologies", systems: "Production Systems" },
+    hint: "Hover, focus, or click a node to trace the stack",
+    defaultBadge: "Core Architecture",
+    defaultTitle: "Production Systems Graph",
+    defaultDescription: "{domains} domains → {technologies} core technologies → {systems} production systems",
+    badges: { domain: "Domain", technology: "Technology", system: "Production System" },
+    powersLabel: "Powers",
+    usesLabel: "Built with",
+    caseStudyLabel: "View case study",
+    repositoryLabel: "View repository",
+  },
+  domains: [
+    { id: "ai", label: "AI & LLMs", color: "#3b82f6", description: "Citation-grounded RAG, MCP tool servers, and production LLM evaluation." },
+    { id: "backend", label: "Backend", color: "#8b5cf6", description: "Typed API services, async workers, and multi-tenant backend frameworks." },
+    { id: "lang", label: "Languages", color: "#ec4899", description: "Type-safe services, high-concurrency Go and Rust, and Python AI pipelines." },
+    { id: "cloud", label: "Cloud & Infra", color: "#f59e0b", description: "Kubernetes clusters, Helm charts, Infrastructure as Code, and multi-account cloud operations." },
+    { id: "db", label: "Databases", color: "#10b981", description: "Relational, vector, cache, and search engines tuned for low-latency queries." },
+    { id: "msg", label: "Messaging", color: "#06b6d4", description: "Event streaming, pub/sub brokers, task queues, and realtime sockets." },
+    { id: "sec", label: "Security & Ops", color: "#ef4444", description: "Policy-as-code authorization, OAuth2 / OIDC, and distributed observability." },
+  ],
+  technologies: [
+    { id: "rag", domain: "ai", label: "RAG & Embeddings", description: "Hybrid retrieval with embeddings and verified source citations.", powers: ["rudix", "word-ladder", "enterprise"] },
+    { id: "mcp", domain: "ai", label: "MCP Servers", description: "Sandboxed Model Context Protocol tools for desktop and enterprise agents.", powers: ["rudix", "wandel", "fossil", "concord", "enterprise"] },
+    { id: "evals", domain: "ai", label: "Langfuse / Evals", description: "Prompt versioning, trace scoring, and regression evals in production.", powers: ["rudix", "enterprise"] },
+    { id: "nest", domain: "backend", label: "NestJS / Fastify", description: "Modular TypeScript services with typed, validated APIs.", powers: ["word-ladder", "enterprise"] },
+    { id: "fastapi", domain: "backend", label: "FastAPI / Celery", description: "Async Python APIs with background ingestion workers.", powers: ["rudix"] },
+    { id: "spring", domain: "backend", label: "Spring Boot / Kotlin", description: "Multi-tenant JVM services with strict domain boundaries.", powers: ["bill-pilot"] },
+    { id: "ts", domain: "lang", label: "TypeScript / Node.js", description: "End-to-end typed services, Next.js frontends, and desktop UIs.", powers: ["rudix", "wandel", "word-ladder", "enterprise"] },
+    { id: "py", domain: "lang", label: "Python", description: "RAG pipelines, LLM orchestration, and async workers.", powers: ["rudix"] },
+    { id: "rustgo", domain: "lang", label: "Rust & Go", description: "Memory-efficient engines, CLIs, and high-concurrency daemons.", powers: ["wandel", "fossil", "enterprise", "concord"] },
+    { id: "k8s", domain: "cloud", label: "Kubernetes / Helm", description: "Production container orchestration and standardized Helm charts.", powers: ["enterprise", "concord"] },
+    { id: "aws", domain: "cloud", label: "AWS / AWS CDK", description: "Multi-account infrastructure defined in code with AWS CDK.", powers: ["enterprise"] },
+    { id: "docker", domain: "cloud", label: "Docker / Terraform", description: "Reproducible containers, Infrastructure as Code, and CI/CD pipelines.", powers: ["rudix", "word-ladder", "bill-pilot", "enterprise", "concord"] },
+    { id: "pg", domain: "db", label: "PostgreSQL", description: "Relational schemas with careful indexing and query tuning.", powers: ["word-ladder", "bill-pilot", "concord"] },
+    { id: "vector", domain: "db", label: "Qdrant / pgvector", description: "Vector search with payload filtering for permission-aware retrieval.", powers: ["rudix", "word-ladder"] },
+    { id: "redis", domain: "db", label: "Redis / Elasticsearch", description: "Distributed caching, queues, and k-NN search.", powers: ["enterprise", "concord"] },
+    { id: "kafka", domain: "msg", label: "Apache Kafka", description: "High-throughput event streaming and decoupled pipelines.", powers: ["enterprise"] },
+    { id: "nats", domain: "msg", label: "NATS / MQTT", description: "Lightweight pub/sub and robotics telemetry.", powers: ["enterprise", "concord"] },
+    { id: "ws", domain: "msg", label: "RabbitMQ / WebSocket", description: "Reliable task queues and realtime bidirectional sockets.", powers: ["enterprise"] },
+    { id: "opa", domain: "sec", label: "OPA (Policy as Code)", description: "Centralized authorization across microservices.", powers: ["enterprise"] },
+    { id: "oauth", domain: "sec", label: "OAuth2 / OIDC / Auth0", description: "Federated SSO, multi-tenant isolation, and RBAC.", powers: ["bill-pilot", "enterprise", "concord"] },
+    { id: "otel", domain: "sec", label: "OpenTelemetry / APM", description: "Distributed tracing, SLO dashboards, and latency profiling.", powers: ["enterprise", "concord"] },
+  ],
+  systems: [
+    { id: "enterprise", label: "Enterprise Platforms", sub: "Arculus · E.ON · ONCARE", href: "/experience/", description: "Distributed backend platforms across robotics, energy, and healthcare." },
+    { id: "rudix", label: "Rudix", sub: "AI & RAG Platform", href: "/projects/rudix/", description: "Self-hosted enterprise knowledge search with verified citations, RBAC, and MCP." },
+    { id: "wandel", label: "Wandel", sub: "Offline Media Engine", href: "/projects/wandel/", description: "Offline Rust media converter with parallel processing and MCP." },
+    { id: "fossil", label: "Fossil", sub: "Rust Disk Analyzer", href: "/projects/fossil/", description: "Cross-platform disk analyzer with a Tauri UI, CLI, and MCP server." },
+    { id: "word-ladder", label: "Word Ladder", sub: "AI Vocabulary PWA", href: "/projects/word-ladder/", description: "Spaced-repetition vocabulary app with pgvector semantic search." },
+    { id: "bill-pilot", label: "BillPilot", sub: "Multi-Tenant FinOps", href: "/projects/bill-pilot/", description: "Spring Boot and Kotlin invoicing with Auth0 RBAC and connected bank accounts." },
+    { id: "concord", label: "Concord", sub: "B2B Email Platform", href: "https://github.com/meghrazchi/concord", description: "Multi-tenant Go email platform: transactional API, SMTP relay, business inboxes, and a native MCP server." },
+  ],
+};
 
 export const timeline = [
   {
     period: "2025-02 - Present",
     title: "Senior Backend Developer",
     company: "Arculus GmbH",
+    sector: "Robotics & Intralogistics",
+    impact: "40% lower latency",
+    stack: "Kubernetes · Helm · Microservices · OPA · OAuth2 / OIDC · LLM / RAG · Embeddings · Prompt Engineering · API Integration · Performance Tuning",
     description:
       "Leading backend platform work across performance, security, API integration, Kubernetes scalability, and practical LLM integrations.",
     bullets: [
@@ -324,6 +559,9 @@ export const timeline = [
     period: "2024-06 - 2025-01",
     title: "Senior Backend Developer",
     company: "E.ON Digital Technology",
+    sector: "Energy",
+    impact: "15% lower MTTR",
+    stack: "AWS · AWS CDK · Infrastructure as Code · API Facade · Auth0 · Multi-Tenancy · New Relic · Observability · TDD · Code Review",
     description:
       "Delivered backend and cloud infrastructure for API facade work, authentication integration, quality review, and observability.",
     bullets: [
@@ -338,6 +576,9 @@ export const timeline = [
     period: "2022-04 - 2024-06",
     title: "Technical Lead / Senior Backend Expert",
     company: "ONCARE GmbH",
+    sector: "Digital Healthcare",
+    impact: "Typed NestJS migration",
+    stack: "NestJS · TypeScript · Node.js · Backend Architecture · API Design · Caching · Query Optimization · CI/CD · Technical Leadership",
     description:
       "Led backend architecture and platform quality work while moving teams toward NestJS, TypeScript, and stronger delivery practices.",
     bullets: [
@@ -350,6 +591,9 @@ export const timeline = [
     period: "2020-01 - 2022-04",
     title: "Senior Backend Developer (Team Lead)",
     company: "Rahyab Telecom",
+    sector: "Telecommunications",
+    impact: "2M+ users · 10x faster Go",
+    stack: "Go · Goroutines · Elasticsearch k-NN · Vector Search · Clustering · Docker · Deployment Automation · Monitoring · EMS / NMS · Team Leadership",
     description:
       "Created telecom EMS/NMS applications, scaled clustered systems, maintained OSS applications, and led backend delivery.",
     bullets: [
@@ -366,6 +610,9 @@ export const timeline = [
     period: "2016-09 - 2020-01",
     title: "Senior MEAN Stack Developer (Team Lead)",
     company: "InnoTech",
+    sector: "Media & Mobile APIs",
+    impact: "VOD streaming server",
+    stack: "Node.js · Express · MongoDB · Angular · REST APIs · Mobile APIs · VOD Streaming · Third-Party Integrations · Legacy Refactoring · Team Leadership",
     description:
       "Delivered secure APIs for web and mobile products, built streaming services, integrated third-party APIs, and led product teams.",
     bullets: [
@@ -379,6 +626,9 @@ export const timeline = [
     period: "2015-07 - 2016-09",
     title: "Senior MEAN Stack Developer / Android Developer",
     company: "Artatel",
+    sector: "Real-Time Messaging",
+    impact: "Clustered messaging backend",
+    stack: "Node.js · Redis · WebSocket · Couchbase · Microservices · Clustering · Real-Time Messaging · XMPP · Android",
     description:
       "Built a scalable messaging platform, implemented server-side microservices, clustered infrastructure, and shipped an XMPP Android app.",
     bullets: [
@@ -771,6 +1021,14 @@ wandel mcp --allowed-dir ~/Documents/media`,
       width: 1024,
       height: 1024,
     },
+    previewImage: {
+      src: "/projects/rudix/rudix-rag-pipeline-explorer-preview.webp",
+      alt: "Rudix RAG Pipeline Explorer showing document ingestion stages (upload, extract, chunk, embed, upsert) and query stages (retrieve, rerank, LLM) with node inputs, outputs, and metrics",
+      caption:
+        "Rudix Pipeline Explorer tracing a document through ingestion (upload, extract, chunk, embed, upsert) and the query path (retrieve, rerank, LLM) with per-node inputs, outputs, config, and metrics.",
+      width: 1024,
+      height: 761,
+    },
     highlights: [
       {
         label: "DEPLOYMENT",
@@ -914,11 +1172,11 @@ docker compose up -d`,
     },
     previewImage: {
       src: "/projects/billpilot/billpilot-financial-dashboard-preview.webp",
-      alt: "BillPilot financial overview dashboard showing KPI cards, cash-flow trends, spending breakdowns, recent transactions, and bill alerts",
+      alt: "BillPilot financial overview dashboard showing balance, income, expense, and invoice KPIs, liquidity across connected bank accounts, cash flow, spending breakdown, reserve trend, recent transactions, and upcoming bills",
       caption:
-        "BillPilot operator dashboard combining KPI cards, cashflow trends, spending breakdowns, recent transactions, outstanding invoices, and bill alerts in one workspace view.",
-      width: 1099,
-      height: 1097,
+        "BillPilot financial overview with KPI cards, liquidity across connected bank accounts, savings runway, monthly cash flow, spending by budget category, a net balance and reserve trend, recent transactions, and upcoming bills in one workspace view.",
+      width: 695,
+      height: 1061,
     },
     highlights: [
       {

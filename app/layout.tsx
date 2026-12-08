@@ -1,19 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Radio_Canada_Big, Red_Hat_Text, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
 import { ThemeScript } from "@/components/layout/theme-script";
 
-const inter = Inter({
+// Variable fonts, self-hosted by next/font (no runtime request to Google, no layout shift).
+const headingFont = Red_Hat_Text({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-heading",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const bodyFont = Radio_Canada_Big({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-jetbrains-mono",
+  variable: "--font-body",
+});
+
+// Preloaded: the header brand and nav use mono above the fold, so discovering it
+// only after the CSS parses would add a request chain (HTML → CSS → font).
+const monoFont = Spline_Sans_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-code",
 });
 
 export const viewport: Viewport = {
@@ -115,7 +124,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark h-full scroll-smooth antialiased`}
+      className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} dark h-full scroll-smooth antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
