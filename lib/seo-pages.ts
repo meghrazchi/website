@@ -1,4 +1,4 @@
-import { seoPages } from "@/content/site.mdx";
+import { seoPages } from "@/lib/site";
 
 export type SeoPage = (typeof seoPages)[number];
 

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { versioned } from "@/lib/asset-version";
 
 type BrandLogoProps = {
   size?: number;
@@ -19,7 +20,7 @@ export function BrandLogo({
   return (
     <>
       <Image
-        src="/brand/logo-light.webp"
+        src={versioned("/brand/logo-light.webp")}
         alt={alt}
         width={size}
         height={size}
@@ -28,7 +29,7 @@ export function BrandLogo({
         className={`${sharedClassName} border border-border/60 dark:hidden`}
       />
       <Image
-        src="/brand/logo-dark.webp"
+        src={versioned("/brand/logo-dark.webp")}
         alt={alt}
         width={size}
         height={size}

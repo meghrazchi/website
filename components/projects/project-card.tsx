@@ -25,8 +25,9 @@ const COMPACT_SIZES = "(min-width: 1280px) 327px, (min-width: 1024px) 24vw, (min
 
 /** Every `<slug>-card.webp` ships with `-360`/`-520`/`-640` variants below its own width. */
 function cardSrcSet({ src, width }: { src: string; width: number }) {
-  const base = src.replace(/\.webp$/, "");
-  const variants = [360, 520, 640].filter((w) => w < width).map((w) => `${base}-${w}.webp ${w}w`);
+  // Keeps any `?v=` cache-busting query (see lib/asset-version.ts) on each variant.
+  const variant = (w: number) => src.replace(/\.webp(?=\?|$)/, `-${w}.webp`);
+  const variants = [360, 520, 640].filter((w) => w < width).map((w) => `${variant(w)} ${w}w`);
   return [...variants, `${src} ${width}w`].join(", ");
 }
 

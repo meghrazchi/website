@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Radio_Canada_Big, Red_Hat_Text, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
+import { versioned } from "@/lib/asset-version";
 import { ThemeScript } from "@/components/layout/theme-script";
 
 // Variable fonts, self-hosted by next/font (no runtime request to Google, no layout shift).
@@ -59,13 +60,13 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/brand/favicon-light.png",
+        url: versioned("/brand/favicon-light.png"),
         sizes: "64x64",
         type: "image/png",
         media: "(prefers-color-scheme: light)",
       },
       {
-        url: "/brand/favicon-dark.png",
+        url: versioned("/brand/favicon-dark.png"),
         sizes: "64x64",
         type: "image/png",
         media: "(prefers-color-scheme: dark)",
@@ -73,7 +74,7 @@ export const metadata: Metadata = {
     ],
     apple: [
       {
-        url: "/brand/apple-touch-icon.png",
+        url: versioned("/brand/apple-touch-icon.png"),
         sizes: "180x180",
         type: "image/png",
       },
