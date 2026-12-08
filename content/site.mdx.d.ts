@@ -2,17 +2,7 @@ import type { ComponentType } from "react";
 
 declare module "@/content/site.mdx" {
   export type MetricTone = "positive" | "neutral";
-  export type IconName =
-    | "network"
-    | "sparkles"
-    | "cloud"
-    | "gauge"
-    | "users"
-    | "code"
-    | "layers"
-    | "database"
-    | "send"
-    | "shield";
+  export type IconName = import("@/components/shared/icon").IconName;
   export type ProjectCategoryId = "ai-rag" | "mcp-cli" | "enterprise";
   type LinkCopy = { readonly label: string; readonly href: string };
 
@@ -71,7 +61,6 @@ declare module "@/content/site.mdx" {
         readonly downloadLabel: string;
         readonly problemLabel: string;
         readonly solutionLabel: string;
-        readonly previewLabel: string;
         readonly pauseLabel: string;
         readonly playLabel: string;
         readonly catalogLink: LinkCopy;
@@ -302,12 +291,100 @@ declare module "@/content/site.mdx" {
     readonly href: string;
   }[];
 
+  /** Shared shape of the guide pages (backend, AI): hero, pillar nav, blueprint, tradeoffs. */
+  export type GuideBase = {
+    readonly experienceBadge: string;
+    readonly jumpLabel: string;
+    readonly pillars: readonly { readonly id: string; readonly label: string }[];
+    readonly blueprint: {
+      readonly title: string;
+      readonly meta: string;
+      readonly nodes: readonly { readonly target: string; readonly title: string; readonly stack: string }[];
+    };
+    readonly tradeoffs: {
+      readonly eyebrow: string;
+      readonly title: string;
+      readonly intro: string;
+      readonly tabsLabel: string;
+      readonly proofLabel: string;
+      readonly scenarios: readonly {
+        readonly id: string;
+        readonly tab: string;
+        readonly whenLabel: string;
+        readonly when: string;
+        readonly avoidLabel: string;
+        readonly avoid: string;
+        readonly proof: string;
+        readonly tag: string;
+      }[];
+    };
+  };
+
+  export type GuidePipeline = {
+    readonly label: string;
+    readonly badge: string;
+    readonly steps: readonly { readonly title: string; readonly detail: string }[];
+    readonly workers: readonly { readonly title: string; readonly detail: string }[];
+  };
+
+  export type GuideCard = {
+    readonly eyebrow: string;
+    readonly icon: IconName;
+    readonly title: string;
+    readonly text: string;
+    readonly link?: LinkCopy;
+  };
+
+  export const backendGuide: GuideBase & {
+    readonly decomposition: {
+      readonly label: string;
+      readonly badge: string;
+      readonly diagramLabel: string;
+      readonly gateway: string;
+      readonly services: readonly { readonly name: string; readonly sub: string; readonly legacy: boolean }[];
+      readonly data: string;
+    };
+    readonly pipeline: GuidePipeline;
+    readonly securityLayers: readonly GuideCard[];
+    readonly benchmarks: {
+      readonly label: string;
+      readonly badge: string;
+      readonly beforeLabel: string;
+      readonly afterLabel: string;
+      /** `after` is the post-change value as a percentage of the before value (lower is better). */
+      readonly items: readonly { readonly label: string; readonly value: string; readonly source: string; readonly after: number }[];
+    };
+  };
+
+  export const aiGuide: GuideBase & {
+    readonly router: {
+      readonly label: string;
+      readonly badge: string;
+      readonly diagramLabel: string;
+      readonly gateway: string;
+      /** Exactly two provider groups: the primary route and the fallback. */
+      readonly providers: readonly { readonly name: string; readonly sub: string }[];
+      readonly guardrail: string;
+    };
+    readonly ragPipeline: GuidePipeline;
+    readonly mcpServers: readonly GuideCard[];
+    readonly governance: {
+      readonly label: string;
+      readonly badge: string;
+      readonly items: readonly { readonly label: string; readonly value: string; readonly tone?: "primary" | "success" }[];
+    };
+  };
+
   export const seoPages: readonly {
     readonly path: string;
     readonly metadataTitle: string;
     readonly metaDescription: string;
     readonly keywords?: readonly string[];
+    /** Guide pages: small label above the H1. */
+    readonly eyebrow?: string;
     readonly heading: string;
+    /** Guide pages: part of the heading shown in the primary color. */
+    readonly headingHighlight?: string;
     readonly intro: string;
     readonly updatedAt?: string;
     readonly repositoryUrl?: string;
@@ -339,9 +416,16 @@ declare module "@/content/site.mdx" {
     };
     readonly sections: readonly {
       readonly id?: string;
+      readonly eyebrow?: string;
       readonly heading: string;
       readonly body: string;
       readonly bullets?: readonly string[];
+      /** Guide pages: bullets with a bold lead-in. */
+      readonly points?: readonly { readonly title: string; readonly text: string }[];
+      /** Guide pages: technologies used, shown as a mono line. */
+      readonly stack?: string;
+      /** Guide pages: related case study or page for internal linking. */
+      readonly related?: { readonly label: string; readonly href: string };
       readonly codeBlock?: {
         readonly title: string;
         readonly code: string;
@@ -351,6 +435,10 @@ declare module "@/content/site.mdx" {
       readonly question: string;
       readonly answer: string;
     }[];
+    /** Guide pages: sidebar links to related case studies and pages. */
+    readonly related?: readonly { readonly label: string; readonly href: string }[];
+    /** Guide pages: availability note under the related links. */
+    readonly availability?: string;
   }[];
 
   export const heroContent: {

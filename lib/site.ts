@@ -1,6 +1,8 @@
 import HeroContent from "@/content/site.mdx";
 
 export {
+  aiGuide,
+  backendGuide,
   footerLinks,
   heroContent,
   highlights,

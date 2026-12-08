@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectsCatalogView } from "@/components/projects/projects-catalog-view";
+import { AiPageView } from "@/components/ai/ai-page-view";
+import { BackendPageView } from "@/components/backend/backend-page-view";
 import { SeoPageView } from "@/components/seo/seo-page-view";
 import { createSeoPageMetadata } from "@/lib/page-metadata";
 import { seoPagePaths, seoPagesByPath } from "@/lib/seo-pages";
@@ -39,6 +41,12 @@ export default async function SeoContentPage({ params }: PageProps) {
   }
   if (page.path === "/projects") {
     return <ProjectsCatalogView page={page} />;
+  }
+  if (page.path === "/backend-architecture") {
+    return <BackendPageView page={page} />;
+  }
+  if (page.path === "/ai-engineering") {
+    return <AiPageView page={page} />;
   }
   return <SeoPageView page={page} />;
 }
