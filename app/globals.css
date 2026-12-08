@@ -271,18 +271,19 @@ body {
 }
 
 /*
- * Landing hero: the heading's words fade and rise one after another (opacity and
- * transform only, so the compositor runs them without repainting),
+ * Landing hero: the heading's words rise out of a soft blur one after another,
  * then the description glides up while the last words land. Starts at opacity
  * 0.01 (not 0) so the text still counts for Largest Contentful Paint right away.
  */
 @keyframes hero-word {
   from {
     opacity: 0.01;
+    filter: blur(8px);
     transform: translateY(0.35em);
   }
   to {
     opacity: 1;
+    filter: none;
     transform: none;
   }
 }
