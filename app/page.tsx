@@ -86,8 +86,8 @@ export default function Home() {
       <main id="top" className="flex-1">
         <Container>
           <HeroSection />
-          <FocusSection />
           <ProjectShowcase />
+          <FocusSection />
           <CapabilitiesSection />
           <ExperienceSection />
         </Container>
