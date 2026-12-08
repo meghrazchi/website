@@ -19,6 +19,17 @@ type ProjectCardProps = {
   highPriority?: boolean;
 };
 
+// Rendered widths measured from the catalog layout (flagship pair vs. compact grid).
+const FLAGSHIP_SIZES = "(min-width: 1280px) 512px, (min-width: 1024px) 38vw, (min-width: 768px) 79vw, calc(100vw - 80px)";
+const COMPACT_SIZES = "(min-width: 1280px) 327px, (min-width: 1024px) 24vw, (min-width: 768px) 36vw, calc(100vw - 80px)";
+
+/** Every `<slug>-card.webp` ships with `-360`/`-520`/`-640` variants below its own width. */
+function cardSrcSet({ src, width }: { src: string; width: number }) {
+  const base = src.replace(/\.webp$/, "");
+  const variants = [360, 520, 640].filter((w) => w < width).map((w) => `${base}-${w}.webp ${w}w`);
+  return [...variants, `${src} ${width}w`].join(", ");
+}
+
 function repositoryHost(url: string) {
   return url.includes("gitlab.com") ? "GitLab" : "GitHub";
 }
@@ -89,11 +100,16 @@ export function ProjectCard({
           tabIndex={-1}
           className="block overflow-hidden rounded-xl border border-border bg-surface-low"
         >
-          <Image
+          {/* Plain <img>: with `images.unoptimized` next/image cannot emit a srcset. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src={project.cardImage.src}
+            srcSet={cardSrcSet(project.cardImage)}
+            sizes={flagship ? FLAGSHIP_SIZES : COMPACT_SIZES}
             alt={project.previewAlt}
             width={project.cardImage.width}
             height={project.cardImage.height}
+            decoding="async"
             loading={eager ? "eager" : "lazy"}
             fetchPriority={highPriority ? "high" : "auto"}
             className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.015]"
