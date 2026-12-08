@@ -231,7 +231,7 @@ declare module "@/content/site.mdx" {
     readonly spotlightImages: readonly { readonly src: string; readonly width: number }[];
     readonly problem: string;
     readonly solution: string;
-    readonly keyFeatures: readonly string[];
+    readonly keyFeatures: readonly { readonly icon: IconName; readonly label: string }[];
     readonly flow: string;
     readonly stack: readonly string[];
     readonly websiteUrl?: string;

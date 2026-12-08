@@ -289,7 +289,7 @@ export function ProjectSpotlight({ projects, categories, copy }: ProjectSpotligh
                 height={280}
                 className="aspect-[16/10] w-full border-b border-border object-cover object-top"
               />
-              <span className="flex flex-1 flex-col gap-1.5 p-3.5">
+              <span className="flex flex-1 flex-col p-3.5">
                 <span className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2">
                     <Image
@@ -306,10 +306,6 @@ export function ProjectSpotlight({ projects, categories, copy }: ProjectSpotligh
                   <span className={`font-mono text-[10px] uppercase ${isActive ? "text-primary" : "text-muted-foreground"}`}>
                     {project.categoryLabels[0]}
                   </span>
-                </span>
-                <span className="text-[13px] leading-5 text-muted-foreground">{project.tagline}</span>
-                <span className="mt-auto border-t border-border pt-2 font-mono text-[11px] text-muted-foreground">
-                  {project.flow}
                 </span>
               </span>
             </button>
@@ -364,46 +360,102 @@ function ProjectPanel({ project, copy, id, labelledBy, active, loadPreview }: Pr
           </p>
         </header>
 
-        <div className="grid grid-cols-1 gap-6 border-t border-border pt-5 sm:grid-cols-2">
-          <div className="flex flex-col gap-1.5">
-            <h4 className="font-mono text-[11px] font-medium uppercase tracking-wide text-primary">
-              {copy.problemLabel}
-            </h4>
-            <p className="text-pretty text-sm leading-6 text-muted-foreground">{project.problem}</p>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <h4 className="font-mono text-[11px] font-medium uppercase tracking-wide text-primary">
-              {copy.solutionLabel}
-            </h4>
-            <p className="text-pretty text-sm leading-6 text-muted-foreground">{project.solution}</p>
+        {/* Problem → solution read as a short story (stacked, full-width lines), then scannable capability cards. */}
+        <ol className="flex flex-col border-t border-border pt-5">
+          <li className="grid grid-cols-[2rem_1fr] gap-x-3">
+            <span aria-hidden="true" className="flex flex-col items-center">
+              <span className="flex size-8 items-center justify-center rounded-full border border-border bg-surface-high text-muted-foreground">
+                <Icon name="alert" className="size-4" />
+              </span>
+              <span className="my-1.5 w-px flex-1 bg-border" />
+            </span>
+            <div className="flex flex-col gap-1 pb-5">
+              <h4 className="pt-1.5 font-mono text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                {copy.problemLabel}
+              </h4>
+              <p className="text-pretty text-[15px] leading-6 text-muted-foreground">{project.problem}</p>
+            </div>
+          </li>
+          <li className="grid grid-cols-[2rem_1fr] gap-x-3">
+            <span
+              aria-hidden="true"
+              className="flex size-8 items-center justify-center rounded-full bg-primary/15 text-primary"
+            >
+              <Icon name="sparkles" className="size-4" />
+            </span>
+            <div className="flex flex-col gap-1">
+              <h4 className="pt-1.5 font-mono text-[11px] font-medium uppercase tracking-wide text-primary">
+                {copy.solutionLabel}
+              </h4>
+              <p className="text-pretty text-[15px] leading-6 text-foreground">{project.solution}</p>
+            </div>
+          </li>
+        </ol>
+
+        {/* Plain content, not boxed: these are facts, and boxes would read as clickable like the buttons below. */}
+        <ul
+          aria-label={`${project.title} key capabilities`}
+          className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3"
+        >
+          {project.keyFeatures.map((feature) => (
+            <li key={feature.label} className="flex items-start gap-2.5">
+              <Icon name={feature.icon} className="mt-px size-[18px] shrink-0 text-primary" />
+              <span className="min-w-0 text-balance break-words text-sm leading-5 text-foreground">
+                {feature.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        {/* Actions close the text column, right after the pitch. Phones: primary full width, secondaries paired. */}
+        <div className="mt-auto border-t border-border pt-5">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+            <ButtonLink href={project.caseStudyPath} className="col-span-2">
+              {copy.caseStudyLabel}
+              <Icon name="arrow-right" />
+              <span className="sr-only">: {project.title}</span>
+            </ButtonLink>
+            {project.repositoryUrl ? (
+              <ButtonLink
+                href={project.repositoryUrl}
+                variant="secondary"
+                external
+              >
+                <Icon name="code" />
+                {copy.repositoryLabel}
+                <span className="sr-only"> for {project.title} (opens in a new tab)</span>
+              </ButtonLink>
+            ) : null}
+            {project.websiteUrl ? (
+              <ButtonLink
+                href={project.websiteUrl}
+                variant="secondary"
+                external
+              >
+                <Icon name="external-link" />
+                {copy.websiteLabel}
+                <span className="sr-only"> for {project.title} (opens in a new tab)</span>
+              </ButtonLink>
+            ) : null}
+            {project.downloadUrl ? (
+              <ButtonLink
+                href={project.downloadUrl}
+                variant="secondary"
+                external
+              >
+                <Icon name="download" />
+                {copy.downloadLabel}
+                <span className="sr-only">
+                  {" "}
+                  {project.title} for macOS, Windows, and Linux from GitHub Releases (opens in a new tab)
+                </span>
+              </ButtonLink>
+            ) : null}
           </div>
         </div>
-
-        <ul className="flex flex-wrap gap-x-5 gap-y-2">
-          {project.keyFeatures.map((feature) => (
-            <li key={feature} className="inline-flex items-center gap-1.5 text-sm text-foreground">
-              <Icon name="check" className="size-4 text-success" />
-              {feature}
-            </li>
-          ))}
-        </ul>
-
-        <ul
-          aria-label={`${project.title} tech stack`}
-          className="mt-auto flex flex-wrap gap-1.5 border-t border-border pt-5"
-        >
-          {project.stack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-md border border-border bg-surface-lowest px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
       </div>
 
-      <div className="flex flex-col gap-3 lg:col-span-6 lg:border-l lg:border-border lg:pl-8">
+      <div className="flex flex-col gap-3 lg:col-span-6 lg:justify-center lg:border-l lg:border-border lg:pl-8">
         <p className="flex items-center justify-between font-mono text-[11px] uppercase text-muted-foreground">
           <span>{copy.previewLabel}</span>
           <span className="normal-case text-primary">{project.flow}</span>
@@ -426,6 +478,9 @@ function ProjectPanel({ project, copy, id, labelledBy, active, loadPreview }: Pr
               alt={project.preview.alt}
               width={project.preview.width}
               height={project.preview.height}
+              // Below the fold: lazy keeps it out of the critical path (and stops React
+              // from preloading it ahead of the hero photo). The thumbnail shows meanwhile.
+              loading="lazy"
               decoding="async"
               className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 ease-out hover:scale-[1.02]"
             />
@@ -434,52 +489,6 @@ function ProjectPanel({ project, copy, id, labelledBy, active, loadPreview }: Pr
           )}
         </Link>
 
-        <div className="grid grid-cols-2 gap-2 pt-1">
-          <ButtonLink href={project.caseStudyPath} className="col-span-2 sm:col-span-1">
-            {copy.caseStudyLabel}
-            <Icon name="arrow-right" />
-            <span className="sr-only">: {project.title}</span>
-          </ButtonLink>
-          {project.repositoryUrl ? (
-            <ButtonLink
-              href={project.repositoryUrl}
-              variant="secondary"
-              external
-              className={project.websiteUrl || project.downloadUrl ? "" : "col-span-2 sm:col-span-1"}
-            >
-              <Icon name="code" />
-              {copy.repositoryLabel}
-              <span className="sr-only"> for {project.title} (opens in a new tab)</span>
-            </ButtonLink>
-          ) : null}
-          {project.websiteUrl ? (
-            <ButtonLink
-              href={project.websiteUrl}
-              variant="secondary"
-              external
-              className="sm:col-span-2"
-            >
-              <Icon name="external-link" />
-              {copy.websiteLabel}
-              <span className="sr-only"> for {project.title} (opens in a new tab)</span>
-            </ButtonLink>
-          ) : null}
-          {project.downloadUrl ? (
-            <ButtonLink
-              href={project.downloadUrl}
-              variant="secondary"
-              external
-              className="sm:col-span-2"
-            >
-              <Icon name="download" />
-              {copy.downloadLabel}
-              <span className="sr-only">
-                {" "}
-                {project.title} for macOS, Windows, and Linux from GitHub Releases (opens in a new tab)
-              </span>
-            </ButtonLink>
-          ) : null}
-        </div>
       </div>
     </div>
   );

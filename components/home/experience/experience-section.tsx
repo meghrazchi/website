@@ -37,12 +37,12 @@ export function ExperienceSection() {
                 <div className="flex items-baseline justify-between gap-2 lg:col-span-3 lg:flex-col lg:items-end lg:justify-start lg:pt-5 lg:pr-8 lg:text-right">
                   <p
                     className={`font-mono text-[13px] font-medium tabular-nums ${
-                      isCurrent ? "text-primary" : "text-foreground"
+                      isCurrent ? "text-primary" : `text-foreground transition-colors duration-150 group-hover:text-primary`
                     }`}
                   >
                     {formatPeriod(role.period)}
                   </p>
-                  <p className="text-[13px] leading-5 text-muted-foreground">{role.sector}</p>
+                  <p className="text-[13px] leading-5 text-muted-foreground transition-colors duration-150 group-hover:text-primary">{role.sector}</p>
                 </div>
 
                 <div className="relative pb-10 lg:col-span-9 lg:border-l lg:border-border lg:pl-8">
@@ -66,7 +66,7 @@ export function ExperienceSection() {
                         >
                           {role.company}
                         </p>
-                        <h3 className="font-display text-lg font-semibold leading-7 text-foreground md:text-xl">
+                        <h3 className="font-display text-lg font-semibold leading-7 text-foreground transition-colors duration-150 group-hover:text-primary md:text-xl">
                           {role.title}
                         </h3>
                         <p className="max-w-prose text-pretty text-sm leading-6 text-muted-foreground">

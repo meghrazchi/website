@@ -313,7 +313,11 @@ export const highlights = [
       "Teams lose hours searching Google Drive, Notion, and Confluence, and cannot tell whether an AI answer is grounded in the right source.",
     solution:
       "Ingests documents through async Celery pipelines into Qdrant, then answers with source citations, confidence scores, RBAC filtering, and audit trails on OpenAI or fully local LLMs.",
-    keyFeatures: ["Source-grounded citations", "Cloud or offline local LLMs", "MCP server + Slack/Teams bots"],
+    keyFeatures: [
+      { icon: "file-check", label: "Source-grounded citations" },
+      { icon: "cloud", label: "Cloud or offline local LLMs" },
+      { icon: "network", label: "MCP server + Slack/Teams bots" },
+    ],
     flow: "Docs → Qdrant → Cited answers",
     stack: ["FastAPI", "Next.js", "Qdrant", "Celery", "Langfuse", "MCP"],
     websiteUrl: "https://getrudix.com",
@@ -346,7 +350,11 @@ export const highlights = [
       "Online converters upload private photos, recordings, and PDFs to third-party servers, with file-size caps and slow batch jobs.",
     solution:
       "A Rust engine converts media 100% offline using SIMD, Rayon, and GPU encoders (VideoToolbox, NVIDIA, Intel, AMD), exposed as a desktop app, headless CLI, and sandboxed MCP server.",
-    keyFeatures: ["100% offline & private", "CPU + GPU acceleration", "Headless CLI & sandboxed MCP"],
+    keyFeatures: [
+      { icon: "lock", label: "100% offline & private" },
+      { icon: "cpu", label: "CPU + GPU acceleration" },
+      { icon: "terminal", label: "Headless CLI & sandboxed MCP" },
+    ],
     flow: "Media → Rust + GPU → CLI/MCP",
     stack: ["Rust", "TypeScript", "Tauri", "FFmpeg", "MCP"],
     repositoryUrl: "https://github.com/meghrazchi/wandel",
@@ -374,7 +382,11 @@ export const highlights = [
       "Disk analyzers ship heavy runtimes, slow down on drives with millions of files, and cannot be queried safely by AI assistants.",
     solution:
       "A pure-Rust arena-memory scanner traverses every core in parallel and powers a ~6–12 MB Tauri app, a JSON CLI, and an MCP server with Trash-first safety guards.",
-    keyFeatures: ["Arena memory, all-core scanning", "Cross-platform desktop & CLI", "MCP server with safe deletes"],
+    keyFeatures: [
+      { icon: "gauge", label: "Arena memory, all-core scanning" },
+      { icon: "monitor", label: "Cross-platform desktop & CLI" },
+      { icon: "shield", label: "MCP server with safe deletes" },
+    ],
     flow: "Disk → Rust core → GUI/CLI/MCP",
     stack: ["Rust", "Tauri", "Svelte", "MCP", "CLI"],
     repositoryUrl: "https://github.com/meghrazchi/fossil",
@@ -402,7 +414,11 @@ export const highlights = [
       "Generic flashcard apps rely on exact keyword matches and do not adapt to how each learner actually remembers vocabulary.",
     solution:
       "A focused spaced-repetition study flow with pgvector semantic search, AI conversation practice, and writing feedback, delivered as an offline-ready PWA.",
-    keyFeatures: ["Spaced repetition scheduling", "pgvector semantic search", "Offline-ready PWA"],
+    keyFeatures: [
+      { icon: "repeat", label: "Spaced repetition scheduling" },
+      { icon: "search", label: "pgvector semantic search" },
+      { icon: "download", label: "Offline-ready PWA" },
+    ],
     flow: "Words → pgvector → AI coach",
     stack: ["React", "NestJS", "Fastify", "Prisma", "pgvector"],
     repositoryUrl: "https://gitlab.com/benza-group/word-ladder",
@@ -429,7 +445,11 @@ export const highlights = [
       "Teams split day-to-day finance across spreadsheets, receipt folders, and disconnected invoice trackers.",
     solution:
       "One workspace-scoped platform for accounts, budgets, recurring invoices, and cashflow reporting, with Auth0 RBAC isolation and human-reviewed AI receipt extraction.",
-    keyFeatures: ["Multi-tenant Auth0 RBAC", "AI receipt extraction", "Cashflow & budget reporting"],
+    keyFeatures: [
+      { icon: "users", label: "Multi-tenant Auth0 RBAC" },
+      { icon: "sparkles", label: "AI receipt extraction" },
+      { icon: "trending-up", label: "Cashflow & budget reporting" },
+    ],
     flow: "Receipts → AI → Ledger",
     stack: ["Spring Boot", "Kotlin", "Angular", "PostgreSQL", "Auth0"],
     repositoryUrl: "https://gitlab.com/benza-group/bill-pilot",
