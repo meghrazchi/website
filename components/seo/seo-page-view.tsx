@@ -183,16 +183,18 @@ export function SeoPageView({ page }: SeoPageViewProps) {
           </nav>
 
           <header className="max-w-4xl space-y-5">
-            <div className="flex items-start gap-4 md:items-center md:gap-5">
+            {/* Phones and tablets: logo above the title (full-width heading). Desktop: the logo
+                sits beside the title at the height of its two lines (2 × 55px = 110px). */}
+            <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-6">
               {page.icon ? (
-                <div className="shrink-0 overflow-hidden rounded-2xl border border-border bg-surface-lowest p-1 shadow-sm">
+                <div className="shrink-0 overflow-hidden rounded-2xl border border-border bg-surface-lowest p-1 shadow-sm lg:rounded-3xl">
                   <Image
                     src={page.icon.src}
                     alt={page.icon.alt}
-                    width={64}
-                    height={64}
+                    width={100}
+                    height={100}
                     priority
-                    className="size-14 rounded-xl object-cover md:size-16"
+                    className="size-14 rounded-xl object-cover lg:size-[100px] lg:rounded-[20px]"
                   />
                 </div>
               ) : null}

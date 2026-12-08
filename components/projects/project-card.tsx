@@ -50,14 +50,23 @@ export function ProjectCard({
       }`}
     >
       <div className={`flex flex-col ${flagship ? "gap-5" : "gap-4"}`}>
-        <header className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
+        {/* Status on its own line, so the title and subtitle get the full card width. */}
+        {flagship ? (
+          <p className="-mb-1 inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-success">
+            <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+            {project.status}
+          </p>
+        ) : null}
+        <header className="flex items-start gap-3">
+          <div className="flex min-w-0 items-start gap-3">
             <Image
               src={project.icon.src}
               alt=""
-              width={flagship ? 40 : 36}
-              height={flagship ? 40 : 36}
-              className={`${flagship ? "size-10" : "size-9"} shrink-0 rounded-lg border border-border`}
+              // Logo height = title + one subtitle line (32+20 flagship, 28+20 regular);
+              // if the subtitle wraps, the logo stays aligned with the top of the title.
+              width={flagship ? 52 : 48}
+              height={flagship ? 52 : 48}
+              className={`${flagship ? "size-13 rounded-xl" : "size-12 rounded-lg"} shrink-0 border border-border`}
             />
             <div className="min-w-0">
               <h3
@@ -68,15 +77,11 @@ export function ProjectCard({
               >
                 {project.title}
               </h3>
-              <p className="text-[13px] leading-5 text-muted-foreground">{project.subtitle}</p>
+              <p title={project.subtitle} className="text-[13px] leading-5 text-muted-foreground sm:truncate lg:overflow-visible lg:whitespace-normal lg:text-xs xl:truncate xl:text-[13px]">
+                {project.subtitle}
+              </p>
             </div>
           </div>
-          {flagship ? (
-            <p className="hidden shrink-0 items-center gap-1.5 pt-1 font-mono text-[11px] font-medium text-success sm:inline-flex">
-              <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-              {project.status}
-            </p>
-          ) : null}
         </header>
 
         <Link

@@ -245,39 +245,42 @@ export function StackGraph({ data }: { data: StackGraphData }) {
 
       {/* Inspector */}
       <div className="flex min-h-[76px] flex-col justify-center gap-1.5 border-t border-border px-5 py-3 md:flex-row md:items-center md:justify-between md:gap-6">
-        <div aria-live="polite" className="flex min-w-0 flex-col gap-1">
-          <p className="flex flex-wrap items-baseline gap-x-2">
-            <span className="font-mono text-xs uppercase tracking-wide text-primary">
-              {active ? copy.badges[active.kind] : copy.defaultBadge}
-            </span>
-            <span aria-hidden="true" className="text-muted-foreground">·</span>
-            <span className="font-display text-[15px] font-semibold text-foreground">
-              {active ? active.label : copy.defaultTitle}
-            </span>
-          </p>
-          <p className="text-pretty font-mono text-xs leading-5 text-muted-foreground">{description}</p>
+        {/* Keyed by the inspected node, so its text re-animates in on every change. */}
+        <div aria-live="polite" className="min-w-0">
+          <div key={active?.id ?? "default"} className="inspector-swap flex min-w-0 flex-col gap-1">
+            <p className="flex flex-wrap items-baseline gap-x-2">
+              <span className="font-mono text-xs uppercase tracking-wide text-primary">
+                {active ? copy.badges[active.kind] : copy.defaultBadge}
+              </span>
+              <span aria-hidden="true" className="text-muted-foreground">·</span>
+              <span className="font-display text-[15px] font-semibold text-foreground">
+                {active ? active.label : copy.defaultTitle}
+              </span>
+            </p>
+            <p className="text-pretty font-mono text-xs leading-5 text-muted-foreground">{description}</p>
+          </div>
         </div>
         {active?.href ? (
           /^https?:\/\//.test(active.href) ? (
             <a
+              key={active.id}
               href={active.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 font-mono text-xs font-medium text-primary underline-offset-4 hover:underline"
+              className="inspector-link shrink-0 font-mono text-xs font-medium text-primary underline-offset-4 hover:underline"
             >
               {copy.repositoryLabel}: {active.label} ↗
             </a>
           ) : (
             <Link
+              key={active.id}
               href={active.href}
-              className="shrink-0 font-mono text-xs font-medium text-primary underline-offset-4 hover:underline"
+              className="inspector-link shrink-0 font-mono text-xs font-medium text-primary underline-offset-4 hover:underline"
             >
               {copy.caseStudyLabel}: {active.label} →
             </Link>
           )
-        ) : (
-          <span className="shrink-0 font-mono text-xs text-muted-foreground">{copy.hint}</span>
-        )}
+        ) : null}
       </div>
     </div>
   );

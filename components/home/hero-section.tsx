@@ -21,7 +21,7 @@ export function HeroSection() {
             <HeroContent />
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="hero-cta flex flex-wrap items-center gap-3 pt-1">
             <ButtonLink href={hero.primaryCta.href}>
               {hero.primaryCta.label}
               <Icon name="arrow-down" />
@@ -33,7 +33,7 @@ export function HeroSection() {
         </div>
 
         <figure className="mx-auto w-full max-w-sm lg:col-span-5 lg:mr-0">
-          <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface-low p-4">
+          <div className="hero-portrait flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-surface-low p-4">
             <Image
               src={siteConfig.image}
               alt={`Portrait of ${siteConfig.name}, ${siteConfig.role}`}
@@ -41,7 +41,7 @@ export function HeroSection() {
               height={288}
               loading="eager"
               fetchPriority="high"
-              className="aspect-square w-full rounded-xl object-cover object-top"
+              className="hero-portrait-image aspect-square w-full rounded-xl object-cover object-top"
             />
             <figcaption className="flex items-center justify-between gap-3 px-1">
               <span className="flex flex-col gap-0.5">

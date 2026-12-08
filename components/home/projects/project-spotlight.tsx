@@ -375,9 +375,10 @@ function ProjectPanel({ project, copy, id, labelledBy, active, phase, loadPrevie
             <Image
               src={project.icon.src}
               alt={project.icon.alt}
-              width={44}
-              height={44}
-              className="size-11 rounded-xl"
+              // Logo height = title (32px) + gap (2px) + subtitle (20px).
+              width={54}
+              height={54}
+              className="size-[54px] rounded-xl"
             />
             <div className="flex min-w-0 flex-col gap-0.5">
               <h3 className="flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight text-foreground">
