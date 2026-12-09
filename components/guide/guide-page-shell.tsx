@@ -1,13 +1,17 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { GuideBase } from "@/content/site.mdx";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Container } from "@/components/shared/container";
 import { Icon } from "@/components/shared/icon";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import type { SeoPage } from "@/lib/seo-pages";
 import { siteConfig } from "@/lib/site";
-import { Blueprint, Eyebrow, HeadingText, SectionTitle, pad } from "./guide-parts";
+import { Blueprint, Eyebrow, HeadingText, SectionTitle, pad, revealDelay } from "./guide-parts";
+
+/** Stagger index for the load-time .page-rise cascade. */
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
 import { TradeoffTabs } from "./tradeoff-tabs";
 
 /**
@@ -70,7 +74,7 @@ export function GuidePageShell({
         <Container>
           {/* Hero */}
           <header className="flex flex-col gap-8 pt-10 pb-12 md:pt-14">
-            <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted-foreground">
+            <nav aria-label="Breadcrumb" style={order(0)} className="page-rise font-mono text-xs text-muted-foreground">
               <ol className="flex flex-wrap items-center gap-1.5">
                 <li className="flex items-center gap-1.5">
                   <Link href="/" className="transition-colors hover:text-primary">
@@ -86,26 +90,13 @@ export function GuidePageShell({
 
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="flex flex-col gap-5 lg:col-span-7">
-                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs">
-                  <span className="inline-flex items-center gap-1.5 font-medium uppercase tracking-wide text-success">
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-success" />
-                    {guide.experienceBadge}
-                  </span>
-                  <span className="text-muted-foreground">
-                    <span aria-hidden="true">· </span>By {siteConfig.name}
-                    {page.updatedAt ? (
-                      <>
-                        {" · Updated "}
-                        <time dateTime={page.updatedAt}>{page.updatedAt}</time>
-                      </>
-                    ) : null}
-                  </span>
-                </p>
-                <h1 className="text-balance font-display text-[34px] font-bold leading-[40px] tracking-tight text-foreground md:text-5xl md:leading-[56px]">
+                <h1 style={order(1)} className="page-rise text-balance font-display text-[34px] font-bold leading-[40px] tracking-tight text-foreground md:text-5xl md:leading-[56px]">
                   <HeadingText heading={page.heading} highlight={page.headingHighlight} />
                 </h1>
-                <p className="text-pretty text-lg leading-8 text-muted-foreground">{page.intro}</p>
-                <nav aria-label={guide.jumpLabel}>
+                <p style={order(2)} className="page-rise text-pretty text-lg leading-8 text-muted-foreground">
+                  {page.intro}
+                </p>
+                <nav aria-label={guide.jumpLabel} style={order(3)} className="page-rise">
                   <ul className="flex flex-wrap gap-2">
                     {guide.pillars.map((pillar, index) => (
                       <li key={pillar.id}>
@@ -121,7 +112,7 @@ export function GuidePageShell({
                   </ul>
                 </nav>
               </div>
-              <div className="lg:col-span-5">
+              <div style={order(2)} className="page-rise lg:col-span-5">
                 <Blueprint blueprint={guide.blueprint} />
               </div>
             </div>
@@ -129,7 +120,7 @@ export function GuidePageShell({
             {page.highlights?.length ? (
               <dl className="grid grid-cols-2 gap-6 border-y border-border py-6 lg:grid-cols-4">
                 {page.highlights.map((item, index) => (
-                  <div key={item.label} className="flex flex-col gap-1">
+                  <div key={item.label} style={order(4 + index)} className="page-rise flex flex-col gap-1">
                     <dt className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
                       {item.label}
                     </dt>
@@ -152,7 +143,7 @@ export function GuidePageShell({
           {/* Tradeoffs + related links */}
           <section id="tradeoffs" aria-labelledby="tradeoffs-title" className="scroll-mt-24 py-12 md:py-16">
             <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="flex flex-col gap-5 lg:col-span-8">
+              <div className="scroll-reveal flex flex-col gap-5 lg:col-span-8">
                 <div className="flex flex-col gap-1.5">
                   <Eyebrow>
                     {pad(sections.length + 1)} · {guide.tradeoffs.eyebrow}
@@ -166,7 +157,8 @@ export function GuidePageShell({
               {page.related?.length ? (
                 <aside
                   aria-labelledby="related-title"
-                  className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-low p-5 lg:col-span-4"
+                  style={revealDelay(140)}
+                  className="scroll-reveal flex flex-col gap-3 rounded-2xl border border-border bg-surface-low p-5 lg:col-span-4"
                 >
                   <h2 id="related-title" className="font-mono text-xs font-medium uppercase tracking-wide text-primary">
                     Related systems & guides
@@ -199,6 +191,7 @@ export function GuidePageShell({
 
         </Container>
       </main>
+      <ScrollReveal />
       <SiteFooter />
     </>
   );

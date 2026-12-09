@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Icon } from "@/components/shared/icon";
 import type { ProjectCategoryId } from "@/content/site.mdx";
 
@@ -37,11 +37,22 @@ type Filter = "all" | ProjectCategoryId;
 export function ProjectFilter({ items, categories, copy }: ProjectFilterProps) {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
+  // Bumped on every filter/search change so the matching rows fade in again (0 = first paint, no fade).
+  const [round, setRound] = useState(0);
+  const changeFilter = (next: Filter) => {
+    setFilter(next);
+    setRound((r) => r + 1);
+  };
+  const changeQuery = (next: string) => {
+    setQuery(next);
+    setRound((r) => r + 1);
+  };
 
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const visible = (item: FilterItem) =>
     (filter === "all" || item.categories.includes(filter)) && terms.every((term) => item.keywords.includes(term));
-  const shown = items.filter(visible).length;
+  const visibleSlugs = items.filter(visible).map((item) => item.slug);
+  const shown = visibleSlugs.length;
 
   const pills: { id: Filter; label: string; count: number }[] = [
     { id: "all", label: copy.allLabel, count: items.length },
@@ -50,7 +61,7 @@ export function ProjectFilter({ items, categories, copy }: ProjectFilterProps) {
 
   return (
     <>
-      <div className="flex flex-col justify-between gap-4 pt-4 md:flex-row md:items-center">
+      <div style={{ "--i": 3 } as CSSProperties} className="page-rise flex flex-col justify-between gap-4 pt-4 md:flex-row md:items-center">
         <div role="group" aria-label={copy.filterLabel} className="flex flex-wrap items-center gap-2">
           {pills.map((pill) => {
             const active = pill.id === filter;
@@ -59,7 +70,7 @@ export function ProjectFilter({ items, categories, copy }: ProjectFilterProps) {
                 key={pill.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setFilter(pill.id)}
+                onClick={() => changeFilter(pill.id)}
                 className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium transition-colors duration-150 ${
                   active
                     ? "bg-primary text-primary-foreground"
@@ -80,7 +91,7 @@ export function ProjectFilter({ items, categories, copy }: ProjectFilterProps) {
           <input
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => changeQuery(event.target.value)}
             placeholder={copy.searchPlaceholder}
             aria-label={copy.searchLabel}
             className="w-full rounded-lg border-0 bg-surface-low py-2 pl-9 pr-3 text-[13px] text-foreground outline-none placeholder:text-muted-foreground focus:ring-1 focus:ring-primary"
@@ -93,11 +104,21 @@ export function ProjectFilter({ items, categories, copy }: ProjectFilterProps) {
       </p>
 
       <div className="flex flex-col gap-16 pt-10">
-        {items.map((item) => (
-          <div key={item.slug} hidden={!visible(item)}>
-            {item.row}
-          </div>
-        ))}
+        {items.map((item) => {
+          // Position among the visible rows, for the fade-in stagger.
+          const position = visibleSlugs.indexOf(item.slug);
+          const show = position !== -1;
+          return (
+            <div
+              key={item.slug}
+              hidden={!show}
+              style={{ "--i": Math.max(position, 0) } as CSSProperties}
+              className={round > 0 && show ? (round % 2 ? "filter-in-a" : "filter-in-b") : undefined}
+            >
+              {item.row}
+            </div>
+          );
+        })}
         {shown === 0 ? (
           <div className="flex flex-col items-center gap-2 py-12 text-center">
             <p className="font-display text-xl font-semibold text-foreground">{copy.emptyTitle}</p>

@@ -143,25 +143,18 @@ export function ProjectPageView({ page }: { page: SeoPage }) {
         <Container>
           {/* Hero */}
           <section className="flex flex-col items-center gap-4 pb-12 pt-10 text-center md:pt-12">
-            <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted-foreground">
-              <ol className="flex flex-wrap items-center justify-center gap-2">
-                <li className="flex items-center gap-2">
-                  <Link href="/" className="transition-colors hover:text-foreground">
-                    {copy.breadcrumbHome}
-                  </Link>
-                  <span aria-hidden="true">/</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Link href="/projects/" className="transition-colors hover:text-foreground">
-                    {copy.breadcrumbProjects}
-                  </Link>
-                  <span aria-hidden="true">/</span>
-                </li>
-                <li aria-current="page" className="text-foreground">
-                  {project?.title ?? page.heading}
-                </li>
-              </ol>
-            </nav>
+            <Link
+              href="/projects/"
+              className="group inline-flex items-center gap-2 self-start rounded-full border border-border bg-surface-low py-1.5 pl-2.5 pr-3.5 font-mono text-xs font-medium text-muted-foreground transition-colors duration-150 hover:border-primary/60 hover:text-foreground"
+            >
+              <span className="grid size-5 place-items-center rounded-full bg-surface-high text-foreground transition-colors duration-150 group-hover:bg-primary group-hover:text-primary-foreground">
+                <Icon
+                  name="arrow-right"
+                  className="size-3 rotate-180 transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
+                />
+              </span>
+              {copy.backLabel}
+            </Link>
 
             {page.icon ? (
               // Plain <img>: next/image adds nothing with `images.unoptimized`.
@@ -176,16 +169,15 @@ export function ProjectPageView({ page }: { page: SeoPage }) {
               />
             ) : null}
 
-            {/* The H1 names the product and its search keywords; the showcase line is the visual headline. */}
-            <h1 className="max-w-3xl text-balance font-display text-base font-semibold leading-6 text-muted-foreground md:text-lg">
-              {page.heading.replace(" - ", ": ")}
+            <h1 className="max-w-4xl text-balance font-display text-[32px] font-bold leading-[38px] tracking-tight text-foreground md:text-5xl md:leading-[56px]">
+              {showcase ? (
+                <>
+                  {showcase.title.lead} <span className="text-primary">{showcase.title.highlight}</span>
+                </>
+              ) : (
+                page.heading
+              )}
             </h1>
-
-            {showcase ? (
-              <p className="max-w-4xl text-balance font-display text-[32px] font-bold leading-[38px] tracking-tight text-foreground md:text-5xl md:leading-[56px]">
-                {showcase.title.lead} <span className="text-primary">{showcase.title.highlight}</span>
-              </p>
-            ) : null}
 
             <p className="max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
               {showcase?.summary ?? page.intro}

@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { ProjectPageView } from "@/components/projects/case-study/project-page-view";
 import { ProjectsCatalogView } from "@/components/projects/projects-catalog-view";
 import { AiPageView } from "@/components/ai/ai-page-view";
+import { ExperiencePageView } from "@/components/experience/experience-page-view";
 import { BackendPageView } from "@/components/backend/backend-page-view";
-import { SeoPageView } from "@/components/seo/seo-page-view";
 import { createSeoPageMetadata } from "@/lib/page-metadata";
 import { seoPagePaths, seoPagesByPath } from "@/lib/seo-pages";
 
@@ -52,5 +52,8 @@ export default async function SeoContentPage({ params }: PageProps) {
   if (page.path.startsWith("/projects/")) {
     return <ProjectPageView page={page} />;
   }
-  return <SeoPageView page={page} />;
+  if (page.path === "/experience") {
+    return <ExperiencePageView page={page} />;
+  }
+  notFound();
 }

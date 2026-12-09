@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { GuideBase, GuideCard, GuidePipeline } from "@/content/site.mdx";
 import { Icon } from "@/components/shared/icon";
 import type { SeoPage } from "@/lib/seo-pages";
@@ -7,6 +7,9 @@ import type { SeoPage } from "@/lib/seo-pages";
 export type GuideSection = SeoPage["sections"][number];
 
 export const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Delay for a `.scroll-reveal` element revealed alongside its siblings (see app/globals.css). */
+export const revealDelay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
 /** Heading with its highlighted phrase in primary; a trailing "&" stays with the word before it. */
 export function HeadingText({ heading, highlight }: { heading: string; highlight?: string }) {
@@ -106,10 +109,12 @@ export function SplitPillar({
   return (
     <section id={section.id} aria-labelledby={`${section.id}-title`} className={sectionClass}>
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className={`lg:col-span-7 ${reverse ? "lg:order-2" : ""}`}>
+        <div className={`scroll-reveal lg:col-span-7 ${reverse ? "lg:order-2" : ""}`}>
           <Narrative section={section} index={index} />
         </div>
-        <div className={`lg:col-span-5 ${reverse ? "lg:order-1" : ""}`}>{children}</div>
+        <div style={revealDelay(140)} className={`scroll-reveal lg:col-span-5 ${reverse ? "lg:order-1" : ""}`}>
+          {children}
+        </div>
       </div>
     </section>
   );
@@ -128,7 +133,7 @@ export function CardsPillar({
   return (
     <section id={section.id} aria-labelledby={`${section.id}-title`} className={sectionClass}>
       <div className="flex flex-col gap-8">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="scroll-reveal flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="flex max-w-2xl flex-col gap-1.5">
             <Eyebrow>
               {pad(index + 1)} · {section.eyebrow}
@@ -143,8 +148,12 @@ export function CardsPillar({
           ) : null}
         </div>
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {cards.map((card) => (
-            <li key={card.title} className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-low p-5">
+          {cards.map((card, cardIndex) => (
+            <li
+              key={card.title}
+              style={revealDelay(cardIndex * 110)}
+              className="scroll-reveal flex flex-col gap-3 rounded-2xl border border-border bg-surface-low p-5"
+            >
               <div className="flex items-center justify-between gap-3">
                 <p className="font-mono text-xs uppercase tracking-wide text-primary">{card.eyebrow}</p>
                 <Icon name={card.icon} className="size-5 shrink-0 text-primary" />

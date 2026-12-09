@@ -1,8 +1,10 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Container } from "@/components/shared/container";
 import { Icon } from "@/components/shared/icon";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { cardSrcSet } from "@/components/projects/card-image";
 import { GitHubMark } from "@/components/projects/case-study/parts";
 import { ProjectFilter, type FilterItem } from "@/components/projects/project-filter";
@@ -42,20 +44,30 @@ function linkHost(url: string) {
 const metaLinkClass =
   "inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground";
 
-function ProjectRow({ project, eager }: { project: Project; eager: boolean }) {
+/** Stagger index for the load-time .page-rise cascade. */
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
+
+function ProjectRow({ project, index }: { project: Project; index: number }) {
+  const eager = index === 0;
+  // Load cascade after the header (0–3): a row's image and text arrive together, rows one after
+  // another. Rows still below the fold at hydration are re-hidden by <ScrollReveal /> and play the
+  // same reveal when scrolled to.
+  const rowOrder = 4 + index * 2;
   const flagship = copy.flagshipSlugs.includes(project.slug);
   const isGitLab = project.repositoryUrl?.includes("gitlab.com");
 
   return (
     <article
       aria-labelledby={`${project.slug}-title`}
+      data-reveal-together=""
       className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8"
     >
       <Link
         href={project.caseStudyPath}
         tabIndex={-1}
         aria-hidden="true"
-        className="group block overflow-hidden rounded-2xl border border-border bg-surface-low lg:col-span-5"
+        style={order(rowOrder)}
+        className="media-rise scroll-reveal reveal-media group block overflow-hidden rounded-2xl border border-border bg-surface-low lg:col-span-5"
       >
         {/* Plain <img>: with `images.unoptimized` next/image cannot emit a srcset. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -73,7 +85,10 @@ function ProjectRow({ project, eager }: { project: Project; eager: boolean }) {
         />
       </Link>
 
-      <div className="flex flex-col gap-3 lg:col-span-7">
+      <div
+        style={order(rowOrder)}
+        className="page-rise scroll-reveal flex flex-col gap-3 lg:col-span-7"
+      >
         {flagship ? (
           <p className="flex items-center gap-2 font-mono text-[11px] font-medium text-success">
             <span className="size-1.5 shrink-0 rounded-full bg-success" aria-hidden="true" />
@@ -141,7 +156,7 @@ export function ProjectsCatalogView({ page }: { page: SeoPage }) {
     slug: project.slug,
     categories: project.categories,
     keywords: keywordsFor(project),
-    row: <ProjectRow project={project} eager={index === 0} />,
+    row: <ProjectRow project={project} index={index} />,
   }));
 
   const categories = projectCategories.map((category) => ({
@@ -198,7 +213,7 @@ export function ProjectsCatalogView({ page }: { page: SeoPage }) {
       <main id="top" className="flex-1">
         <Container>
           <div className="mx-auto flex max-w-5xl flex-col gap-4 pb-16 pt-12 md:pb-20 md:pt-14">
-            <nav aria-label="Breadcrumb" className="font-mono text-[11px] text-muted-foreground">
+            <nav aria-label="Breadcrumb" style={order(0)} className="page-rise font-mono text-[11px] text-muted-foreground">
               <ol className="flex items-center gap-2">
                 <li className="flex items-center gap-2">
                   <Link href="/" className="transition-colors hover:text-foreground">
@@ -212,11 +227,11 @@ export function ProjectsCatalogView({ page }: { page: SeoPage }) {
               </ol>
             </nav>
 
-            <h1 className="text-balance font-display text-[32px] font-bold leading-[38px] tracking-tight text-foreground md:text-5xl md:leading-[56px]">
+            <h1 style={order(1)} className="page-rise text-balance font-display text-[32px] font-bold leading-[38px] tracking-tight text-foreground md:text-5xl md:leading-[56px]">
               {copy.titleLead} <span className="text-primary">{copy.titleHighlight}</span>
             </h1>
 
-            <p className="max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg">
+            <p style={order(2)} className="page-rise max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg">
               {copy.description}
             </p>
 
@@ -236,6 +251,7 @@ export function ProjectsCatalogView({ page }: { page: SeoPage }) {
           </div>
         </Container>
       </main>
+      <ScrollReveal />
       <SiteFooter />
     </>
   );

@@ -16,7 +16,7 @@ export const siteCopy = {
   header: {
     navLabel: "Primary navigation",
     menuLabel: "Menu",
-    menuAriaLabel: "Open mobile navigation",
+    menuAriaLabel: "Menu, open site navigation",
     closeMenuLabel: "Close mobile navigation",
     language: "",
     themeLabel: "Theme",
@@ -91,8 +91,7 @@ export const siteCopy = {
     caseStudyLabel: "View Case Study",
   },
   caseStudy: {
-    breadcrumbHome: "Home",
-    breadcrumbProjects: "Projects",
+    backLabel: "All projects",
     githubLabel: "View on GitHub",
     gitlabLabel: "View on GitLab",
     websiteLabel: "Visit Website",
@@ -102,6 +101,34 @@ export const siteCopy = {
     guides: [
       { label: "AI Platform Engineering & MCP", href: "/ai-engineering/" },
       { label: "Backend & Distributed Systems Architecture", href: "/backend-architecture/" },
+    ],
+  },
+  experiencePage: {
+    breadcrumbHome: "Home",
+    breadcrumbCurrent: "Experience",
+    titleLead: "10+ Years Building",
+    titleHighlight: "Production Systems",
+    statsLabel: "Career highlights",
+    timelineTitle: "Career Timeline",
+    tablistLabel: "Select a role",
+    presentLabel: "Present",
+    leadershipEyebrow: "How I Lead Engineering Teams",
+    principles: [
+      {
+        icon: "layers",
+        title: "Architecture & CI/CD",
+        text: "Led backend engineering teams and established architecture, testing, and CI/CD standards.",
+      },
+      {
+        icon: "shield",
+        title: "Security by Default",
+        text: "Owned platform-wide security decisions: OAuth2/OIDC, Auth0 multi-tenancy, and centralized OPA authorization.",
+      },
+      {
+        icon: "gauge",
+        title: "Measured Reliability",
+        text: "Partnered with product and DevOps teams to cut latency by 40% and reduce MTTR by 15%.",
+      },
     ],
   },
   metrics: {
@@ -654,7 +681,6 @@ export const footerLinks = [
 ];
 
 export const backendGuide = {
-  experienceBadge: "10+ years in production systems",
   jumpLabel: "Jump to a pillar",
   pillars: [
     { id: "microservices", label: "Decomposition" },
@@ -780,7 +806,6 @@ export const backendGuide = {
 };
 
 export const aiGuide = {
-  experienceBadge: "Production AI systems",
   jumpLabel: "Jump to a pillar",
   pillars: [
     { id: "llm-reliability", label: "LLM reliability" },
@@ -2320,11 +2345,13 @@ docker compose up -d`,
       {
         label: "USER SCALE",
         value: "2M+ Users",
+        tone: "primary",
         detail: "Telecom OSS & clustered backends",
       },
       {
         label: "LATENCY",
         value: "40% Cut",
+        tone: "success",
         detail: "Production backend optimization",
       },
       {

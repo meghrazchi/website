@@ -63,7 +63,12 @@ const contactLinks = [
   },
 ];
 
-export function SiteFooter() {
+type FooterLink = { href: string; label: string };
+
+const EXPERIENCE_LINK: FooterLink = { href: "/experience/", label: "View Experience" };
+
+/** `secondaryLink` replaces "View Experience" (e.g. on /experience itself, where it would point back at the page). */
+export function SiteFooter({ secondaryLink = EXPERIENCE_LINK }: { secondaryLink?: FooterLink } = {}) {
   return (
     <footer
       id="contact"
@@ -99,7 +104,7 @@ export function SiteFooter() {
               <a
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded bg-primary px-6 py-2.5 font-mono text-sm font-bold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 sm:w-auto"
                 href={`mailto:${siteConfig.email}`}
-                aria-label={`Email ${siteConfig.name}`}
+                aria-label={`Get in Touch: email ${siteConfig.name}`}
               >
                 <svg
                   className="size-4"
@@ -119,8 +124,7 @@ export function SiteFooter() {
               </a>
               <Link
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded border border-border bg-surface-lowest px-5 py-2.5 font-mono text-sm font-semibold text-foreground shadow-sm transition-colors hover:border-primary hover:bg-surface-high sm:w-auto"
-                href="/experience/"
-                aria-label="View professional experience and track record"
+                href={secondaryLink.href}
               >
                 <svg
                   className="size-4 text-muted-foreground"
@@ -136,7 +140,7 @@ export function SiteFooter() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span>View Experience</span>
+                <span>{secondaryLink.label}</span>
               </Link>
             </div>
           </div>

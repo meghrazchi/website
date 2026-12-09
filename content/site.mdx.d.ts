@@ -119,8 +119,8 @@ declare module "@/content/site.mdx" {
     };
     /** Project case study pages (/projects/<slug>). */
     readonly caseStudy: {
-      readonly breadcrumbHome: string;
-      readonly breadcrumbProjects: string;
+      /** Back link to /projects at the top of each case study. */
+      readonly backLabel: string;
       readonly githubLabel: string;
       readonly gitlabLabel: string;
       readonly websiteLabel: string;
@@ -128,6 +128,19 @@ declare module "@/content/site.mdx" {
       readonly statsLabel: string;
       readonly relatedTitle: string;
       readonly guides: readonly LinkCopy[];
+    };
+    /** The /experience page. */
+    readonly experiencePage: {
+      readonly breadcrumbHome: string;
+      readonly breadcrumbCurrent: string;
+      readonly titleLead: string;
+      readonly titleHighlight: string;
+      readonly statsLabel: string;
+      readonly timelineTitle: string;
+      readonly tablistLabel: string;
+      readonly presentLabel: string;
+      readonly leadershipEyebrow: string;
+      readonly principles: readonly { readonly icon: IconName; readonly title: string; readonly text: string }[];
     };
     readonly metrics: {
       readonly ariaLabel: string;
@@ -322,7 +335,6 @@ declare module "@/content/site.mdx" {
 
   /** Shared shape of the guide pages (backend, AI): hero, pillar nav, blueprint, tradeoffs. */
   export type GuideBase = {
-    readonly experienceBadge: string;
     readonly jumpLabel: string;
     readonly pillars: readonly { readonly id: string; readonly label: string }[];
     readonly blueprint: {
@@ -435,6 +447,8 @@ declare module "@/content/site.mdx" {
       readonly label: string;
       readonly value: string;
       readonly detail: string;
+      /** Accent color for the value; plain foreground when omitted. */
+      readonly tone?: "primary" | "success";
     }[];
     readonly software?: {
       readonly name: string;
