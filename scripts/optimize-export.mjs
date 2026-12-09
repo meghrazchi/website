@@ -16,6 +16,10 @@
 //    chunk with `async` (no ordering guarantees), so inserting the same tags
 //    after the first paint keeps React's behaviour unchanged. Inline RSC payload
 //    scripts and the `noModule` polyfill stay where they are.
+//
+// 3. Hold back below-the-fold (`loading="lazy"`) images until the same moment.
+//    Their width/height attributes keep the layout stable meanwhile; once
+//    restored they lazy-load as usual. Eager/priority images are untouched.
 
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -29,12 +33,17 @@ const SCRIPT_TAG =
 const SCRIPT_PRELOAD =
   /<link rel="preload" as="script"[^>]*href="\/_next\/static\/chunks\/[^"]+\.js"[^>]*\/>/g;
 
-// Insert once the browser reports the first contentful paint. Browsers without
+const LAZY_IMG = /<img\b[^>]*\bloading="lazy"[^>]*>/g;
+
+// Runs once the browser reports the first contentful paint. Browsers without
 // paint timing wait two frames instead (the second frame starts after the
 // first one was painted). The fallback timer covers background tabs, which
 // neither paint nor run requestAnimationFrame.
+// It first gives deferred images back their src/srcset (srcset first, so the
+// browser picks the right candidate once), then inserts the hydration scripts,
+// so React hydrates against the restored attributes.
 const loader = (scripts) =>
-  `<script>(function(){var s=${JSON.stringify(scripts)},d=0;function g(){if(d)return;d=1;for(var i=0;i<s.length;i++){var e=document.createElement("script");e.src=s[i][0];e.async=true;if(s[i][1])e.id=s[i][1];document.body.appendChild(e)}}function a(){setTimeout(g,0)}try{if(PerformanceObserver.supportedEntryTypes.indexOf("paint")<0)throw 0;new PerformanceObserver(function(l){if(l.getEntriesByName("first-contentful-paint").length)a()}).observe({type:"paint",buffered:true})}catch(x){requestAnimationFrame(function(){requestAnimationFrame(a)})}setTimeout(g,3000)})()</script>`;
+  `<script>(function(){var s=${JSON.stringify(scripts)},d=0;function g(){if(d)return;d=1;var m=document.querySelectorAll("img[data-defer-src]");for(var j=0;j<m.length;j++){var im=m[j],ss=im.getAttribute("data-defer-srcset");if(ss!==null){im.setAttribute("srcset",ss);im.removeAttribute("data-defer-srcset")}im.setAttribute("src",im.getAttribute("data-defer-src"));im.removeAttribute("data-defer-src")}for(var i=0;i<s.length;i++){var e=document.createElement("script");e.src=s[i][0];e.async=true;if(s[i][1])e.id=s[i][1];document.body.appendChild(e)}}function a(){setTimeout(g,0)}try{if(PerformanceObserver.supportedEntryTypes.indexOf("paint")<0)throw 0;new PerformanceObserver(function(l){if(l.getEntriesByName("first-contentful-paint").length)a()}).observe({type:"paint",buffered:true})}catch(x){requestAnimationFrame(function(){requestAnimationFrame(a)})}setTimeout(g,3000)})()</script>`;
 
 async function* htmlFiles(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -84,6 +93,14 @@ for await (const file of htmlFiles(OUT_DIR)) {
     return "";
   });
   if (scripts.length > 0) {
+    // Below-the-fold images: Chrome starts lazy images that are within ~1250px
+    // of the viewport right away, so they compete with the first paint on
+    // mobile. Hold their URLs back until the loader runs after the first paint.
+    next = next.replace(LAZY_IMG, (tag) =>
+      /\ssrc="/.test(tag)
+        ? tag.replace(/(\s)srcset="/i, "$1data-defer-srcset=\"").replace(/(\s)src="/, "$1data-defer-src=\"")
+        : tag,
+    );
     next = next.replace(SCRIPT_PRELOAD, "");
     if (!next.includes("</body>")) throw new Error(`optimize-export: no </body> in ${file}`);
     next = next.replace("</body>", () => `${loader(scripts)}</body>`);
