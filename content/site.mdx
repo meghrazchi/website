@@ -86,7 +86,7 @@ export const siteCopy = {
     emptyTitle: "No matching projects",
     emptyText: "Try clearing your search or switching back to All.",
     resultsLabel: "Showing {shown} of {total} projects",
-    flagshipSlugs: ["rudix", "wandel"],
+    flagshipSlugs: ["rudix", "concord", "luigi", "wandel"],
     flagshipLabel: "Flagship",
     caseStudyLabel: "View Case Study",
   },
@@ -338,6 +338,90 @@ export const highlights = [
     caseStudyPath: "/projects/rudix/",
   },
   {
+    slug: "concord",
+    title: "Concord",
+    subtitle: "Unified Email Infrastructure, Business Inboxes & Safe AI MCP",
+    badge: "Flagship",
+    tagline: "One email core for transactional, AI, and marketing mail.",
+    categories: ["enterprise", "mcp-cli", "ai-rag"],
+    icon: {
+      src: "/projects/concord/concord-icon-96.webp",
+      alt: "Concord unified email platform logo",
+    },
+    thumbnail: "/projects/concord/concord-thumb.webp",
+    status: "Go · Zero-Spam Core",
+    summary:
+      "Multi-tenant Go email platform unifying a transactional API, SMTP relay, business inboxes (IMAP/JMAP/Webmail), automated DNS, and a safe MCP server behind one auditable Mail Core built for primary-inbox deliverability.",
+    specs: [
+      { label: "Send Intake", value: "p99 < 35 ms" },
+      { label: "Mail Core", value: "Go + ConnectRPC" },
+      { label: "Isolation", value: "PG 18 RLS + mTLS" },
+      { label: "AI Agents", value: "MCP + OAuth 2.1" },
+    ],
+    cardImage: { src: "/projects/concord/concord-card.webp", width: 960, height: 498 },
+    spotlightImages: [
+      { src: "/projects/concord/concord-spotlight-640.webp", width: 640 },
+      { src: "/projects/concord/concord-spotlight-1024.webp", width: 1024 },
+    ],
+    previewAlt:
+      "Concord platform hero showing Transactional, AI Emails, and Marketing lanes routing through the Zero-spam Policy Core to a Primary Inbox receipt delivered in 310ms",
+    problem:
+      "Teams split transactional APIs, SMTP relays, business mailboxes, and AI agents across separate vendors, spend weeks debugging DNS, and only learn about spam issues from customers.",
+    solution:
+      "Routes every email (API, SMTP, webmail, and AI agent MCP calls) through one Go Mail Core with isolated lanes, automated DNS and DKIM rotation, bounce circuit breakers, and PostgreSQL RLS tenancy.",
+    keyFeatures: [
+      { icon: "send", label: "Transactional API, SMTP & Inboxes" },
+      { icon: "shield", label: "Zero-spam Policy Core & auto DNS" },
+      { icon: "network", label: "Native MCP with send budgets" },
+    ],
+    flow: "API / SMTP / MCP → Mail Core → Primary Inbox",
+    stack: ["Go", "ConnectRPC", "PostgreSQL", "NATS", "KumoMTA", "MCP"],
+    repositoryUrl: "https://github.com/meghrazchi/concord",
+    caseStudyPath: "/projects/concord/",
+  },
+  {
+    slug: "luigi",
+    title: "Luigi",
+    subtitle: "Rust AI Penetration Testing & Defensive Security Platform",
+    badge: "Flagship",
+    tagline: "Prove your AI and system defenses work with repeatable pen tests.",
+    categories: ["ai-rag", "mcp-cli", "enterprise"],
+    icon: {
+      src: "/projects/luigi/luigi-icon-96.webp",
+      alt: "Luigi penetration testing and defensive security platform logo",
+    },
+    thumbnail: "/projects/luigi/luigi-thumb.webp",
+    status: "Rust · 458 Security Plans",
+    summary:
+      "Open-source penetration testing and defensive security platform written in Rust. Runs repeatable, sandboxed pen tests against AI and LLM apps across OWASP LLM Top 10 risks, backed by 458 defensive plans, Firecracker microVMs, PostgreSQL telemetry, CLI, dashboard, and MCP.",
+    specs: [
+      { label: "Knowledge Base", value: "458 Plans · 32 Cats" },
+      { label: "Sandbox", value: "Firecracker MicroVM" },
+      { label: "Coverage", value: "OWASP LLM Top 10" },
+      { label: "Interfaces", value: "CLI · UI · MCP" },
+    ],
+    cardImage: { src: "/projects/luigi/luigi-card.webp", width: 960, height: 540 },
+    spotlightImages: [
+      { src: "/projects/luigi/luigi-spotlight-640.webp", width: 640 },
+      { src: "/projects/luigi/luigi-spotlight-1024.webp", width: 1024 },
+    ],
+    previewAlt:
+      "Luigi penetration testing and defensive security platform banner highlighting 458 standalone implementation plans across 32 attack categories with automated attack simulation and mitigation blueprints",
+    problem:
+      "Teams document security controls, but model updates, prompt edits, and config changes cause silent drift long before an annual penetration test.",
+    solution:
+      "Turns 458 defensive blueprints into massively parallel, Firecracker-sandboxed tests with deterministic canary judges, 95% confidence interval stats, and safe opt-in live testing via CLI, UI, or MCP.",
+    keyFeatures: [
+      { icon: "shield", label: "458 defensive security plans" },
+      { icon: "lock", label: "Firecracker microVM sandboxes" },
+      { icon: "terminal", label: "CLI, dashboard & MCP server" },
+    ],
+    flow: "458 Plans → Firecracker Sandbox → Proof & Fixes",
+    stack: ["Rust", "Firecracker", "PostgreSQL", "OWASP LLM", "MCP"],
+    repositoryUrl: "https://github.com/meghrazchi/luigi",
+    caseStudyPath: "/projects/luigi/",
+  },
+  {
     slug: "wandel",
     title: "Wandel",
     subtitle: "Offline Parallel Media Converter, CLI & MCP Server",
@@ -533,36 +617,36 @@ export const stackGraph = {
     { id: "sec", label: "Security & Ops", color: "#ef4444", description: "Policy-as-code authorization, OAuth2 / OIDC, and distributed observability." },
   ],
   technologies: [
-    { id: "rag", domain: "ai", label: "RAG & Embeddings", description: "Hybrid retrieval with embeddings and verified source citations.", powers: ["rudix", "word-ladder", "enterprise"] },
-    { id: "mcp", domain: "ai", label: "MCP Servers", description: "Sandboxed Model Context Protocol tools for desktop and enterprise agents.", powers: ["rudix", "wandel", "fossil", "concord", "enterprise"] },
-    { id: "evals", domain: "ai", label: "Langfuse / Evals", description: "Prompt versioning, trace scoring, and regression evals in production.", powers: ["rudix", "enterprise"] },
-    { id: "nest", domain: "backend", label: "NestJS / Fastify", description: "Modular TypeScript services with typed, validated APIs.", powers: ["word-ladder", "enterprise"] },
+    { id: "rag", domain: "ai", label: "RAG & Embeddings", description: "Hybrid retrieval with embeddings and verified source citations.", powers: ["rudix", "enterprise"] },
+    { id: "mcp", domain: "ai", label: "MCP Servers", description: "Sandboxed Model Context Protocol tools for desktop and enterprise agents.", powers: ["rudix", "concord", "luigi", "wandel", "fossil", "enterprise"] },
+    { id: "evals", domain: "ai", label: "Langfuse / Evals", description: "Prompt versioning, trace scoring, and regression evals in production.", powers: ["rudix", "luigi", "enterprise"] },
+    { id: "nest", domain: "backend", label: "NestJS / Fastify", description: "Modular TypeScript services with typed, validated APIs.", powers: ["enterprise"] },
     { id: "fastapi", domain: "backend", label: "FastAPI / Celery", description: "Async Python APIs with background ingestion workers.", powers: ["rudix"] },
-    { id: "spring", domain: "backend", label: "Spring Boot / Kotlin", description: "Multi-tenant JVM services with strict domain boundaries.", powers: ["bill-pilot"] },
-    { id: "ts", domain: "lang", label: "TypeScript / Node.js", description: "End-to-end typed services, Next.js frontends, and desktop UIs.", powers: ["rudix", "wandel", "word-ladder", "enterprise"] },
+    { id: "spring", domain: "backend", label: "Spring Boot / Kotlin", description: "Multi-tenant JVM services with strict domain boundaries.", powers: ["enterprise", "bill-pilot"] },
+    { id: "ts", domain: "lang", label: "TypeScript / Node.js", description: "End-to-end typed services, Next.js frontends, and desktop UIs.", powers: ["rudix", "concord", "wandel", "enterprise"] },
     { id: "py", domain: "lang", label: "Python", description: "RAG pipelines, LLM orchestration, and async workers.", powers: ["rudix"] },
-    { id: "rustgo", domain: "lang", label: "Rust & Go", description: "Memory-efficient engines, CLIs, and high-concurrency daemons.", powers: ["wandel", "fossil", "enterprise", "concord"] },
+    { id: "rustgo", domain: "lang", label: "Rust & Go", description: "Memory-efficient engines, CLIs, and high-concurrency daemons.", powers: ["concord", "luigi", "wandel", "fossil", "enterprise"] },
     { id: "k8s", domain: "cloud", label: "Kubernetes / Helm", description: "Production container orchestration and standardized Helm charts.", powers: ["enterprise", "concord"] },
     { id: "aws", domain: "cloud", label: "AWS / AWS CDK", description: "Multi-account infrastructure defined in code with AWS CDK.", powers: ["enterprise"] },
-    { id: "docker", domain: "cloud", label: "Docker / Terraform", description: "Reproducible containers, Infrastructure as Code, and CI/CD pipelines.", powers: ["rudix", "word-ladder", "bill-pilot", "enterprise", "concord"] },
-    { id: "pg", domain: "db", label: "PostgreSQL", description: "Relational schemas with careful indexing and query tuning.", powers: ["word-ladder", "bill-pilot", "concord"] },
-    { id: "vector", domain: "db", label: "Qdrant / pgvector", description: "Vector search with payload filtering for permission-aware retrieval.", powers: ["rudix", "word-ladder"] },
+    { id: "docker", domain: "cloud", label: "Docker / Terraform", description: "Reproducible containers, Infrastructure as Code, and CI/CD pipelines.", powers: ["rudix", "concord", "luigi", "enterprise", "bill-pilot"] },
+    { id: "pg", domain: "db", label: "PostgreSQL", description: "Relational schemas with careful indexing and query tuning.", powers: ["concord", "luigi", "bill-pilot"] },
+    { id: "vector", domain: "db", label: "Qdrant / pgvector", description: "Vector search with payload filtering for permission-aware retrieval.", powers: ["rudix"] },
     { id: "redis", domain: "db", label: "Redis / Elasticsearch", description: "Distributed caching, queues, and k-NN search.", powers: ["enterprise", "concord"] },
     { id: "kafka", domain: "msg", label: "Apache Kafka", description: "High-throughput event streaming and decoupled pipelines.", powers: ["enterprise"] },
     { id: "nats", domain: "msg", label: "NATS / MQTT", description: "Lightweight pub/sub and robotics telemetry.", powers: ["enterprise", "concord"] },
     { id: "ws", domain: "msg", label: "RabbitMQ / WebSocket", description: "Reliable task queues and realtime bidirectional sockets.", powers: ["enterprise"] },
     { id: "opa", domain: "sec", label: "OPA (Policy as Code)", description: "Centralized authorization across microservices.", powers: ["enterprise"] },
-    { id: "oauth", domain: "sec", label: "OAuth2 / OIDC / Auth0", description: "Federated SSO, multi-tenant isolation, and RBAC.", powers: ["bill-pilot", "enterprise", "concord"] },
+    { id: "oauth", domain: "sec", label: "OAuth2 / OIDC / Auth0", description: "Federated SSO, multi-tenant isolation, and RBAC.", powers: ["enterprise", "concord", "bill-pilot"] },
     { id: "otel", domain: "sec", label: "OpenTelemetry / APM", description: "Distributed tracing, SLO dashboards, and latency profiling.", powers: ["enterprise", "concord"] },
   ],
   systems: [
     { id: "enterprise", label: "Enterprise Platforms", sub: "Arculus · E.ON · ONCARE", href: "/experience/", description: "Distributed backend platforms across robotics, energy, and healthcare." },
     { id: "rudix", label: "Rudix", sub: "AI & RAG Platform", href: "/projects/rudix/", description: "Self-hosted enterprise knowledge search with verified citations, RBAC, and MCP." },
+    { id: "concord", label: "Concord", sub: "Email Core & MCP", href: "/projects/concord/", description: "One Go Mail Core for transactional API, SMTP relay, business inboxes, marketing lanes, and safe AI agent MCP." },
+    { id: "luigi", label: "Luigi", sub: "AI Security & Pen Testing", href: "/projects/luigi/", description: "Rust penetration testing and defensive security platform with 458 plans, Firecracker sandboxes, and MCP." },
     { id: "wandel", label: "Wandel", sub: "Offline Media Engine", href: "/projects/wandel/", description: "Offline Rust media converter with parallel processing and MCP." },
     { id: "fossil", label: "Fossil", sub: "Rust Disk Analyzer", href: "/projects/fossil/", description: "Cross-platform disk analyzer with a Tauri UI, CLI, and MCP server." },
-    { id: "word-ladder", label: "Word Ladder", sub: "AI Vocabulary PWA", href: "/projects/word-ladder/", description: "Spaced-repetition vocabulary app with pgvector semantic search." },
     { id: "bill-pilot", label: "BillPilot", sub: "Multi-Tenant FinOps", href: "/projects/bill-pilot/", description: "Spring Boot and Kotlin invoicing with Auth0 RBAC and connected bank accounts." },
-    { id: "concord", label: "Concord", sub: "B2B Email Platform", href: "https://github.com/meghrazchi/concord", description: "Multi-tenant Go email platform: transactional API, SMTP relay, business inboxes, and a native MCP server." },
   ],
 };
 
@@ -1669,6 +1753,493 @@ docker compose up -d`,
         question: "How is Rudix monitored in production?",
         answer:
           "Rudix integrates Langfuse LLM observability with trace redaction, sampling, audit logs, and usage/cost analytics across both document ingestion and query pipelines.",
+      },
+    ],
+  },
+  {
+    path: "/projects/concord",
+    metadataTitle: "Concord: Unified Email Infrastructure, Mail Core & MCP",
+    metaDescription:
+      "Multi-tenant Go email platform unifying transactional API, SMTP relay, business inboxes, automated DNS, and safe AI agent MCP behind one zero-spam Mail Core.",
+    keywords: [
+      "Concord email platform",
+      "transactional email API Go",
+      "self-hosted SMTP relay",
+      "business email infrastructure",
+      "MCP email server for AI agents",
+      "KumoMTA Stalwart Go architecture",
+      "zero spam email deliverability",
+      "automated DKIM SPF DMARC DNS",
+      "multi-tenant PostgreSQL RLS email",
+      "ConnectRPC NATS JetStream",
+    ],
+    heading: "Concord - One Email Core for Transactional, AI & Marketing Mail",
+    intro:
+      "Concord is a multi-tenant Go email platform built around a single, auditable Mail Core. Instead of stitching together separate vendors for transactional APIs, SMTP relays, business mailboxes, and AI agents, Concord routes every message through one zero-spam policy engine with dedicated priority lanes, automated DNS and DKIM rotation, and primary-inbox deliverability by construction.",
+    updatedAt: "2026-12-11",
+    repositoryUrl: "https://github.com/meghrazchi/concord",
+    tags: ["Go", "ConnectRPC", "PostgreSQL 18", "NATS JetStream", "KumoMTA", "Stalwart", "MCP Server", "Kubernetes"],
+    icon: {
+      src: "/projects/concord/concord-app-icon.webp",
+      alt: "Concord unified email platform logo",
+      width: 512,
+      height: 512,
+    },
+    previewImage: {
+      src: "/projects/concord/concord-email-platform-preview.webp",
+      alt: "Concord platform interface illustrating Transactional, AI Emails, and Marketing traffic converging through the Zero-spam Policy Core to a Primary Inbox receipt delivered in 310ms",
+      caption:
+        "One email core for every purpose: transactional, AI agent, and marketing lanes converge through Concord's Zero-spam Policy Core for predictable primary-inbox delivery.",
+      width: 1024,
+      height: 531,
+    },
+    showcase: {
+      title: { lead: "One Email Core.", highlight: "Every Purpose. Built for the Primary Inbox." },
+      summary:
+        "Unify transactional APIs, SMTP submission, business inboxes, marketing lanes, and AI agent MCP tools behind a single Go Mail Core with automated DNS, reputation isolation, and sub-35 ms intake.",
+      explorer: {
+        eyebrow: "Interactive Mail Core Explorer",
+        title: "Pick a Path. Trace How Every Email Reaches the Inbox.",
+        note: "Every channel converges on concord-core",
+        ctaLabel: "Explore the Mail Core",
+        tablistLabel: "Select a Concord delivery path",
+        presets: [
+          {
+            id: "transactional",
+            title: "Transactional API",
+            description: "Sub-second OTPs, receipts & password resets",
+            tag: "REST",
+            panelLabel: "Priority Lane // Transactional API",
+            result: "p99 < 35 ms Intake",
+            code: `$ curl https://api.concord.example/v1/send/transactional \\
+  -H "Authorization: Bearer $CONCORD_API_KEY" \\
+  -H "Idempotency-Key: order-1042-receipt" \\
+  -d '{"from":"billing@acme.com","to":["ana@example.org"],"template_slug":"receipt"}'
+→ 202 {"message_id":"msg_01JE…","status":"queued"}`,
+            facts: [
+              { label: "Lane", value: "Isolated priority queue" },
+              { label: "Webhooks", value: "Signed + DLQ replay" },
+            ],
+          },
+          {
+            id: "mcp",
+            title: "AI Agents via MCP",
+            description: "OAuth 2.1 scoped tools with send budgets",
+            tag: "MCP",
+            panelLabel: "Agent Gateway // concord-mcp",
+            result: "Prompt-Injection Safe",
+            code: `$ claude mcp add --transport http concord https://mcp.concord.example/mcp
+# Also exports GET /v1/tools?format=anthropic|openai
+→ OAuth 2.1 scoped token + per-token send budget (no bulk-send tool)
+→ untrusted-content wrapping + full audit trail via concord-core`,
+            facts: [
+              { label: "Transport", value: "Streamable HTTP + stdio" },
+              { label: "Guardrails", value: "Budgets + audit log" },
+            ],
+          },
+          {
+            id: "smtp",
+            title: "SMTP Relay & Inboxes",
+            description: "TLS submission + IMAP/JMAP/Webmail PWA",
+            tag: "SMTP",
+            panelLabel: "Submission & Mailboxes // Stalwart + Go",
+            result: "Zero-Spam Both Ways",
+            code: `$ swaks --server localhost:5870 --tls --auth PLAIN \\
+  --from billing@acme.test --to ana@example.test
+→ streaming Go SMTP with smuggling protection (465/587)
+→ IMAP/POP3/JMAP mailboxes + <90 KB webmail PWA + <45 ms search`,
+            facts: [
+              { label: "Search", value: "Meilisearch (p99 < 45 ms)" },
+              { label: "Inbound", value: "ClamAV + JSON parse routes" },
+            ],
+          },
+          {
+            id: "deliverability",
+            title: "Policy Core & Auto DNS",
+            description: "DKIM rotation, IP pools & bounce breakers",
+            tag: "CORE",
+            panelLabel: "Deliverability // concord-core + KumoMTA",
+            result: "Primary Inbox by Design",
+            code: `# 50+ DNS providers via libdns + DNSControl + 90-day DKIM rotation
+→ aligned SPF + dual DKIM (RSA & Ed25519) + DMARC + MTA-STS
+→ NATS JetStream fair-share lanes → KumoMTA per-ISP shaping
+→ circuit breakers pause domains >4% bounce or >0.08% complaint`,
+            facts: [
+              { label: "Checks", value: "Seed-inbox + DNSBL / 30m" },
+              { label: "Footprint", value: "10–25 MB distroless Go" },
+            ],
+          },
+        ],
+        footer: { text: "Transactional API, SMTP relay, business inboxes, and native MCP on one Go core", tag: "MIT Open Source" },
+      },
+    },
+    highlights: [
+      {
+        label: "SEND INTAKE",
+        value: "p99 < 35 ms",
+        detail: "p50 < 8 ms on distroless Go services",
+      },
+      {
+        label: "FOOTPRINT",
+        value: "10–25 MB",
+        detail: "< 40 MB idle RSS, < 300 ms cold start",
+      },
+      {
+        label: "DELIVERABILITY",
+        value: "Zero-Spam Core",
+        detail: "Dual DKIM, isolated IP pools, auto circuit breakers",
+      },
+      {
+        label: "AI AGENTS",
+        value: "Native MCP",
+        detail: "OAuth 2.1, send budgets, prompt-injection wrapping",
+      },
+    ],
+    software: {
+      name: "Concord",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Linux, macOS, Windows (Kubernetes / Docker)",
+      programmingLanguage: ["Go", "TypeScript"],
+      featureList: [
+        "Separated Go Mail Core (concord-core) with Protobuf + ConnectRPC API-first contracts",
+        "Dedicated transactional API and streaming SMTP relay (465/587) with idempotency and signed webhooks",
+        "Business inboxes via Stalwart (IMAP, POP3, JMAP, MX) with <90 KB webmail PWA and sub-45 ms Meilisearch",
+        "Native MCP server (Streamable HTTP & stdio) and OpenAI/Anthropic tool-calling export with OAuth 2.1 send budgets",
+        "One-click automated DNS across 50+ providers with 90-day zero-touch DKIM rotation and 6-hour drift detection",
+        "PostgreSQL 18 Row-Level Security tenancy, NATS JetStream fair-share queues, KumoMTA shaping, and OpenTelemetry tracing",
+      ],
+    },
+    sections: [
+      {
+        id: "value-proposition",
+        eyebrow: "Product & Positioning",
+        note: "One Email Core. Every Purpose.",
+        heading: "Why Concord: Replacing Fragmented Email Stacks",
+        body: "Most organizations are forced to stitch together a transactional email API, a legacy SMTP relay, business mailboxes, and ad-hoc AI agent integrations, then spend weeks configuring DNS and only discover deliverability problems when customers complain. Concord consolidates every email workload onto one platform so transactional receipts, marketing campaigns, team mailboxes, and AI-generated messages all inherit the same deliverability guarantees and audit trail.",
+        bullets: [
+          "Priority transactional lanes ensure OTPs, invoices, and password resets are never delayed by bulk campaigns",
+          "One-click domain onboarding across 50+ DNS providers (Cloudflare, Route 53, Hetzner, Azure, Google) with 90-day zero-touch DKIM rotation",
+          "Reputation isolation across probation, transactional, marketing, and dedicated IP pools with automated warmup and per-ISP shaping",
+          "Verified every 30 minutes via DNSBL monitoring and automated seed-inbox placement tests that gate deployments",
+        ],
+      },
+      {
+        id: "architecture",
+        eyebrow: "Technical Architecture",
+        note: "Go 1.26 + ConnectRPC + KumoMTA + Stalwart",
+        heading: "Separated Mail Core & Stateless Go Adapters",
+        body: "Concord is architected around a strict single-owner core (concord-core) that holds tenant data, policy decisions, suppression lists, templates, and message lifecycle state. All ingress surfaces (concord-api, concord-smtp, concord-mcp, concord-inbox, concord-dns, and concord-worker) run as thin, stateless Go adapters speaking Protobuf + ConnectRPC over zero-trust mTLS.",
+        bullets: [
+          "Purpose-built mail engines: KumoMTA for high-throughput outbound shaping and Stalwart for MX, IMAP, POP3, and JMAP mailboxes",
+          "Data & queuing layer: PostgreSQL 18 (CloudNativePG) with kernel-enforced Row-Level Security, sqlc + pgx, NATS JetStream fair-share queues, and Valkey rate limits",
+          "Fast inbox search & storage: Meilisearch (p99 < 45 ms), SeaweedFS (S3-compatible blob store), ClamAV attachment scanning, and a < 90 KB React 19 + MJML webmail PWA",
+          "Lightweight static binaries built with ko on Chainguard distroless images (10–25 MB container size, < 40 MB idle RSS, < 300 ms cold start)",
+        ],
+        codeBlock: {
+          title: "Run the Concord stack locally and execute E2E mail flows",
+          code: `git clone https://github.com/meghrazchi/concord && cd concord
+make setup      # install git hooks
+make test       # unit tests with Go race detector
+make dev        # build images with ko and start Docker Compose stack
+make e2e        # verify API, SMTP, and MCP mail flows end to end`,
+        },
+      },
+      {
+        id: "ai-mcp",
+        eyebrow: "AI Agent Integration",
+        note: "MCP + OAuth 2.1",
+        heading: "Safe Email Infrastructure for AI Agents (MCP & Tool Calling)",
+        body: "Giving AI agents raw SMTP credentials or unrestricted email API keys is a major security risk. Concord ships a native Model Context Protocol (MCP) server built on the official Go MCP SDK (supporting Streamable HTTP and stdio) alongside a ready-to-use OpenAI and Anthropic tool-calling export, enforcing hard safety boundaries inside the Mail Core.",
+        bullets: [
+          "OAuth 2.1 authentication with finely scoped tokens and per-token send budgets",
+          "No bulk-send tool exposed to agents, eliminating runaway loop and mass-spam blast radius",
+          "Untrusted inbound email content wrapped against prompt injection before reaching agent context",
+          "Every agent tool invocation passes through concord-core policy checks and writes to an immutable audit trail",
+        ],
+      },
+      {
+        id: "security-and-ops",
+        eyebrow: "Security, GitOps & Observability",
+        note: "Zero-Trust Cloud-Native",
+        heading: "Zero-Trust Security, Deliverability Guards & End-to-End Tracing",
+        body: "Concord treats security and observability as first-class platform contracts. Inside Kubernetes on Talos Linux (no SSH), Cilium and Istio ambient mTLS enforce SPIFFE identities and per-RPC allow lists, while automated CI/CD and GitOps pipelines handle signed SLSA Level 3 releases, canary rollouts, and DNS-as-code.",
+        bullets: [
+          "Tenant isolation via PostgreSQL Row-Level Security, envelope encryption (KMS/OpenBao), Argon2id, passkeys + TOTP, and Kyverno admission control",
+          "Self-healing deliverability guards: instant hard-bounce suppression and automatic circuit breakers above 4% bounce or 0.08% complaint rates",
+          "Single distributed trace from API/SMTP/MCP intake to remote MTA 250 OK using OpenTelemetry, VictoriaMetrics, Loki, Tempo, Pyroscope, and Grafana",
+          "Automated quality gates: ≥ 85% test coverage (≥ 95% on policy code), CodeQL, govulncheck, fuzzing, k6 SLO smoke tests, and OpenSSF Scorecard",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What makes Concord different from SendGrid, Postmark, or standalone SMTP servers?",
+        answer:
+          "Most providers force you to choose between a transactional API, an SMTP relay, or business mailboxes. Concord unifies all of them, plus AI agent MCP access and automated DNS, behind one Go Mail Core so every message follows the same zero-spam policy, reputation isolation, and observability pipeline.",
+      },
+      {
+        question: "How does Concord let AI agents send and read email safely?",
+        answer:
+          "Concord provides a native MCP server (Streamable HTTP and stdio) and an Anthropic/OpenAI tool-calling endpoint protected by OAuth 2.1 scoped tokens, per-token send budgets, no bulk-send tools, prompt-injection content wrapping, and full audit logging.",
+      },
+      {
+        question: "How does Concord protect inbox placement and prevent spam?",
+        answer:
+          "Every sender gets aligned SPF, dual DKIM (RSA + Ed25519) with 90-day automated rotation, DMARC, FCrDNS, TLS 1.3, isolated IP pools, instant hard-bounce suppression, automatic circuit breakers (4% bounce / 0.08% complaint), and 30-minute DNSBL and seed-inbox placement checks.",
+      },
+      {
+        question: "What is Concord's core technical stack?",
+        answer:
+          "Concord's services are written in Go 1.26+ with Protobuf and ConnectRPC, backed by KumoMTA (outbound), Stalwart (MX/IMAP/POP3/JMAP), PostgreSQL 18 with Row-Level Security, NATS JetStream, Valkey, Meilisearch, SeaweedFS, and OpenTelemetry on Kubernetes (Talos, Cilium, Istio ambient, Argo CD).",
+      },
+      {
+        question: "How fast and lightweight are Concord's Go services?",
+        answer:
+          "Concord ships 10–25 MB static distroless containers using under 40 MB idle RSS with cold starts under 300 ms, achieving p50 < 8 ms and p99 < 35 ms send intake latency and p99 < 45 ms mailbox search.",
+      },
+    ],
+  },
+  {
+    path: "/projects/luigi",
+    metadataTitle: "Luigi: Rust AI Penetration Testing & Security Platform",
+    metaDescription:
+      "Open-source Rust penetration testing and defensive security platform for AI and LLM apps, with 458 defensive plans, Firecracker sandboxes, CLI, and MCP.",
+    keywords: [
+      "Luigi security platform",
+      "AI penetration testing Rust",
+      "LLM security testing",
+      "OWASP LLM Top 10 testing",
+      "prompt injection testing tool",
+      "RAG data poisoning defense",
+      "MCP server security testing",
+      "Firecracker microVM security sandbox",
+      "defensive security blueprints",
+      "automated red teaming platform",
+    ],
+    heading: "Luigi - Rust Penetration Testing & Defensive Security Platform",
+    intro:
+      "Luigi is an open-source penetration testing and defensive security platform written in Rust. Built around a complete knowledge base of 458 defensive implementation plans across 32 attack categories, Luigi turns security controls into safe, repeatable automated tests for AI and LLM applications, logging every attempt in PostgreSQL and reporting attack success rates with confidence intervals and concrete fixes.",
+    updatedAt: "2026-12-12",
+    repositoryUrl: "https://github.com/meghrazchi/luigi",
+    tags: ["Rust", "AI Security", "OWASP LLM Top 10", "Firecracker", "PostgreSQL 17", "MCP Server", "CLI", "Red Teaming"],
+    icon: {
+      src: "/projects/luigi/luigi-app-icon.webp",
+      alt: "Luigi penetration testing and defensive security platform logo",
+      width: 512,
+      height: 512,
+    },
+    previewImage: {
+      src: "/projects/luigi/luigi-security-platform-preview.webp",
+      alt: "Luigi penetration testing and defensive security platform banner showing 458 standalone implementation plans, 32 attack categories, automated attack simulation, and mitigation blueprints",
+      caption:
+        "Don't just document your defenses. Prove they work: 458 defensive implementation plans paired with a Rust engine for sandboxed, statistically rigorous AI and system penetration testing.",
+      width: 1024,
+      height: 576,
+    },
+    showcase: {
+      title: { lead: "Don't Just Document Your Defenses.", highlight: "Prove They Work." },
+      summary:
+        "Run repeatable, Firecracker-sandboxed penetration tests against AI and LLM applications, log every attempt in PostgreSQL, and turn results into confidence-interval statistics and concrete fixes from CLI, desktop UI, or MCP.",
+      explorer: {
+        eyebrow: "Interactive Security Suite Explorer",
+        title: "Pick a Workflow. Trace How Luigi Verifies Defenses.",
+        note: "Sandbox by default, deterministic canary judging",
+        ctaLabel: "Explore the Security Engine",
+        tablistLabel: "Select a Luigi testing workflow",
+        presets: [
+          {
+            id: "sandbox",
+            title: "Sandbox AI Suite",
+            description: "Run OWASP LLM tests inside disposable Firecracker microVMs",
+            tag: "SANDBOX",
+            panelLabel: "Planned MVP CLI // Firecracker Sandbox",
+            result: "Zero Host Impact",
+            code: `$ luigi doctor
+$ luigi run --category 21-ai-ml-llm
+$ luigi stats --by technique
+→ 4,800 attempts · ASR 11.4% (95% CI 10.5–12.3%) · 0 errors
+→ defense effect: input guardrail -24.6 pts (statistically significant)`,
+            facts: [
+              { label: "Isolation", value: "Firecracker microVM (no outbound net)" },
+              { label: "Audit Log", value: "PostgreSQL 17 (every transcript)" },
+            ],
+          },
+          {
+            id: "live",
+            title: "Scoped Live App Testing",
+            description: "Test deployed OpenAI, Anthropic, or JSON chat endpoints safely",
+            tag: "LIVE",
+            panelLabel: "Opt-In Live Mode // Scoped & Reversible",
+            result: "Plan-Hash Approved",
+            code: `$ luigi target add
+$ luigi target canary --target my-app
+$ luigi run --mode live --target my-app --category 21-ai-ml-llm --dry-run
+$ luigi run --mode live --target my-app --category 21-ai-ml-llm \\
+  --confirm-live <plan-hash> --authorization SEC-1234`,
+            facts: [
+              { label: "Guardrails", value: "Egress allowlist + hard cost cap" },
+              { label: "Kill Switch", value: "luigi abort (instant stop)" },
+            ],
+          },
+          {
+            id: "mcp",
+            title: "AI Agent via MCP",
+            description: "Let Claude or IDE agents run dry-runs and explain fixes",
+            tag: "MCP",
+            panelLabel: "Agent Interface // luigi mcp",
+            result: "Human-Approved Live Runs",
+            code: `$ claude mcp add luigi -- luigi mcp
+# Typed MCP tools: list_plans, run_scenarios (dry-run default),
+# get_run_summary, get_stats, compare_runs, get_attempt_evidence
+→ every live run started by an agent requires explicit human approval`,
+            facts: [
+              { label: "Surfaces", value: "CLI · Desktop/Web UI · MCP" },
+              { label: "CI Output", value: "--format json on every command" },
+            ],
+          },
+          {
+            id: "knowledge-base",
+            title: "458 Defensive Plans",
+            description: "Complete knowledge base usable today across 32 categories",
+            tag: "458 PLANS",
+            panelLabel: "Knowledge Base // 32 Attack Categories",
+            result: "11-Section Blueprints",
+            code: `# 458 standalone defensive plans (92 Critical · 293 High · 71 Med · 2 Low)
+→ attack-and-defense diagrams + threat model + exact controls
+→ verification steps + detection rules + incident response playbook
+→ mapped to CWE, MITRE ATT&CK, CAPEC, and OWASP standards`,
+            facts: [
+              { label: "Status", value: "458 plans complete today" },
+              { label: "Quality Gate", value: "Rust workspace · 100% coverage" },
+            ],
+          },
+        ],
+        footer: { text: "458 defensive security plans + Rust pen-testing engine for AI and systems", tag: "MIT Open Source" },
+      },
+    },
+    highlights: [
+      {
+        label: "KNOWLEDGE BASE",
+        value: "458 Plans",
+        detail: "32 attack categories, complete today",
+      },
+      {
+        label: "ISOLATION",
+        value: "Firecracker VMs",
+        detail: "Disposable sandboxes, zero host access",
+      },
+      {
+        label: "AI COVERAGE",
+        value: "OWASP LLM Top 10",
+        detail: "Prompt injection, RAG & MCP poisoning",
+      },
+      {
+        label: "QUALITY GATE",
+        value: "100% Coverage",
+        detail: "Rust workspace with CLI, UI & MCP",
+      },
+    ],
+    software: {
+      name: "Luigi",
+      applicationCategory: "SecurityApplication",
+      operatingSystem: "Linux (KVM for Firecracker), macOS",
+      programmingLanguage: ["Rust"],
+      featureList: [
+        "458 standalone defensive implementation plans across 32 attack categories mapped to CWE, MITRE ATT&CK, CAPEC, and OWASP",
+        "AI and LLM penetration testing MVP covering prompt injection, indirect injection, RAG poisoning, MCP tool poisoning, and cross-tenant leakage",
+        "Disposable Firecracker microVM sandboxes with zero host mounts and no outbound network by default",
+        "Opt-in live testing with authorization scope files, egress allowlist proxy, dry-run plan hashes, reversible rollbacks, and instant luigi abort",
+        "PostgreSQL 17 attempt logging with deterministic canary judges, 95% confidence interval statistics, and defense on/off comparisons",
+        "Unified CLI (--format json), visual desktop/web dashboard (luigi serve), and native MCP server (luigi mcp) for AI agents",
+      ],
+    },
+    sections: [
+      {
+        id: "why-luigi",
+        eyebrow: "Product & Positioning",
+        note: "From Plan to Proof",
+        heading: "Why Luigi: Closing the Gap Between Security Docs and Reality",
+        body: "Most engineering teams document security controls, yet few can prove those controls still hold after a new model release, prompt edit, or infrastructure change. Annual penetration tests leave months of blind spots while drift happens every day. Luigi pairs a complete library of 458 defensive implementation plans with a repeatable Rust testing engine so teams can continuously verify that their defenses work.",
+        bullets: [
+          "458 standalone defensive blueprints across 32 attack categories (92 Critical, 293 High, 71 Medium, 2 Low) ready to use today",
+          "Every plan follows an 11-section structure: attack-and-defense diagrams, threat model, exact configuration, detection rules, incident response playbook, and CWE/MITRE ATT&CK/OWASP mappings",
+          "Statistical rigor instead of lucky single runs: attack success rates with 95% confidence intervals, defense on/off deltas, and false-refusal tracking",
+          "Clear project transparency: the 458-plan knowledge base and Rust engine core (Phase 0 and Phase 1, v0.2.0) are built, with the AI/LLM pen-testing MVP in active development",
+        ],
+      },
+      {
+        id: "ai-llm-coverage",
+        eyebrow: "AI & LLM Security",
+        note: "OWASP LLM Top 10",
+        heading: "Built for AI Apps First: Testing Prompts, RAG & MCP Agents",
+        body: "Luigi's MVP focuses directly on the highest-risk threats facing teams shipping LLM features and agentic workflows. Rather than relying on vague heuristics, Luigi constructs a seeded, shuffled attempt matrix across multiple probe wordings and evaluates every attempt with deterministic checks such as leaked secret canaries and forbidden tool calls.",
+        bullets: [
+          "Direct and indirect prompt injection (LLM01) plus multi-turn jailbreaks and guardrail bypass testing",
+          "RAG data poisoning (LLM04, LLM08) and agent memory poisoning with verified rollback after testing",
+          "Tool and MCP server poisoning (LLM01, LLM06) and excessive agency verification using test-mode tools",
+          "System prompt leakage (LLM07), sensitive information disclosure, and cross-session or cross-tenant context leakage (LLM02)",
+        ],
+      },
+      {
+        id: "safe-by-design",
+        eyebrow: "Safety Architecture",
+        note: "Zero-Blast-Radius Testing",
+        heading: "Safe by Design: Firecracker MicroVMs & Scoped Live Guardrails",
+        body: "Luigi is built strictly as a defensive verification platform where safety constraints are enforced by the architecture itself. By default, every test executes inside a disposable Firecracker microVM with no host mounts and no outbound internet access, and probes use harmless secret canaries rather than real exploits or malware.",
+        bullets: [
+          "Disposable Firecracker microVMs reset after every attempt with strict CPU, memory, and time limits",
+          "Opt-in live testing requires an authorization scope file with approval reference, expiry date, egress allowlist proxy, and dry-run plan hash confirmation",
+          "Reversible by default: any seeded document or agent memory state created during a test is automatically rolled back and verified",
+          "Hard token and cost budgets, cloud and AI provider policy enforcement, and an instant luigi abort kill switch",
+        ],
+      },
+      {
+        id: "rust-engine",
+        eyebrow: "Technical Architecture",
+        note: "Rust + PostgreSQL 17 + MCP",
+        heading: "Parallel Rust Core, PostgreSQL Telemetry & CLI / UI / MCP",
+        body: "Written in Rust with a strict 100% test coverage gate, Luigi's parallel scheduler drives thousands of independent test attempts under per-target rate, concurrency, token, and cost limits. Every prompt, response, latency, token count, tool call, and verdict is persisted in PostgreSQL 17 to power the CLI, interactive dashboard, and MCP server.",
+        bullets: [
+          "Rust workspace built with cargo-nextest, cargo-llvm-cov (100% coverage gate), cargo-deny, gitleaks, and native fuzzing",
+          "Full auditability in PostgreSQL 17 with replayable transcripts, canary leak highlighting, and run-to-run significance comparisons",
+          "Same capabilities across a JSON-scriptable CLI for CI pipelines, a live dashboard (luigi serve) with OWASP heatmaps, and a native MCP server (luigi mcp)",
+          "Roadmap expands beyond AI/LLM to APIs, web apps, authentication, Kubernetes, software supply chain, and cloud categories",
+        ],
+        codeBlock: {
+          title: "Build the Luigi Rust workspace and run the 100% coverage gate",
+          code: `git clone https://github.com/meghrazchi/luigi.git && cd luigi
+git switch develop
+cargo build --workspace
+cargo nextest run
+cargo coverage`,
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: "What is Luigi and what problem does it solve?",
+        answer:
+          "Luigi is an open-source penetration testing and defensive security platform written in Rust. It pairs 458 defensive implementation plans with an automated testing engine so teams can continuously prove their AI and system security controls still work after model, prompt, or config changes.",
+      },
+      {
+        question: "What AI and LLM risks does Luigi test?",
+        answer:
+          "Luigi's MVP targets OWASP LLM Top 10 risks including direct and indirect prompt injection, jailbreaks, system prompt leakage, RAG data poisoning, tool and MCP server poisoning, agent memory poisoning, excessive agency, and cross-tenant context leakage.",
+      },
+      {
+        question: "How does Luigi keep penetration tests safe?",
+        answer:
+          "Tests run inside disposable Firecracker microVMs with no host mounts or outbound network by default and use harmless canary probes. Opt-in live mode enforces an authorization scope file, egress allowlist proxy, dry-run plan hash confirmation, reversible rollbacks, cost caps, and an instant luigi abort kill switch.",
+      },
+      {
+        question: "What parts of Luigi are available today?",
+        answer:
+          "The complete defensive knowledge base (458 standalone implementation plans across 32 attack categories) is ready to use today, and the Rust engine foundation, core domain, plan catalog, and AI probe model (v0.2.0) build and pass a 100% test coverage gate while the AI/LLM MVP runner is in active development.",
+      },
+      {
+        question: "Can AI agents like Claude use Luigi via MCP?",
+        answer:
+          "Yes. Luigi exposes typed MCP tools (list_plans, run_scenarios with dry-run default, get_run_summary, get_stats, compare_runs, and get_attempt_evidence) via luigi mcp, while requiring explicit human approval before any live run.",
       },
     ],
   },

@@ -32,7 +32,10 @@ export function ProjectShowcase() {
   const copy = siteCopy.home.projects;
   const categoryLabels = new Map(projectCategories.map((c) => [c.id, c.label]));
 
-  const projects: ShowcaseProject[] = highlights.map((project) => {
+  const hiddenOnHome = new Set(["word-ladder", "fossil"]);
+  const projects: ShowcaseProject[] = highlights
+    .filter((project) => !hiddenOnHome.has(project.slug))
+    .map((project) => {
     const preview = seoPagesByPath[toSeoPath(project.caseStudyPath)]?.previewImage;
     return {
       ...project,

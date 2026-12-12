@@ -5,6 +5,8 @@ export const dynamic = "force-static";
 
 const flagshipPaths = new Set([
   "/projects/rudix",
+  "/projects/concord",
+  "/projects/luigi",
   "/projects/fossil",
   "/projects/wandel",
 ]);

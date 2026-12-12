@@ -50,7 +50,7 @@ function RolePanel({ role }: { role: Role }) {
         <span className="tabular-nums text-success">{role.impact}</span>
       </div>
       <h3 style={order(1)} className="text-balance font-display text-xl font-semibold leading-7 text-foreground md:text-2xl md:leading-8">
-        {role.title} — {role.company}
+        {role.title} · {role.company}
       </h3>
       <p style={order(2)} className="max-w-3xl text-pretty text-base leading-7 text-muted-foreground">
         {role.description}

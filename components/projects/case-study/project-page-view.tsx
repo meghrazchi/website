@@ -5,12 +5,15 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/shared/button-link";
 import { Container } from "@/components/shared/container";
 import { Icon } from "@/components/shared/icon";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { cardSrcSet } from "@/components/projects/card-image";
 import { buildPageJsonLd } from "@/lib/page-json-ld";
 import type { SeoPage } from "@/lib/seo-pages";
 import { highlights, siteCopy } from "@/lib/site";
 import { GitHubMark, SectionEyebrow, sectionTitleClass } from "./parts";
 import { ScenarioExplorer } from "./scenario-explorer";
+
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 type Section = SeoPage["sections"][number];
 type Platform = NonNullable<Section["platforms"]>[number];
@@ -41,7 +44,7 @@ function PlatformMark({ os }: { os: Platform["os"] }) {
 
 function CaseStudySection({ section, index }: { section: Section; index: number }) {
   return (
-    <section id={section.id} className="scroll-mt-24 py-12 md:py-16">
+    <section id={section.id} className="scroll-reveal scroll-mt-24 py-12 md:py-16">
       <div className="mx-auto flex max-w-4xl flex-col gap-4">
         <SectionEyebrow index={index} label={section.eyebrow ?? section.heading} note={section.note} />
         <h2 className={sectionTitleClass}>
@@ -145,7 +148,8 @@ export function ProjectPageView({ page }: { page: SeoPage }) {
           <section className="flex flex-col items-center gap-4 pb-12 pt-10 text-center md:pt-12">
             <Link
               href="/projects/"
-              className="group inline-flex items-center gap-2 self-start rounded-full border border-border bg-surface-low py-1.5 pl-2.5 pr-3.5 font-mono text-xs font-medium text-muted-foreground transition-colors duration-150 hover:border-primary/60 hover:text-foreground"
+              style={order(0)}
+              className="page-rise group inline-flex items-center gap-2 self-start rounded-full border border-border bg-surface-low py-1.5 pl-2.5 pr-3.5 font-mono text-xs font-medium text-muted-foreground transition-colors duration-150 hover:border-primary/60 hover:text-foreground"
             >
               <span className="grid size-5 place-items-center rounded-full bg-surface-high text-foreground transition-colors duration-150 group-hover:bg-primary group-hover:text-primary-foreground">
                 <Icon
@@ -165,11 +169,15 @@ export function ProjectPageView({ page }: { page: SeoPage }) {
                 alt={page.icon.alt}
                 width={96}
                 height={96}
-                className="size-20 rounded-[22px] border border-border md:size-24 md:rounded-[26px]"
+                style={order(1)}
+                className="media-rise size-20 rounded-[22px] border border-border md:size-24 md:rounded-[26px]"
               />
             ) : null}
 
-            <h1 className="max-w-4xl text-balance font-display text-[32px] font-bold leading-[38px] tracking-tight text-foreground md:text-5xl md:leading-[56px]">
+            <h1
+              style={order(2)}
+              className="page-rise max-w-4xl text-balance font-display text-[32px] font-bold leading-[38px] tracking-tight text-foreground md:text-5xl md:leading-[56px]"
+            >
               {showcase ? (
                 <>
                   {showcase.title.lead} <span className="text-primary">{showcase.title.highlight}</span>
@@ -179,11 +187,14 @@ export function ProjectPageView({ page }: { page: SeoPage }) {
               )}
             </h1>
 
-            <p className="max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
+            <p
+              style={order(3)}
+              className="page-rise max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg md:leading-8"
+            >
               {showcase?.summary ?? page.intro}
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <div style={order(4)} className="page-rise flex flex-wrap items-center justify-center gap-2 pt-1">
               {page.repositoryUrl ? (
                 <ButtonLink href={page.repositoryUrl} external>
                   {isGitLab ? null : <GitHubMark />}
@@ -222,8 +233,8 @@ export function ProjectPageView({ page }: { page: SeoPage }) {
                   height={preview.height}
                   fetchPriority="high"
                   decoding="async"
-                  style={{ maxWidth: previewMaxWidth } as CSSProperties}
-                  className="mx-auto h-auto w-full rounded-2xl border border-border"
+                  style={{ maxWidth: previewMaxWidth, "--i": 5 } as CSSProperties}
+                  className="media-rise mx-auto h-auto w-full rounded-2xl border border-border"
                 />
               ) : null}
 
@@ -248,7 +259,7 @@ export function ProjectPageView({ page }: { page: SeoPage }) {
 
           {/* 01: interactive scenario explorer */}
           {showcase ? (
-            <section id={EXPLORER_ID} aria-labelledby={`${EXPLORER_ID}-title`} className="scroll-mt-24 py-12 md:py-20">
+            <section id={EXPLORER_ID} aria-labelledby={`${EXPLORER_ID}-title`} className="scroll-reveal scroll-mt-24 py-12 md:py-20">
               <div className="flex flex-col gap-8">
                 <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
                   <div className="flex max-w-2xl flex-col gap-1">
@@ -275,7 +286,7 @@ export function ProjectPageView({ page }: { page: SeoPage }) {
           ))}
 
           {/* Related systems & guides */}
-          <section aria-labelledby="related-title" className="pb-16 pt-4 md:pb-20">
+          <section aria-labelledby="related-title" className="scroll-reveal pb-16 pt-4 md:pb-20">
             <div className="mx-auto flex max-w-4xl flex-col gap-4">
               <h2 id="related-title" className="font-mono text-xs font-medium uppercase text-primary">
                 {copy.relatedTitle}
@@ -302,6 +313,7 @@ export function ProjectPageView({ page }: { page: SeoPage }) {
         </Container>
       </main>
       <SiteFooter />
+      <ScrollReveal />
     </>
   );
 }
