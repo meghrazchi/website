@@ -64,7 +64,9 @@ const jsonLd = {
     {
       "@type": "ItemList",
       name: siteCopy.home.projects.title,
-      itemListElement: highlights.map((project, index) => ({
+      itemListElement: highlights
+        .filter((project) => project.showOnHome !== false)
+        .map((project, index) => ({
         "@type": "ListItem",
         position: index + 1,
         url: `${siteConfig.url}${project.caseStudyPath}`,

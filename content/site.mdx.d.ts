@@ -75,7 +75,7 @@ declare module "@/content/site.mdx" {
         readonly principles: readonly string[];
       };
       readonly projects: {
-        readonly eyebrow: string;
+        readonly eyebrow?: string;
         readonly title: string;
         readonly description: string;
         readonly allLabel: string;
@@ -236,6 +236,7 @@ declare module "@/content/site.mdx" {
 
   export const highlights: readonly {
     readonly slug: string;
+    readonly showOnHome?: boolean;
     readonly title: string;
     readonly subtitle: string;
     readonly badge?: string;

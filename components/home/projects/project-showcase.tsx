@@ -32,9 +32,8 @@ export function ProjectShowcase() {
   const copy = siteCopy.home.projects;
   const categoryLabels = new Map(projectCategories.map((c) => [c.id, c.label]));
 
-  const hiddenOnHome = new Set(["word-ladder", "fossil"]);
   const projects: ShowcaseProject[] = highlights
-    .filter((project) => !hiddenOnHome.has(project.slug))
+    .filter((project) => project.showOnHome !== false)
     .map((project) => {
     const preview = seoPagesByPath[toSeoPath(project.caseStudyPath)]?.previewImage;
     return {
@@ -53,7 +52,6 @@ export function ProjectShowcase() {
       <div className="flex flex-col gap-8">
         <SectionHeading
           id="projects-title"
-          eyebrow={copy.eyebrow}
           title={copy.title}
           description={copy.description}
           aside={
@@ -67,7 +65,7 @@ export function ProjectShowcase() {
           }
         />
         {/* Phones and tablets: plain cards that link straight to each case study. */}
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:hidden">
+        <ul className={`grid gap-3 sm:gap-4 lg:hidden ${projects.length === 1 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2"}`}>
           {projects.map((project) => (
             <li key={project.slug}>
               <Link

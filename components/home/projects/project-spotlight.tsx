@@ -259,7 +259,7 @@ export function ProjectSpotlight({ projects, categories, copy }: ProjectSpotligh
               project={project}
               copy={copy}
               id={panelId(project.slug)}
-              labelledBy={tabId(project.slug)}
+              labelledBy={projects.length > 1 ? tabId(project.slug) : undefined}
               active={project.slug === active.slug}
               phase={
                 project.slug === active.slug && transition.leaving
@@ -274,74 +274,76 @@ export function ProjectSpotlight({ projects, categories, copy }: ProjectSpotligh
         </div>
       </div>
 
-      {/* Project selector cards (tabs). Horizontal scroll strip on small screens, grid on large. */}
-      <div
-        ref={stripRef}
-        role="tablist"
-        aria-label={copy.title}
-        aria-orientation="horizontal"
-        onKeyDown={onTabKeyDown}
-        className="no-scrollbar relative -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 md:-mx-12 md:px-12 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:pb-0"
-      >
-        {projects.map((project) => {
-          const isActive = project.slug === active.slug;
-          const isVisible = visibleProjects.includes(project);
-          return (
-            <button
-              key={project.slug}
-              ref={(node) => {
-                if (node) tabRefs.current.set(project.slug, node);
-                else tabRefs.current.delete(project.slug);
-              }}
-              id={tabId(project.slug)}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              aria-controls={panelId(project.slug)}
-              tabIndex={isActive ? 0 : -1}
-              hidden={!isVisible}
-              onClick={() => selectByUser(project.slug)}
-              className={`group flex w-60 shrink-0 snap-start flex-col overflow-hidden rounded-xl border bg-surface-low text-left transition-colors duration-150 hover:bg-surface-high lg:w-auto ${
-                isActive ? "border-primary ring-1 ring-primary" : "border-border"
-              }`}
-            >
-              {/* Plain <img>: with `images.unoptimized` next/image cannot emit a srcset. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={project.thumbnail}
-                srcSet={thumbnailSrcSet(project.thumbnail)}
-                // Five tabs share the row from lg up (~225px at the 1280px container cap).
-                sizes="(min-width: 1280px) 230px, (min-width: 1024px) 18vw, 240px"
-                alt=""
-                width={448}
-                height={280}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[16/10] w-full border-b border-border object-cover object-top"
-              />
-              <span className="flex flex-1 flex-col p-3.5">
-                <span className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-2">
-                    <Image
-                      src={project.icon.src}
-                      alt=""
-                      width={24}
-                      height={24}
-                      className="size-6 rounded-md"
-                    />
-                    <span className="font-display text-base font-semibold text-foreground">
-                      {project.title}
+      {/* Project selector cards (tabs). Hidden when there is only one active project. */}
+      {projects.length > 1 ? (
+        <div
+          ref={stripRef}
+          role="tablist"
+          aria-label={copy.title}
+          aria-orientation="horizontal"
+          onKeyDown={onTabKeyDown}
+          className="no-scrollbar relative -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 md:-mx-12 md:px-12 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:pb-0"
+        >
+          {projects.map((project) => {
+            const isActive = project.slug === active.slug;
+            const isVisible = visibleProjects.includes(project);
+            return (
+              <button
+                key={project.slug}
+                ref={(node) => {
+                  if (node) tabRefs.current.set(project.slug, node);
+                  else tabRefs.current.delete(project.slug);
+                }}
+                id={tabId(project.slug)}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={panelId(project.slug)}
+                tabIndex={isActive ? 0 : -1}
+                hidden={!isVisible}
+                onClick={() => selectByUser(project.slug)}
+                className={`group flex w-60 shrink-0 snap-start flex-col overflow-hidden rounded-xl border bg-surface-low text-left transition-colors duration-150 hover:bg-surface-high lg:w-auto ${
+                  isActive ? "border-primary ring-1 ring-primary" : "border-border"
+                }`}
+              >
+                {/* Plain <img>: with `images.unoptimized` next/image cannot emit a srcset. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={project.thumbnail}
+                  srcSet={thumbnailSrcSet(project.thumbnail)}
+                  // Five tabs share the row from lg up (~225px at the 1280px container cap).
+                  sizes="(min-width: 1280px) 230px, (min-width: 1024px) 18vw, 240px"
+                  alt=""
+                  width={448}
+                  height={280}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/10] w-full border-b border-border object-cover object-top"
+                />
+                <span className="flex flex-1 flex-col p-3.5">
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-2">
+                      <Image
+                        src={project.icon.src}
+                        alt=""
+                        width={24}
+                        height={24}
+                        className="size-6 rounded-md"
+                      />
+                      <span className="font-display text-base font-semibold text-foreground">
+                        {project.title}
+                      </span>
+                    </span>
+                    <span className={`font-mono text-[10px] uppercase ${isActive ? "text-primary" : "text-muted-foreground"}`}>
+                      {project.categoryLabels[0]}
                     </span>
                   </span>
-                  <span className={`font-mono text-[10px] uppercase ${isActive ? "text-primary" : "text-muted-foreground"}`}>
-                    {project.categoryLabels[0]}
-                  </span>
                 </span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -350,7 +352,7 @@ type ProjectPanelProps = {
   project: ShowcaseProject;
   copy: ProjectSpotlightProps["copy"];
   id: string;
-  labelledBy: string;
+  labelledBy?: string;
   active: boolean;
   /** Set while switching: this panel is coming in or going out. */
   phase?: "enter" | "leave";
@@ -364,7 +366,7 @@ function ProjectPanel({ project, copy, id, labelledBy, active, phase, loadPrevie
   return (
     <div
       id={id}
-      role="tabpanel"
+      role={labelledBy ? "tabpanel" : undefined}
       aria-labelledby={labelledBy}
       // visibility:hidden + inert removes inactive panels from view, focus and the
       // accessibility tree while they keep their space in the shared grid cell.

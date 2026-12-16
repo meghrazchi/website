@@ -45,7 +45,6 @@ export const siteCopy = {
       principles: ["Observability First", "Zero-Trust by Default", "Measurable AI"],
     },
     projects: {
-      eyebrow: "Open Source · Case Studies",
       title: "Featured Engineering Projects",
       description:
         "Open-source and production systems I designed and built, from self-hosted RAG and MCP servers to multi-tenant SaaS. Each one links to a full case study.",
@@ -300,6 +299,7 @@ export const highlights = [
   // Order matters: the home page spotlight starts with the first project and rotates in this order.
   {
     slug: "rudix",
+    showOnHome: true,
     title: "Rudix",
     subtitle: "Self-Hosted RAG Platform & Enterprise Knowledge Search",
     badge: "Flagship",
@@ -339,6 +339,7 @@ export const highlights = [
   },
   {
     slug: "concord",
+    showOnHome: false,
     title: "Concord",
     subtitle: "Unified Email Infrastructure, Business Inboxes & Safe AI MCP",
     badge: "Flagship",
@@ -381,6 +382,7 @@ export const highlights = [
   },
   {
     slug: "luigi",
+    showOnHome: false,
     title: "Luigi",
     subtitle: "Rust AI Penetration Testing & Defensive Security Platform",
     badge: "Flagship",
@@ -423,6 +425,7 @@ export const highlights = [
   },
   {
     slug: "wandel",
+    showOnHome: false,
     title: "Wandel",
     subtitle: "Offline Parallel Media Converter, CLI & MCP Server",
     tagline: "Convert images, video, audio & PDFs offline with GPU speed.",
@@ -460,6 +463,7 @@ export const highlights = [
   },
   {
     slug: "fossil",
+    showOnHome: false,
     title: "Fossil",
     subtitle: "Rust Disk Space Analyzer, CLI & MCP Server",
     tagline: "Scan and clean millions of files at Rust speed.",
@@ -492,6 +496,7 @@ export const highlights = [
   },
   {
     slug: "word-ladder",
+    showOnHome: false,
     title: "Word Ladder",
     subtitle: "AI Vocabulary Learning Platform & PWA",
     tagline: "Learn vocabulary with spaced repetition and AI practice.",
@@ -523,6 +528,7 @@ export const highlights = [
   },
   {
     slug: "bill-pilot",
+    showOnHome: false,
     title: "BillPilot",
     subtitle: "Multi-Tenant Financial Operations Platform",
     tagline: "Team finance with Auth0 RBAC and AI receipt intake.",
