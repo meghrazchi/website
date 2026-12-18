@@ -350,9 +350,9 @@ export const highlights = [
       alt: "Concord unified email platform logo",
     },
     thumbnail: "/projects/concord/concord-thumb.webp",
-    status: "Go · Zero-Spam Core",
+    status: "Go · v0.7.1 · Zero-Spam Core",
     summary:
-      "Multi-tenant Go email platform unifying a transactional API, SMTP relay, business inboxes (IMAP/JMAP/Webmail), automated DNS, and a safe MCP server behind one auditable Mail Core built for primary-inbox deliverability.",
+      "Multi-tenant Go email platform unifying a sub-second transactional API, streaming SMTP relay, business inboxes (IMAP/POP3/JMAP/Webmail), automated DNS, and a CI-verified MCP server behind one auditable Mail Core built for primary-inbox deliverability.",
     specs: [
       { label: "Send Intake", value: "p99 < 35 ms" },
       { label: "Mail Core", value: "Go + ConnectRPC" },
@@ -393,14 +393,14 @@ export const highlights = [
       alt: "Luigi penetration testing and defensive security platform logo",
     },
     thumbnail: "/projects/luigi/luigi-thumb.webp",
-    status: "Rust · 458 Security Plans",
+    status: "Rust · v0.6.0 · 458 Plans",
     summary:
-      "Open-source penetration testing and defensive security platform written in Rust. Runs repeatable, sandboxed pen tests against AI and LLM apps across OWASP LLM Top 10 risks, backed by 458 defensive plans, Firecracker microVMs, PostgreSQL telemetry, CLI, dashboard, and MCP.",
+      "Open-source penetration testing and defensive security platform written in Rust. Pairs 458 standalone defensive plans across 32 categories with a working v0.6.0 engine (Firecracker sandbox, parallel runner, PostgreSQL 17 logging, confidence-interval stats, CLI, and 11-tool MCP server) at 100% test coverage.",
     specs: [
       { label: "Knowledge Base", value: "458 Plans · 32 Cats" },
+      { label: "Engine", value: "Rust v0.6.0 · 100% Cov" },
       { label: "Sandbox", value: "Firecracker MicroVM" },
-      { label: "Coverage", value: "OWASP LLM Top 10" },
-      { label: "Interfaces", value: "CLI · UI · MCP" },
+      { label: "Interfaces", value: "CLI · 11-Tool MCP" },
     ],
     cardImage: { src: "/projects/luigi/luigi-card.webp", width: 960, height: 540 },
     spotlightImages: [
@@ -427,36 +427,36 @@ export const highlights = [
     slug: "wandel",
     showOnHome: false,
     title: "Wandel",
-    subtitle: "Offline Parallel Media Converter, CLI & MCP Server",
-    tagline: "Convert images, video, audio & PDFs offline with GPU speed.",
-    categories: ["mcp-cli"],
+    subtitle: "Offline Media Studio, Video Editor, Neural TTS & MCP Server",
+    tagline: "Convert, edit, and voice images, video, audio & PDFs 100% offline.",
+    categories: ["mcp-cli", "ai-rag"],
     icon: {
       src: "/projects/wandel/wandel-icon-96.webp",
-      alt: "Wandel parallel media converter logo",
+      alt: "Wandel offline media studio logo",
     },
     thumbnail: "/projects/wandel/wandel-thumb.webp",
-    status: "100% Offline",
+    status: "100% Offline · v7.9",
     summary:
-      "Fully offline media converter for images, video, audio, and PDFs on macOS, Windows, and Linux. Built in Rust with SIMD and Rayon parallelism, GPU acceleration, watch folders, a headless CLI, and a sandboxed MCP server, with zero cloud uploads.",
+      "100% offline media studio for images, video, audio, and PDFs on macOS, Windows, and Linux. Built in Rust with Tauri v2, SIMD/Rayon parallelism, and GPU encoding, featuring a multi-track video editor, 22 parallel photo filters, lossless metadata & AI provenance tagging, offline neural TTS (Kokoro-82M & Piper), pure-Rust PDF tools, headless CLI, and a 12-tool sandboxed MCP server.",
     specs: [
       { label: "Privacy", value: "100% Offline" },
-      { label: "Parallelism", value: "SIMD + Rayon" },
-      { label: "Acceleration", value: "CPU + GPU" },
-      { label: "Assistant", value: "MCP Server" },
+      { label: "Engine", value: "Rust + SIMD + GPU" },
+      { label: "Studios", value: "Video · TTS · PDF" },
+      { label: "AI Agents", value: "12-Tool MCP" },
     ],
     cardImage: { src: "/projects/wandel/wandel-card.webp", width: 960, height: 600 },
     spotlightImages: [{ src: "/projects/wandel/wandel-spotlight-640.webp", width: 640 }, { src: "/projects/wandel/wandel-spotlight-1024.webp", width: 1024 }],
     problem:
-      "Online converters upload private photos, recordings, and PDFs to third-party servers, with file-size caps and slow batch jobs.",
+      "Online converters, video editors, and voiceover tools force users to upload private media to slow servers with file-size caps, watermarks, and recurring subscriptions.",
     solution:
-      "A Rust engine converts media 100% offline using SIMD, Rayon, and GPU encoders (VideoToolbox, NVIDIA, Intel, AMD), exposed as a desktop app, headless CLI, and sandboxed MCP server.",
+      "One Rust + Tauri v2 desktop studio, headless CLI, and 12-tool MCP server combining SIMD/Rayon image pipelines, GPU video editing, pure-Rust PDF tools, and local neural TTS with zero cloud uploads.",
     keyFeatures: [
-      { icon: "lock", label: "100% offline & private" },
-      { icon: "cpu", label: "CPU + GPU acceleration" },
-      { icon: "terminal", label: "Headless CLI & sandboxed MCP" },
+      { icon: "lock", label: "100% offline & zero uploads" },
+      { icon: "cpu", label: "Multi-track video editor & GPU" },
+      { icon: "terminal", label: "Offline TTS, CLI & 12-tool MCP" },
     ],
-    flow: "Media → Rust + GPU → CLI/MCP",
-    stack: ["Rust", "TypeScript", "Tauri", "FFmpeg", "MCP"],
+    flow: "Media / PDF / Text → Rust + GPU + ONNX → Studio / CLI / MCP",
+    stack: ["Rust", "Tauri v2", "React 19", "FFmpeg", "ONNX TTS", "MCP"],
     repositoryUrl: "https://github.com/meghrazchi/wandel",
     downloadUrl: "https://github.com/meghrazchi/wandel/releases/latest",
     caseStudyPath: "/projects/wandel/",
@@ -650,7 +650,7 @@ export const stackGraph = {
     { id: "rudix", label: "Rudix", sub: "AI & RAG Platform", href: "/projects/rudix/", description: "Self-hosted enterprise knowledge search with verified citations, RBAC, and MCP." },
     { id: "concord", label: "Concord", sub: "Email Core & MCP", href: "/projects/concord/", description: "One Go Mail Core for transactional API, SMTP relay, business inboxes, marketing lanes, and safe AI agent MCP." },
     { id: "luigi", label: "Luigi", sub: "AI Security & Pen Testing", href: "/projects/luigi/", description: "Rust penetration testing and defensive security platform with 458 plans, Firecracker sandboxes, and MCP." },
-    { id: "wandel", label: "Wandel", sub: "Offline Media Engine", href: "/projects/wandel/", description: "Offline Rust media converter with parallel processing and MCP." },
+    { id: "wandel", label: "Wandel", sub: "Offline Media & TTS Studio", href: "/projects/wandel/", description: "Offline Rust media studio with multi-track video editor, neural TTS, pure-Rust PDF tools, and 12-tool MCP." },
     { id: "fossil", label: "Fossil", sub: "Rust Disk Analyzer", href: "/projects/fossil/", description: "Cross-platform disk analyzer with a Tauri UI, CLI, and MCP server." },
     { id: "bill-pilot", label: "BillPilot", sub: "Multi-Tenant FinOps", href: "/projects/bill-pilot/", description: "Spring Boot and Kotlin invoicing with Auth0 RBAC and connected bank accounts." },
   ],
@@ -949,7 +949,7 @@ export const aiGuide = {
       eyebrow: "MCP · Media",
       icon: "image",
       title: "Wandel MCP server",
-      text: "A sandboxed media conversion MCP server, limited to explicit directories with --allowed-dir, with composable offline pipelines for video, audio, images, and PDFs.",
+      text: "A sandboxed 12-tool media, PDF, and offline TTS MCP server over stdio or Local HTTP, restricted to explicit directories with --allowed-dir and composable wandel_pipeline workflows.",
       link: { label: "Wandel case study", href: "/projects/wandel/" },
     },
     {
@@ -1285,117 +1285,137 @@ fossil mcp serve --http --port 7742`,
   },
   {
     path: "/projects/wandel",
-    metadataTitle: "Wandel: Offline Parallel Media Converter & MCP",
+    metadataTitle: "Wandel: Offline Media Studio, Video Editor, TTS & MCP",
     metaDescription:
-      "Free, 100% offline Rust media converter for images, video, audio, and PDFs with GPU acceleration, watch folders, headless CLI, and an MCP server.",
+      "Free, 100% offline Rust media studio for macOS, Windows, and Linux: batch image/video/audio/PDF converter, multi-track video editor, neural TTS voiceovers, CLI, and 12-tool MCP server.",
     keywords: [
-      "Wandel media converter",
+      "Wandel media studio",
       "offline parallel media converter",
       "Rust image video audio PDF converter",
+      "offline multi-track video editor Rust",
+      "offline neural text to speech Kokoro Piper",
+      "PDF to audiobook and Markdown offline",
+      "lossless IPTC AI provenance metadata editor",
       "Apple VideoToolbox converter macOS",
       "WebP AVIF JPEG XL batch converter",
       "MCP server media converter",
       "Model Context Protocol Rust CLI",
-      "offline PDF toolkit",
-      "open source media converter",
+      "open source media studio",
     ],
-    heading: "Wandel - Fast Parallel Media Converter, CLI & MCP Server",
+    heading: "Wandel - 100% Offline Media Studio, Video Editor, Neural TTS & MCP Server",
     intro:
-      "Wandel converts, compresses, and edits images, videos, audio, and PDFs 100% offline on macOS, Windows, and Linux. Built with a Rust parallel engine, SIMD and Rayon multi-core execution, and GPU hardware acceleration, it ships as a lightweight desktop app, a scriptable headless CLI, and a sandboxed Model Context Protocol (MCP) server for AI agents.",
-    updatedAt: "2026-11-26",
+      "Wandel converts, compresses, edits, and voices images, videos, audio, and PDFs 100% offline on macOS, Windows, and Linux. Powered by a multi-core Rust + SIMD engine, GPU hardware acceleration, and local ONNX neural models, it unifies a Tauri v2 + React 19 desktop studio, a multi-track video editor, an offline TTS voiceover studio, a headless CLI, and a 12-tool sandboxed MCP server.",
+    updatedAt: "2026-12-18",
     repositoryUrl: "https://github.com/meghrazchi/wandel",
-    tags: ["Rust", "TypeScript", "Tauri", "FFmpeg", "MCP Server", "CLI", "macOS / Windows / Linux"],
+    tags: ["Rust", "Tauri v2", "React 19", "FFmpeg", "ONNX TTS", "MCP Server", "CLI", "macOS / Windows / Linux"],
     icon: {
       src: "/projects/wandel/wandel-app-icon.webp",
-      alt: "Wandel parallel media converter application icon",
+      alt: "Wandel offline media studio application icon",
       width: 512,
       height: 512,
     },
     previewImage: {
       src: "/projects/wandel/wandel-parallel-media-converter-preview.webp",
-      alt: "Wandel desktop parallel media converter interface showing batch WebP conversion queue, 10-core Apple VideoToolbox acceleration, watch folders, MCP toolbar, and image presets",
+      alt: "Wandel desktop offline media studio showing batch WebP conversion queue, 10-core Apple VideoToolbox acceleration, watch folders, MCP toolbar, and image presets",
       caption:
-        "Wandel desktop UI converting a batch queue to WebP with 10-core parallel execution, Apple VideoToolbox GPU acceleration, watch folders, custom presets, and built-in MCP controls.",
+        "Wandel desktop studio converting a batch queue with multi-core Rayon parallelism, Apple VideoToolbox GPU acceleration, watch folders, custom presets, and built-in MCP controls.",
       width: 1024,
       height: 706,
     },
     showcase: {
-      title: { lead: "Convert Images, Video, Audio & PDFs at", highlight: "Full Hardware Speed." },
+      title: { lead: "One Offline Studio for Images, Video, Audio,", highlight: "PDFs & Neural TTS." },
       summary:
-        "Zero cloud uploads. Zero file-size caps. Wandel unifies a lightweight Tauri desktop app, a scriptable headless CLI, and a sandboxed MCP server on top of one multi-core Rust engine.",
+        "Zero cloud uploads. Zero file-size caps. Wandel unifies a Rust + Tauri v2 desktop app, multi-track video editor, offline neural voiceover studio, headless CLI, and 12-tool sandboxed MCP server.",
       explorer: {
         eyebrow: "Interactive Pipeline Simulator",
         title: "Pick a Workload. Inspect CLI & MCP Execution.",
-        note: "Non-destructive output by default",
+        note: "Non-destructive output by default · v7.9.0",
         ctaLabel: "Try Pipeline Simulator",
         tablistLabel: "Select a media workload",
         presets: [
           {
             id: "webp",
-            title: "Photos → WebP Batch",
-            description: "Max 1920px width, quality 82, multi-core Rayon",
+            title: "Photos → Multi-Format + Mockup",
+            description: "Single-decode WebP + AVIF + JPG fan-out, filters & browser frames",
             tag: "SIMD",
-            panelLabel: "CLI + MCP Output // Image Batch",
-            result: "-74% Payload · 10 Cores",
-            code: `$ wandel convert ./photos --to webp --quality 82 --max-width 1920
-# Safe output: ./photos/apricot_wandel.webp (originals untouched)`,
+            panelLabel: "CLI + MCP Output // Image Studio",
+            result: "1 Decode → 3 Formats · 22 Filters",
+            code: `$ wandel convert ./photos --to webp --also avif,jpg --quality 82 --max-width 1920
+$ wandel convert shot.png --to png --filter clarendon --filter-strength 0.7 --frame-style browser_dark`,
             facts: [
-              { label: "MCP Tool", value: "wandel_pipeline (dry-run)" },
+              { label: "Lossless Meta", value: "IPTC AI Provenance + CSV" },
               { label: "Sandbox", value: "--allowed-dir ./photos" },
             ],
           },
           {
             id: "video",
-            title: "4K Video → H.265 + Reframe",
-            description: "Apple VideoToolbox GPU + 9:16 blur-pad",
+            title: "Multi-Track Video Editor & GPU",
+            description: "V1/V2/T1/A1–A2 timeline, 46+ transitions & VideoToolbox/NVENC",
             tag: "GPU",
-            panelLabel: "CLI + MCP Output // GPU Video",
-            result: "hevc_videotoolbox · EBU R128",
-            code: `$ wandel video ./raw.mov --codec hevc --gpu --reframe 9:16 --denoise
-# Encoder: Apple VideoToolbox · Loudness: -14 LUFS`,
+            panelLabel: "CLI + MCP Output // Video Studio",
+            result: "hevc_videotoolbox · Auto-Ducking",
+            code: `$ wandel video-transitions
+$ wandel video-edit ./timeline.wandelproj.json -o final_cut.mp4
+# Tracks: V1 + V2 B-Roll + T1 Titles + A1/A2 Audio · Auto GPU → CPU fallback`,
             facts: [
-              { label: "Hardware", value: "VideoToolbox / NVENC / VAAPI" },
-              { label: "Audio", value: "FFT Denoise + Normalize" },
+              { label: "Hardware", value: "VideoToolbox / NVENC / QSV / VAAPI" },
+              { label: "Audio", value: "5-Band EQ + EBU R128 + Ducking" },
+            ],
+          },
+          {
+            id: "tts",
+            title: "Offline Neural TTS & Audiobook",
+            description: "Kokoro-82M (54 HD voices) & Piper ONNX, -16 LUFS & .srt captions",
+            tag: "TTS",
+            panelLabel: "CLI + MCP Output // Offline Voiceover",
+            result: "54 HD Voices · 100% Local ONNX",
+            code: `$ wandel tts --text "Welcome to Wandel." --voice af_heart --lufs -16 -o intro.mp3
+$ wandel pdf-audiobook whitepaper.pdf -o whitepaper.mp3 --srt
+# Or click "+ Voiceover (TTS)" in Video Editor → drops onto Track A2 + T1`,
+            facts: [
+              { label: "MCP Tool", value: "wandel_tts (12th MCP tool)" },
+              { label: "Engines", value: "OS Native · Kokoro-82M · Piper" },
             ],
           },
           {
             id: "pdf",
-            title: "PDF → Scrub & Page Number",
-            description: "Strip metadata & stamp a footer in pure Rust",
+            title: "Pure-Rust PDF & AI/RAG Prep",
+            description: "Auto-crop, PDF → Markdown, offline grep, diff & redaction",
             tag: "RUST",
             panelLabel: "CLI + MCP Output // Pure-Rust PDF",
             result: "0 External Deps · Offline",
-            code: `$ wandel pdf-clean report.pdf -o clean.pdf
-$ wandel pdf-number clean.pdf -o ready.pdf --format "Page {n} of {total}"`,
+            code: `$ wandel pdf-md paper.pdf -o paper.md
+$ wandel pdf-grep "invoice" ./docs/*.pdf
+$ wandel pdf-redact contract.pdf -o redacted.pdf --box 0.1,0.2,0.5,0.08`,
             facts: [
-              { label: "Operations", value: "Merge · Split · Stamp · Scrub" },
-              { label: "MCP Start", value: "wandel mcp --allowed-dir" },
+              { label: "Operations", value: "Crop · Bookmarks · Diff · Redact" },
+              { label: "MCP Transports", value: "stdio & Local HTTP Bearer" },
             ],
           },
         ],
-        footer: { text: "Compatible with Claude Desktop, Cursor, Windsurf & Antigravity", tag: "wandel_pipeline JSON" },
+        footer: { text: "Compatible with Claude Code, Claude Desktop, OpenAI Codex & Google Antigravity", tag: "12 MCP Tools · stdio & HTTP" },
       },
     },
     highlights: [
       {
         label: "PRIVACY",
         value: "100% Offline",
-        detail: "Zero uploads, zero watermarks",
+        detail: "Zero uploads, telemetry, or caps",
       },
       {
-        label: "ACCELERATION",
-        value: "CPU + GPU",
-        detail: "Rayon, SIMD & VideoToolbox",
+        label: "ENGINE",
+        value: "Rust + GPU",
+        detail: "Rayon, SIMD, VideoToolbox & NVENC",
       },
       {
-        label: "FORMATS",
-        value: "All Media",
-        detail: "Images, Video, Audio & PDF",
+        label: "STUDIOS",
+        value: "Video · TTS · PDF",
+        detail: "Multi-track editor, 54 HD voices, pure-Rust PDF",
       },
       {
         label: "INTERFACES",
         value: "GUI · CLI · MCP",
-        detail: "Desktop, scripts & AI agents",
+        detail: "Desktop app, headless CLI & 12 MCP tools",
       },
     ],
     software: {
@@ -1404,11 +1424,13 @@ $ wandel pdf-number clean.pdf -o ready.pdf --format "Page {n} of {total}"`,
       operatingSystem: "macOS, Windows, Linux",
       programmingLanguage: ["Rust", "TypeScript"],
       featureList: [
-        "Parallel image conversion and compression for WebP, AVIF, JPEG XL, HEIC, PNG, JPG, SVG, GIF, TIFF, BMP, and ICO",
-        "GPU-accelerated video and audio transcoding via Apple VideoToolbox, NVIDIA, Intel, and AMD encoders",
-        "100% offline lossless PDF toolkit: merge, split, compress, rotate, stamp, page numbers, and metadata scrubbing",
-        "Watch folders (Auto-Wandel), menu bar background mode, custom JSON presets, and English/German UI",
-        "Headless CLI (`wandel`) and sandboxed Model Context Protocol (MCP) server with composable `wandel_pipeline` recipes",
+        "Parallel image studio for WebP, AVIF, JPEG XL, HEIC, PNG, JPG, SVG, GIF, TIFF, BMP, and ICO with single-decode multi-format fan-out, 22 pure-Rust filters, and Green Screen background swap",
+        "Complete 3-panel multi-track video editor (Track V1, V2 B-Roll/PiP, T1 styled titles, stacked A1..An audio lanes, 46+ native transitions, Ken Burns crop studio, 5-band EQ, and auto-ducking)",
+        "Offline Text-to-Speech (TTS) & Voiceover Studio with 0 MB native OS voices, Kokoro-82M Studio HD (54 voices), Piper multilingual ONNX voices, PDF-to-Audiobook, and synced .srt captions",
+        "Unified on-demand AI Model Manager for neural TTS voices and local GGUF LLMs (Qwen 2.5, Gemma 3, Phi-4 Mini) with HTTP Range pause/resume and SHA-256 verification",
+        "Lossless bulk metadata editing: IPTC AI provenance tagging for photos, Kid3-style audio tagging (lofty), and YouTube chapter markers for video with zero re-encoding",
+        "Pure-Rust offline PDF toolkit with zero external dependencies: visual page organizer, auto-crop margins, PDF-to-Markdown, offline pdf-grep, bookmarks, visual diff, and redaction",
+        "Bundled headless CLI (`wandel`) and 12-tool sandboxed Model Context Protocol (MCP) server over stdio and Local HTTP with composable `wandel_pipeline` workflows",
       ],
     },
     sections: [
@@ -1416,114 +1438,166 @@ $ wandel pdf-number clean.pdf -o ready.pdf --format "Page {n} of {total}"`,
         id: "why-wandel",
         eyebrow: "Why Wandel",
         note: "Private by Default",
-        heading: "Why Wandel: Private, High-Speed Media Processing Without Cloud Uploads",
-        body: "Online file converters force users to upload private photos, screen recordings, and confidential PDFs to slow, ad-filled servers with file-size caps. Wandel replaces dozens of single-purpose web tools with one offline desktop application, CLI, and MCP server that runs locally at full hardware speed with zero accounts or subscriptions.",
+        heading: "Why Wandel: One Private Media Studio Instead of Dozens of Cloud Tools",
+        body: "Online converters, browser video editors, PDF utilities, and voiceover apps force you to upload private photos, raw footage, and confidential documents to third-party servers with file-size limits, watermarks, and subscriptions. Wandel replaces them with one free, open-source Rust application that runs 100% locally at full hardware speed.",
         bullets: [
-          "100% private and offline execution with no file-size limits, accounts, or watermarks",
-          "Parallel execution across every CPU core plus automatic GPU detection (Apple VideoToolbox, NVIDIA, Intel, AMD)",
-          "Safe by default: writes outputs alongside originals without overwriting unless explicitly requested",
-          "Workflow automation via Watch Folders, Menu Bar / System Tray mode, clipboard paste, and Command Palette",
+          "100% offline execution: every pixel, video frame, audio track, voiceover, and PDF page stays on your machine with zero telemetry or accounts",
+          "Multi-core Rust `rayon` + SIMD processing paired with automatic GPU video encoding (Apple VideoToolbox, NVIDIA NVENC, Intel QSV, AMD VAAPI)",
+          "Non-destructive by default: outputs save alongside originals with smart rename templates (`{name}`, `{ext}`, `{date}`, `{index}`) unless overwrite is explicitly enabled",
+          "Built-in desktop automation: Watch Folders, Menu Bar / System Tray mode, clipboard paste (`⌘V`/`Ctrl+V`), Command Palette (`⌘K`), custom JSON presets, and English/German UI",
         ],
       },
       {
-        id: "media-capabilities",
-        eyebrow: "Parallel Media Engine",
-        note: "SIMD + Rayon + FFmpeg",
+        id: "image-and-metadata",
+        eyebrow: "Image Studio & Lossless Metadata",
+        note: "SIMD + Rayon + IPTC",
         bars: [
-          { label: "Wandel (Multi-Core Rayon + GPU)", value: "Full Hardware Speed", percent: 92 },
-          { label: "Browser / Cloud Converters", value: "Upload + Queue Bottleneck", percent: 25, muted: true },
+          { label: "Wandel (Multi-Core Rayon + SIMD + GPU)", value: "Full Local Hardware Speed", percent: 94 },
+          { label: "Browser / Cloud Converters", value: "Upload + Queue Bottleneck", percent: 24, muted: true },
         ],
-        heading: "Unified Image, Video, Audio & Pure-Rust PDF Toolkit",
-        body: "Wandel handles full-spectrum media pipelines in one interface: modern image formats, GPU video encoding, audio cleanup, and lossless PDF editing backed by a pure-Rust PDF stack.",
+        heading: "Parallel Image Processing, 22 Photo Filters, Green Screen & Lossless Metadata",
+        body: "Drop mixed folders of HEIC photos, screenshots, or design renders into one queue. Wandel decodes once to fan out multiple formats in parallel, applies pure-Rust filters and mockups, and edits photo, audio, and video metadata without re-encoding a single pixel or frame.",
         bullets: [
-          "Images: WebP, AVIF, JPEG XL, HEIC, PNG, JPG, target max KB sizing, screenshot beautifier, watermarks, responsive srcset bundles, and PWA icon packs",
-          "Video & Audio: H.264/H.265 MP4, VP9/AV1 WebM, fast lossless remux, social 9:16/1:1/4:5 blur-pad reframing, FFT voice denoise, and EBU R128 loudness normalization",
-          "PDF Toolkit: offline merge, split, compress, rotate, reorder, confidential diagonal stamps, page numbering, image extraction, and metadata scrubbing",
+          "All modern & legacy formats: PNG, JPG, WebP, AVIF, JPEG XL, HEIC, SVG, GIF, TIFF, BMP, and ICO, with single-decode multi-format fan-out (`--also avif,jpg`) and exact target `<= KB` sizing",
+          "22 parallel pure-Rust photo filters with `0%–100%` strength blending, live 64-bin luminance histogram, Auto-Levels, Duotone presets, and Green Screen background removal & replacement (`--remove-bg`, `--replace-bg`)",
+          "Mockups & dev utilities: macOS Light/Dark Browser and Polaroid frames, drag-to-place watermarks, labeled contact sheets, visual pixel diff, responsive `srcset` + HTML, PWA icon packs, and dHash duplicate finder",
+          "Lossless metadata & AI provenance: bulk photo EXIF/IPTC AI provenance tagging (`wandel image-meta-write`, CSV export/import, `image-auto-detect-ai`), Kid3-style lossless audio tagging (`lofty` for ID3v2/FLAC/M4A/Opus), and video YouTube chapter markers",
         ],
       },
       {
-        id: "cli-and-automation",
-        eyebrow: "Headless CLI",
-        note: "Batch Scripts & CI",
-        heading: "Headless CLI for Batch Scripts & CI Pipelines",
-        body: "For automated developer workflows, build pipelines, and terminal power users, the standalone `wandel` CLI exposes the same parallel Rust conversion engine without launching a GUI.",
+        id: "video-editor-studio",
+        eyebrow: "Multi-Track Video Editor",
+        note: "V1 · V2 · T1 · A1–An",
+        heading: "Pro 3-Panel Multi-Track Video Editor & Broadcast Audio Mastering",
+        body: "Wandel includes a full non-linear desktop video editor built on the same Rust + FFmpeg core. Arrange clips on a proportional time-scaled timeline with movable studio dividers, cursor-centered zoom, magnetic snapping, live preview guides, and automatic GPU-to-CPU export fallback.",
         bullets: [
-          "Batch-convert image directories to WebP or AVIF with width and quality constraints",
-          "Losslessly scrub identifying metadata and add formatted page numbers to PDFs",
-          "Reusable custom presets and deterministic outputs suitable for CI/CD asset pipelines",
+          "Multi-track timeline: Track V1 (trim, split, drag-to-reorder, freeze frame, reverse, rotate/flip, 46+ native transitions), Track V2 (B-Roll, Picture-in-Picture & logo overlays), and Track T1 (pure-Rust `resvg` styled titles, captions & lower-thirds)",
+          "Direct-drag Crop Studio with Fit, Crop to Fill, and Ken Burns start/end keyframes, plus 9:16/1:1/4:5 social blur-pad reframing, Rule of Thirds grid, and 9:16 Safe Zone overlays",
+          "Stacked multi-lane audio (`A1`, `A2`, ...): zero-dialog inline Detach Audio with 80-bin RMS waveforms, draggable fade handles & volume lines, 5-band Voice Equalizer + live 32-bar spectrum, auto-ducking (`sidechaincompress`), and Combine Audio",
+          "Production reliability: pre-flight timeline and stream-signature validation, instant lossless remux (`-c copy`), EBU R128 loudness normalization, FFT voice denoise, auto-trim silence, and auto-save draft recovery",
+        ],
+      },
+      {
+        id: "offline-tts-and-ai",
+        eyebrow: "Offline Neural TTS & AI Models",
+        note: "Kokoro-82M · Piper · GGUF",
+        heading: "Offline Text-to-Speech (TTS), Voiceovers & On-Demand Local AI Model Manager",
+        body: "Generate natural voiceovers and audiobooks without sending scripts or documents to cloud voice APIs. Wandel combines zero-setup native OS voices with downloadable neural ONNX models and a unified local AI model manager that runs 100% offline once fetched.",
+        bullets: [
+          "Two-tier offline speech engine: 0 MB instant native OS voices (macOS `say`, Windows SAPI, Linux `espeak-ng`) plus Kokoro-82M Studio HD (54 multi-language speakers via `sherpa-onnx`) and multilingual Piper ONNX voices (`en`, `de`, `fa`, `fr`, `es`)",
+          "Visual Voice Browser with 1-click audition, speaking speed (0.5x–2.0x), pitch shift (-6 to +6 semitones), EBU R128 (-16 LUFS) mastering, MP3/WAV/M4A/FLAC/OGG export, calibrated .srt subtitles, and PDF-to-Audiobook",
+          "Direct Video Editor integration: click `+ Voiceover (TTS)` inside the Video Editor to drop generated narration straight onto Audio Line `A2` at the playhead with optional synced captions on Track `T1`",
+          "Unified On-Demand AI Model Manager for neural TTS voices and quantized local GGUF LLMs (Qwen 2.5 3B, Gemma 3 4B, Phi-4 Mini 3.8B) with configurable source URL, Hugging Face/GitHub fallback, HTTP Range pause/resume, live MB/s + ETA telemetry, and SHA-256 verification",
         ],
         codeBlock: {
-          title: "Common Wandel CLI commands",
-          code: `# Batch-convert a folder of photos to WebP (max 1920px wide)
-wandel convert ./photos --to webp --quality 82 --max-width 1920
+          title: "Offline TTS, PDF-to-Audiobook & Local AI Model CLI",
+          code: `# Synthesize offline neural voiceover with EBU R128 loudness mastering
+wandel tts --text "Ship faster with 100% offline media tools." --voice af_heart --lufs -16 -o intro.mp3
 
-# Losslessly scrub metadata and add page numbers to a PDF
-wandel pdf-clean report.pdf -o clean.pdf
-wandel pdf-number clean.pdf -o ready.pdf --format "Page {n} of {total}"`,
+# Turn a PDF document into an audiobook with synced .srt subtitles
+wandel pdf-audiobook paper.pdf -o paper.mp3 --srt
+
+# Inspect or download on-demand TTS voices and local GGUF LLMs
+wandel tts-voices && wandel ai-models`,
         },
       },
       {
-        id: "mcp-server",
-        eyebrow: "MCP Server",
-        note: "Sandboxed for AI Agents",
-        heading: "Sandboxed Model Context Protocol (MCP) Server for AI Agents",
-        body: "Wandel ships with a built-in Model Context Protocol server (`wandel mcp`) so AI assistants such as Claude Desktop, Cursor, Windsurf, and Antigravity can convert, resize, compress, and process local media safely through parallel tool execution and multi-step composable pipelines.",
+        id: "pdf-toolkit",
+        eyebrow: "Pure-Rust PDF Toolkit",
+        note: "Zero External Dependencies",
+        heading: "100% Offline Pure-Rust PDF Toolkit for Documents & AI/RAG Workflows",
+        body: "No Ghostscript, no Poppler, and no Acrobat required. Wandel's pure-Rust PDF stack handles everyday document cleanup alongside AI-ready Markdown export, offline text search, visual diffs, and redaction.",
         bullets: [
-          "Directory sandboxing via `--allowed-dir` so AI agents can only access approved folders",
-          "Dry-run previews and safe non-destructive defaults before writing files",
-          "Multi-step composable `wandel_pipeline` JSON recipes for chaining transforms in a single call",
-          "Pre-filled MCP client config available directly from the Wandel Desktop toolbar",
+          "Visual page organizer with drag-and-drop reordering, per-page rotation, duplication, deletion, and smart page keywords (`reverse`, `odd`, `even`, `1-3, 7, 10-12`)",
+          "AI & search workflows: export PDF to Markdown (.md) for RAG pipelines, extract plain text, and run offline pdf-grep across entire document folders",
+          "Document verification & privacy: lossless auto-crop margins, PDF bookmarks (pdf-set-bookmarks), visual PDF diff, permanent box redaction (pdf-redact), and metadata scrubbing",
+          "Scan assembly & essentials: lossless blank page remover, duplex PDF interleaver, 2-up side-by-side layout, dark-mode PDF, merge/split/compress, diagonal stamps, page numbering, and embedded image extraction",
         ],
         codeBlock: {
-          title: "Start sandboxed Wandel MCP server",
-          code: `# Run headless MCP server restricted to a specific media directory
-wandel mcp --allowed-dir ~/Documents/media`,
+          title: "Pure-Rust PDF CLI workflows",
+          code: `# Auto-crop margins, add bookmarks, and export Markdown for RAG
+wandel pdf-crop scan.pdf -o cropped.pdf
+wandel pdf-set-bookmarks cropped.pdf -o bookmarked.pdf --bookmark "1:Introduction" --bookmark "4:Chapter 1"
+wandel pdf-md bookmarked.pdf -o paper.md
+
+# Search across PDFs offline, visually diff revisions, and redact sensitive regions
+wandel pdf-grep "invoice" ./docs/*.pdf
+wandel pdf-diff v1.pdf v2.pdf -o diff.pdf
+wandel pdf-redact contract.pdf -o redacted.pdf --box 0.1,0.2,0.5,0.08`,
+        },
+      },
+      {
+        id: "mcp-and-cli",
+        eyebrow: "Headless CLI & 12-Tool MCP Server",
+        note: "Sandboxed for AI Agents",
+        heading: "Headless CLI & 12-Tool Sandboxed MCP Server for AI Agents",
+        body: "Every conversion, metadata edit, PDF operation, video render, and TTS voiceover runs through the same headless `wandel` Rust binary—giving CI pipelines and AI agents (Claude Code, Claude Desktop, OpenAI Codex, and Google Antigravity) full local media superpowers without ever launching a GUI window.",
+        bullets: [
+          "12 batch-first MCP tools (including `wandel_tts` and multi-step composable `wandel_pipeline` JSON recipes) with 100% Rust engine parity",
+          "Dual transports: `stdio` for desktop/CLI agents and Local HTTP (`--http 127.0.0.1:3847 --token <secret>`) with bearer authentication",
+          "Strict directory sandboxing via `--allowed-dir`, dry-run previews, non-destructive output defaults, and inline base64 chat attachment support (`inputBase64` / `returnBase64`)",
+          "Dedicated setup guides and one-click MCP configs for Claude Code, Claude Desktop, OpenAI Codex, and Google Antigravity",
+        ],
+        codeBlock: {
+          title: "Batch CLI & Sandboxed MCP Server",
+          code: `# Fan-out photos to WebP + AVIF + JPG and tag lossless IPTC AI provenance
+wandel convert ./photos --to webp --also avif,jpg --quality 82 --max-width 1920
+wandel image-meta-write ./renders/*.png --creator "Studio" --digital-source trained_algorithmic_media --strip-gps
+
+# Start sandboxed MCP server (stdio or authenticated Local HTTP)
+wandel mcp --allowed-dir ~/Documents/media
+wandel mcp --http 127.0.0.1:3847 --token my-secret --allowed-dir ~/Documents/media`,
         },
       },
       {
         id: "architecture",
         eyebrow: "Architecture & Releases",
-        note: "Rust Workspace + Tauri",
+        note: "Rust Workspace + Tauri v2",
         platforms: [
-          { os: "macos", label: "macOS", title: "Apple Silicon + Intel", detail: "VideoToolbox H.264/HEVC" },
-          { os: "windows", label: "Windows", title: "64-bit Native", detail: "NVIDIA, Intel & AMD encoders" },
-          { os: "linux", label: "Linux", title: "AppImage · .deb · .rpm", detail: "Hardware encoders & multi-core" },
+          { os: "macos", label: "macOS", title: "Apple Silicon + Intel", detail: "Universal .dmg, bundled CLI & VideoToolbox GPU" },
+          { os: "windows", label: "Windows", title: "64-bit Native", detail: ".exe/.msi + Scoop, NVIDIA NVENC, Intel QSV & AMD" },
+          { os: "linux", label: "Linux", title: "AppImage · .deb · .rpm", detail: "Standalone CLI binary, VAAPI & multi-core Rayon" },
         ],
-        heading: "Rust, SIMD, Rayon & GPU Hardware Architecture",
-        body: "Wandel separates its high-throughput Rust processing crates from the TypeScript + Tauri desktop shell. Image pipelines combine SIMD and Rayon thread pools, video encoding dynamically selects platform hardware encoders via local FFmpeg sidecars, and PDF operations run natively in pure Rust.",
+        heading: "Rust Workspace, Tauri v2, Bundled CLI Sidecar & Cross-Platform Releases",
+        body: "Wandel separates its core Rust processing crates (`wandel-core`, `wandel-cli`, and the Tauri v2 shell) from the React 19 + TypeScript desktop UI. Launching the macOS app automatically symlinks `~/.local/bin/wandel` to the bundled headless CLI sidecar, while standalone CLI binaries and SHA-256 verified installers ship alongside every GitHub release.",
         bullets: [
-          "Multi-crate Rust workspace with strict Clippy lints and automated test coverage",
-          "Native hardware acceleration including Apple VideoToolbox (`h264_videotoolbox` / `hevc_videotoolbox`)",
-          "Cross-platform release builds for macOS (Apple Silicon & Intel), Windows, and Linux",
-          "Open-source MIT repository: github.com/meghrazchi/wandel",
+          "Multi-crate Rust workspace verified with strict `cargo clippy --workspace --all-targets -- -D warnings`, full Rust test suite, and frontend test coverage",
+          "Automatic hardware video encoder selection (`h264_videotoolbox`, `hevc_videotoolbox`, NVENC, QSV, VAAPI) with safe CPU fallback",
+          "Desktop installers (`.dmg`, `.exe`, `.msi`, `.AppImage`, `.deb`, `.rpm`), standalone headless CLI archives, Homebrew Cask, Scoop manifest, and SHA-256 one-line installer",
+          "Open-source MIT repository and release archive: github.com/meghrazchi/wandel",
         ],
       },
     ],
     faqs: [
       {
-        question: "Does Wandel upload my images, videos, or PDFs to the cloud?",
+        question: "Does Wandel upload my images, videos, voiceovers, or PDFs to the cloud?",
         answer:
-          "No. Wandel runs 100% locally and offline on your computer. Your files never leave your machine, and there are no accounts, tracking, or file-size limits.",
+          "No. Wandel runs 100% locally and offline on your computer. Even optional neural TTS voices and local GGUF LLMs are downloaded once on demand (with SHA-256 verification) and then execute completely offline with zero telemetry, accounts, or file-size caps.",
       },
       {
-        question: "Which operating systems and GPUs does Wandel support?",
+        question: "What can Wandel's built-in multi-track video editor do?",
         answer:
-          "Wandel runs natively on macOS (Apple Silicon and Intel), Windows (64-bit), and Linux (AppImage, .deb, .rpm), with automatic GPU hardware acceleration for Apple VideoToolbox, NVIDIA, Intel, and AMD.",
+          "Wandel includes a 3-panel non-linear video editor with Track V1 clips (46+ native transitions, freeze frame, reverse, Ken Burns & direct-drag crop studio), Track V2 B-Roll and Picture-in-Picture overlays, Track T1 styled titles and captions, and stacked multi-lane audio with inline Detach Audio, 5-band Voice EQ, auto-ducking, and direct TTS voiceovers.",
       },
       {
-        question: "How does Wandel work with AI assistants through MCP?",
+        question: "How does offline Text-to-Speech (TTS) and PDF-to-Audiobook work?",
         answer:
-          "Run `wandel mcp --allowed-dir <folder>` (or copy the pre-filled config from Wandel Desktop) to connect Claude Desktop, Cursor, Windsurf, or Antigravity with directory sandboxing, dry-run previews, and multi-step pipelines.",
+          "Wandel supports 0 MB instant native OS voices (macOS say, Windows SAPI, Linux espeak-ng) as well as downloadable Kokoro-82M Studio HD (54 voices) and multilingual Piper ONNX voices. You can export mastered MP3/WAV/FLAC audio with calibrated .srt subtitles, convert PDFs into audiobooks, or drop narration straight onto Track A2 in the Video Editor.",
       },
       {
-        question: "Will Wandel overwrite my original files?",
+        question: "Which operating systems and GPU hardware encoders does Wandel support?",
         answer:
-          "No. By default, Wandel saves converted files alongside your originals without overwriting them unless you explicitly enable overwrite or safe Trash-originals mode.",
+          "Wandel runs natively on macOS (Apple Silicon and Intel), Windows (64-bit), and Linux (AppImage, .deb, .rpm), with automatic GPU hardware acceleration for Apple VideoToolbox, NVIDIA NVENC, Intel QSV, and AMD VAAPI plus safe CPU fallback.",
       },
       {
-        question: "Is Wandel free and open source?",
+        question: "How do AI agents like Claude Code, Codex, and Antigravity connect to Wandel MCP?",
         answer:
-          "Yes. Wandel is open source under the MIT License on GitHub and completely free to use across Desktop, CLI, and MCP.",
+          "Run `wandel mcp --allowed-dir <folder>` for stdio or `wandel mcp --http 127.0.0.1:3847 --token <secret> --allowed-dir <folder>` for Local HTTP. It exposes 12 sandboxed, batch-first tools (including `wandel_tts` and `wandel_pipeline`) with dry-run previews and inline base64 attachment support.",
+      },
+      {
+        question: "Is Wandel free, open source, and safe for original files?",
+        answer:
+          "Yes. Wandel is MIT-licensed and free for personal and commercial use on GitHub. By default it is non-destructive, saving outputs alongside your originals unless you explicitly enable overwrite or safe Trash-originals mode.",
       },
     ],
   },
@@ -1764,27 +1838,28 @@ docker compose up -d`,
   },
   {
     path: "/projects/concord",
-    metadataTitle: "Concord: Unified Email Infrastructure, Mail Core & MCP",
+    metadataTitle: "Concord: Unified Go Email Infrastructure, Inboxes & MCP",
     metaDescription:
-      "Multi-tenant Go email platform unifying transactional API, SMTP relay, business inboxes, automated DNS, and safe AI agent MCP behind one zero-spam Mail Core.",
+      "Multi-tenant Go email platform (v0.7.1) unifying <1s transactional API, SMTP relay, IMAP/POP3/JMAP business inboxes, automated DNS, and a safe OAuth 2.1 MCP server.",
     keywords: [
       "Concord email platform",
       "transactional email API Go",
       "self-hosted SMTP relay",
-      "business email infrastructure",
+      "business email infrastructure IMAP JMAP",
       "MCP email server for AI agents",
       "KumoMTA Stalwart Go architecture",
       "zero spam email deliverability",
-      "automated DKIM SPF DMARC DNS",
-      "multi-tenant PostgreSQL RLS email",
+      "automated DKIM SPF DMARC BIMI DNS",
+      "multi-tenant PostgreSQL 18 RLS email",
       "ConnectRPC NATS JetStream",
+      "SLSA Level 3 Go email server",
     ],
-    heading: "Concord - One Email Core for Transactional, AI & Marketing Mail",
+    heading: "Concord - One Email Core for Transactional, Business Inboxes, AI & Marketing Mail",
     intro:
-      "Concord is a multi-tenant Go email platform built around a single, auditable Mail Core. Instead of stitching together separate vendors for transactional APIs, SMTP relays, business mailboxes, and AI agents, Concord routes every message through one zero-spam policy engine with dedicated priority lanes, automated DNS and DKIM rotation, and primary-inbox deliverability by construction.",
-    updatedAt: "2026-12-11",
+      "Concord is a multi-tenant Go email platform built around a single, auditable Mail Core. Instead of stitching together separate vendors for transactional APIs, SMTP relays, business mailboxes, and AI agents, Concord routes every message through one zero-spam policy engine with dedicated priority lanes, automated DNS and DKIM rotation, sub-50 ms search, and primary-inbox deliverability by construction.",
+    updatedAt: "2026-12-17",
     repositoryUrl: "https://github.com/meghrazchi/concord",
-    tags: ["Go", "ConnectRPC", "PostgreSQL 18", "NATS JetStream", "KumoMTA", "Stalwart", "MCP Server", "Kubernetes"],
+    tags: ["Go 1.26+", "ConnectRPC", "PostgreSQL 18", "NATS JetStream", "KumoMTA", "Stalwart", "MCP Server", "Kubernetes"],
     icon: {
       src: "/projects/concord/concord-app-icon.webp",
       alt: "Concord unified email platform logo",
@@ -1795,25 +1870,25 @@ docker compose up -d`,
       src: "/projects/concord/concord-email-platform-preview.webp",
       alt: "Concord platform interface illustrating Transactional, AI Emails, and Marketing traffic converging through the Zero-spam Policy Core to a Primary Inbox receipt delivered in 310ms",
       caption:
-        "One email core for every purpose: transactional, AI agent, and marketing lanes converge through Concord's Zero-spam Policy Core for predictable primary-inbox delivery.",
+        "One email core for every purpose: transactional, AI agent, business inbox, and marketing lanes converge through Concord's Zero-spam Policy Core for predictable primary-inbox delivery.",
       width: 1024,
       height: 531,
     },
     showcase: {
       title: { lead: "One Email Core.", highlight: "Every Purpose. Built for the Primary Inbox." },
       summary:
-        "Unify transactional APIs, SMTP submission, business inboxes, marketing lanes, and AI agent MCP tools behind a single Go Mail Core with automated DNS, reputation isolation, and sub-35 ms intake.",
+        "Unify sub-second transactional APIs, streaming SMTP submission, IMAP/POP3/JMAP business inboxes, automated DNS, and OAuth 2.1 AI agent MCP tools behind one lightweight Go Mail Core.",
       explorer: {
         eyebrow: "Interactive Mail Core Explorer",
         title: "Pick a Path. Trace How Every Email Reaches the Inbox.",
-        note: "Every channel converges on concord-core",
+        note: "Every channel converges on concord-core · v0.7.1",
         ctaLabel: "Explore the Mail Core",
         tablistLabel: "Select a Concord delivery path",
         presets: [
           {
             id: "transactional",
             title: "Transactional API",
-            description: "Sub-second OTPs, receipts & password resets",
+            description: "Sub-second OTPs, receipts & sandbox magic test recipients",
             tag: "REST",
             panelLabel: "Priority Lane // Transactional API",
             result: "p99 < 35 ms Intake",
@@ -1823,16 +1898,16 @@ docker compose up -d`,
   -d '{"from":"billing@acme.com","to":["ana@example.org"],"template_slug":"receipt"}'
 → 202 {"message_id":"msg_01JE…","status":"queued"}`,
             facts: [
-              { label: "Lane", value: "Isolated priority queue" },
-              { label: "Webhooks", value: "Signed + DLQ replay" },
+              { label: "Sandbox", value: "bounce@ · complaint@ · defer@" },
+              { label: "Webhooks", value: "Signed + DLQ + 1-click replay" },
             ],
           },
           {
             id: "mcp",
             title: "AI Agents via MCP",
-            description: "OAuth 2.1 scoped tools with send budgets",
+            description: "OAuth 2.1 scoped tools, send budgets & CI-verified conformance",
             tag: "MCP",
-            panelLabel: "Agent Gateway // concord-mcp",
+            panelLabel: "Agent Gateway // concord-mcp (Phase 5 Built)",
             result: "Prompt-Injection Safe",
             code: `$ claude mcp add --transport http concord https://mcp.concord.example/mcp
 # Also exports GET /v1/tools?format=anthropic|openai
@@ -1840,20 +1915,21 @@ docker compose up -d`,
 → untrusted-content wrapping + full audit trail via concord-core`,
             facts: [
               { label: "Transport", value: "Streamable HTTP + stdio" },
-              { label: "Guardrails", value: "Budgets + audit log" },
+              { label: "Status", value: "Conformance & E2E pass in CI" },
             ],
           },
           {
             id: "smtp",
-            title: "SMTP Relay & Inboxes",
-            description: "TLS submission + IMAP/JMAP/Webmail PWA",
+            title: "SMTP Relay & Business Inboxes",
+            description: "TLS submission + IMAP/POP3/JMAP + <90 KB webmail PWA",
             tag: "SMTP",
             panelLabel: "Submission & Mailboxes // Stalwart + Go",
             result: "Zero-Spam Both Ways",
             code: `$ swaks --server localhost:5870 --tls --auth PLAIN \\
+  --auth-user apikey --auth-password "$CONCORD_SMTP_KEY" \\
   --from billing@acme.test --to ana@example.test
-→ streaming Go SMTP with smuggling protection (465/587)
-→ IMAP/POP3/JMAP mailboxes + <90 KB webmail PWA + <45 ms search`,
+→ streaming Go SMTP (465/587) with smuggling protection
+→ IMAP/POP3/JMAP + shared mailboxes + Sieve + <45 ms Meilisearch`,
             facts: [
               { label: "Search", value: "Meilisearch (p99 < 45 ms)" },
               { label: "Inbound", value: "ClamAV + JSON parse routes" },
@@ -1862,12 +1938,12 @@ docker compose up -d`,
           {
             id: "deliverability",
             title: "Policy Core & Auto DNS",
-            description: "DKIM rotation, IP pools & bounce breakers",
+            description: "90-day DKIM rotation, BIMI, IP pools & bounce breakers",
             tag: "CORE",
             panelLabel: "Deliverability // concord-core + KumoMTA",
             result: "Primary Inbox by Design",
-            code: `# 50+ DNS providers via libdns + DNSControl + 90-day DKIM rotation
-→ aligned SPF + dual DKIM (RSA & Ed25519) + DMARC + MTA-STS
+            code: `# Cloudflare, Route 53, Azure, DigitalOcean, Hetzner + Domain Connect
+→ aligned SPF + dual DKIM (RSA & Ed25519) + DMARC + DNSSEC + DANE + BIMI
 → NATS JetStream fair-share lanes → KumoMTA per-ISP shaping
 → circuit breakers pause domains >4% bounce or >0.08% complaint`,
             facts: [
@@ -1876,7 +1952,7 @@ docker compose up -d`,
             ],
           },
         ],
-        footer: { text: "Transactional API, SMTP relay, business inboxes, and native MCP on one Go core", tag: "MIT Open Source" },
+        footer: { text: "Transactional API, SMTP relay, business inboxes, and CI-verified MCP on one Go core", tag: "MIT · v0.7.1" },
       },
     },
     highlights: [
@@ -1893,12 +1969,12 @@ docker compose up -d`,
       {
         label: "DELIVERABILITY",
         value: "Zero-Spam Core",
-        detail: "Dual DKIM, isolated IP pools, auto circuit breakers",
+        detail: "Dual DKIM, isolated IP pools, auto breakers",
       },
       {
         label: "AI AGENTS",
         value: "Native MCP",
-        detail: "OAuth 2.1, send budgets, prompt-injection wrapping",
+        detail: "OAuth 2.1, send budgets, CI-verified E2E",
       },
     ],
     software: {
@@ -1907,12 +1983,12 @@ docker compose up -d`,
       operatingSystem: "Linux, macOS, Windows (Kubernetes / Docker)",
       programmingLanguage: ["Go", "TypeScript"],
       featureList: [
-        "Separated Go Mail Core (concord-core) with Protobuf + ConnectRPC API-first contracts",
-        "Dedicated transactional API and streaming SMTP relay (465/587) with idempotency and signed webhooks",
-        "Business inboxes via Stalwart (IMAP, POP3, JMAP, MX) with <90 KB webmail PWA and sub-45 ms Meilisearch",
-        "Native MCP server (Streamable HTTP & stdio) and OpenAI/Anthropic tool-calling export with OAuth 2.1 send budgets",
-        "One-click automated DNS across 50+ providers with 90-day zero-touch DKIM rotation and 6-hour drift detection",
-        "PostgreSQL 18 Row-Level Security tenancy, NATS JetStream fair-share queues, KumoMTA shaping, and OpenTelemetry tracing",
+        "Separated Go 1.26+ Mail Core (concord-core) with Protobuf + ConnectRPC API-first contracts and Buf breaking-change checks",
+        "Sub-second transactional API (idempotency keys, sandbox magic recipients, signed webhooks with DLQ replay) and streaming SMTP relay (465/587) with smuggling protection",
+        "Business inboxes via Stalwart (IMAP, POP3, JMAP, MX) with shared team mailboxes, Sieve rules, aliases, inbound JSON parse routes, ClamAV scanning, <90 KB webmail PWA, and <45 ms Meilisearch",
+        "CI-verified native MCP server (Streamable HTTP & stdio) and OpenAI/Anthropic tool-calling export with OAuth 2.1 send budgets and prompt-injection wrapping",
+        "Automated DNS for Cloudflare, Route 53, Azure, DigitalOcean, and Hetzner plus Domain Connect, 90-day CNAME-delegated DKIM rotation, 6-hour drift detection, DNSSEC, DANE, MTA-STS, and BIMI",
+        "PostgreSQL 18 Row-Level Security tenancy, NATS JetStream fair-share queues, KumoMTA per-ISP shaping, OpenTelemetry tracing, and SLSA Level 3 signed releases",
       ],
     },
     sections: [
@@ -1920,60 +1996,73 @@ docker compose up -d`,
         id: "value-proposition",
         eyebrow: "Product & Positioning",
         note: "One Email Core. Every Purpose.",
-        heading: "Why Concord: Replacing Fragmented Email Stacks",
-        body: "Most organizations are forced to stitch together a transactional email API, a legacy SMTP relay, business mailboxes, and ad-hoc AI agent integrations, then spend weeks configuring DNS and only discover deliverability problems when customers complain. Concord consolidates every email workload onto one platform so transactional receipts, marketing campaigns, team mailboxes, and AI-generated messages all inherit the same deliverability guarantees and audit trail.",
+        heading: "Why Concord: Replacing Fragmented Email Stacks With One Zero-Spam Core",
+        body: "Most organizations stitch together a transactional email API, a legacy SMTP relay, business mailboxes, and ad-hoc AI agent scripts—then spend weeks debugging DNS and only discover spam problems when customers complain. Concord routes every outbound and inbound message through one auditable Mail Core so every channel inherits the same deliverability, reputation isolation, and policy guarantees.",
         bullets: [
-          "Priority transactional lanes ensure OTPs, invoices, and password resets are never delayed by bulk campaigns",
-          "One-click domain onboarding across 50+ DNS providers (Cloudflare, Route 53, Hetzner, Azure, Google) with 90-day zero-touch DKIM rotation",
-          "Reputation isolation across probation, transactional, marketing, and dedicated IP pools with automated warmup and per-ISP shaping",
-          "Verified every 30 minutes via DNSBL monitoring and automated seed-inbox placement tests that gate deployments",
+          "Dedicated transactional priority lanes keep OTPs, invoices, and password resets sub-second even during million-recipient marketing sends",
+          "Built-in sandbox mode with magic test recipients (bounce@, complaint@, defer@) and signed webhooks for delivered, bounced, complained, opened, clicked, and inbound_parsed events",
+          "Reputation isolation across probation, transactional, marketing, and dedicated IP pools with automated warmup, per-ISP shaping, and RFC 8058 one-click unsubscribe",
+          "Verified every 30 minutes via DNSBL monitoring and automated seed-inbox placement tests that block deployments if inbox placement regresses",
+        ],
+      },
+      {
+        id: "inboxes-and-dns",
+        eyebrow: "Business Inboxes & Automated DNS",
+        note: "Stalwart + Meilisearch + DNSControl",
+        heading: "Full Business Inboxes, Sub-50 ms Search & Zero-Touch DNS Automation",
+        body: "Concord pairs Stalwart's purpose-built mail server with a fast React 19 + MJML webmail PWA and automated DNS management across major providers. Even webmail-sent mail routes through concord-core policy, so a compromised mailbox password cannot turn a domain into a spam cannon.",
+        bullets: [
+          "Complete mailbox suite: IMAP, POP3, JMAP, and MX on custom domains with shared team mailboxes, Sieve filtering rules, aliases, app passwords, and retention/export controls",
+          "Fast mobile webmail PWA (< 90 KB entry) with Meilisearch full-text search (p99 < 45 ms) supporting structured queries like from:stripe.com has:attachment type:pdf",
+          "Inbound parse routes convert reply+*@tickets.example.com into clean JSON webhooks, with ClamAV virus scanning on every attachment and lookalike-domain warnings",
+          "Automated DNS provisioning (Cloudflare, Route 53, Azure, DigitalOcean, Hetzner, Domain Connect), 90-day CNAME-delegated DKIM rotation, 6-hour authoritative drift checks, plus DNSSEC, DANE, MTA-STS, TLS-RPT, and BIMI",
         ],
       },
       {
         id: "architecture",
         eyebrow: "Technical Architecture",
-        note: "Go 1.26 + ConnectRPC + KumoMTA + Stalwart",
-        heading: "Separated Mail Core & Stateless Go Adapters",
-        body: "Concord is architected around a strict single-owner core (concord-core) that holds tenant data, policy decisions, suppression lists, templates, and message lifecycle state. All ingress surfaces (concord-api, concord-smtp, concord-mcp, concord-inbox, concord-dns, and concord-worker) run as thin, stateless Go adapters speaking Protobuf + ConnectRPC over zero-trust mTLS.",
+        note: "Go 1.26+ · ConnectRPC · KumoMTA",
+        heading: "Separated Mail Core, Stateless Go Adapters & Local End-to-End Stack",
+        body: "Concord enforces a strict single-owner core (concord-core) that owns tenant data, policy decisions, suppression lists, templates, and message lifecycle state. Every ingress surface (concord-api, concord-smtp, concord-mcp, concord-inbox, concord-dns, concord-worker) is a thin, stateless Go adapter speaking Protobuf + ConnectRPC over zero-trust mTLS, documented across 30 Architecture Decision Records.",
         bullets: [
           "Purpose-built mail engines: KumoMTA for high-throughput outbound shaping and Stalwart for MX, IMAP, POP3, and JMAP mailboxes",
           "Data & queuing layer: PostgreSQL 18 (CloudNativePG) with kernel-enforced Row-Level Security, sqlc + pgx, NATS JetStream fair-share queues, and Valkey rate limits",
-          "Fast inbox search & storage: Meilisearch (p99 < 45 ms), SeaweedFS (S3-compatible blob store), ClamAV attachment scanning, and a < 90 KB React 19 + MJML webmail PWA",
-          "Lightweight static binaries built with ko on Chainguard distroless images (10–25 MB container size, < 40 MB idle RSS, < 300 ms cold start)",
+          "Lightweight static binaries built with ko on Chainguard distroless images: 10–25 MB container size, < 40 MB idle RSS, < 300 ms cold start, and p99 < 35 ms send intake",
+          "Full local stack runs real end-to-end mail flows across REST API (:8080), MCP (:8081/mcp), SMTP submission (:5870 STARTTLS / :4650 TLS), and Mailpit (:8025), with optional KumoMTA and Stalwart + ClamAV overlays",
         ],
         codeBlock: {
-          title: "Run the Concord stack locally and execute E2E mail flows",
+          title: "Run the Concord stack locally and verify API, SMTP & MCP end to end",
           code: `git clone https://github.com/meghrazchi/concord && cd concord
 make setup      # install git hooks
 make test       # unit tests with Go race detector
-make dev        # build images with ko and start Docker Compose stack
+make dev        # build images with ko and start Docker Compose stack (KUMO=1 for KumoMTA)
 make e2e        # verify API, SMTP, and MCP mail flows end to end`,
         },
       },
       {
         id: "ai-mcp",
         eyebrow: "AI Agent Integration",
-        note: "MCP + OAuth 2.1",
-        heading: "Safe Email Infrastructure for AI Agents (MCP & Tool Calling)",
-        body: "Giving AI agents raw SMTP credentials or unrestricted email API keys is a major security risk. Concord ships a native Model Context Protocol (MCP) server built on the official Go MCP SDK (supporting Streamable HTTP and stdio) alongside a ready-to-use OpenAI and Anthropic tool-calling export, enforcing hard safety boundaries inside the Mail Core.",
+        note: "Phase 5 Built · OAuth 2.1",
+        heading: "CI-Verified MCP Server & Tool Calling for Safe AI Email Workflows",
+        body: "Giving AI agents raw SMTP credentials or unrestricted email API keys creates an immediate spam and prompt-injection blast radius. Concord's Phase 5 MCP gateway (built on the official Go MCP SDK with conformance and E2E agent-loop tests passing in CI) enforces hard safety boundaries directly inside the Mail Core.",
         bullets: [
-          "OAuth 2.1 authentication with finely scoped tokens and per-token send budgets",
-          "No bulk-send tool exposed to agents, eliminating runaway loop and mass-spam blast radius",
-          "Untrusted inbound email content wrapped against prompt injection before reaching agent context",
-          "Every agent tool invocation passes through concord-core policy checks and writes to an immutable audit trail",
+          "Native MCP server over Streamable HTTP and stdio, plus GET /v1/tools?format=anthropic|openai for direct OpenAI and Anthropic tool-calling loops",
+          "OAuth 2.1 authentication with finely scoped tokens and strict per-token send budgets",
+          "No bulk-send tool exposed to AI agents, preventing runaway loops from triggering mass-spam incidents",
+          "Untrusted inbound email content is wrapped against prompt injection before reaching agent context, with every tool call logged to an immutable audit trail",
         ],
       },
       {
         id: "security-and-ops",
-        eyebrow: "Security, GitOps & Observability",
-        note: "Zero-Trust Cloud-Native",
-        heading: "Zero-Trust Security, Deliverability Guards & End-to-End Tracing",
-        body: "Concord treats security and observability as first-class platform contracts. Inside Kubernetes on Talos Linux (no SSH), Cilium and Istio ambient mTLS enforce SPIFFE identities and per-RPC allow lists, while automated CI/CD and GitOps pipelines handle signed SLSA Level 3 releases, canary rollouts, and DNS-as-code.",
+        eyebrow: "Security, GitOps & Automated Delivery",
+        note: "SLSA Level 3 · Zero-Trust",
+        heading: "Zero-Trust Security, Self-Healing Deliverability & 7 Automated Pipelines",
+        body: "Concord runs on self-managed Kubernetes over Talos Linux (no SSH) with Cilium, Istio ambient mTLS, SPIFFE identities, and per-RPC allow lists. Seven GitHub Actions workflows automate linting, security scanning, E2E SLO smoke tests, SLSA Level 3 signed releases, GitOps canary rollouts, DNS-as-code, and 30-minute deliverability verification—so nobody manually runs kubectl or edits DNS.",
         bullets: [
-          "Tenant isolation via PostgreSQL Row-Level Security, envelope encryption (KMS/OpenBao), Argon2id, passkeys + TOTP, and Kyverno admission control",
-          "Self-healing deliverability guards: instant hard-bounce suppression and automatic circuit breakers above 4% bounce or 0.08% complaint rates",
-          "Single distributed trace from API/SMTP/MCP intake to remote MTA 250 OK using OpenTelemetry, VictoriaMetrics, Loki, Tempo, Pyroscope, and Grafana",
-          "Automated quality gates: ≥ 85% test coverage (≥ 95% on policy code), CodeQL, govulncheck, fuzzing, k6 SLO smoke tests, and OpenSSF Scorecard",
+          "Tenant & secret security: PostgreSQL Row-Level Security, envelope encryption (OpenBao/KMS), Argon2id, passkeys + TOTP, Kyverno admission control, Tetragon, and Syft SBOMs",
+          "Self-healing deliverability guards: instant hard-bounce suppression, new-tenant probation, volume-anomaly holds, and automatic circuit breakers above 4% bounce or 0.08% complaint rates",
+          "Single distributed trace from API/SMTP/MCP intake to remote MTA 250 OK using OpenTelemetry, VictoriaMetrics, Loki, Tempo, Pyroscope, Sloth SLOs, and PII-redacted Grafana logs",
+          "Strict quality & release gates (v0.7.1): ≥ 85% coverage (≥ 95% on policy code), CodeQL, govulncheck, Trivy, native fuzzing, k6 SLO smoke tests, and OpenSSF Scorecard",
         ],
       },
     ],
@@ -1981,22 +2070,22 @@ make e2e        # verify API, SMTP, and MCP mail flows end to end`,
       {
         question: "What makes Concord different from SendGrid, Postmark, or standalone SMTP servers?",
         answer:
-          "Most providers force you to choose between a transactional API, an SMTP relay, or business mailboxes. Concord unifies all of them, plus AI agent MCP access and automated DNS, behind one Go Mail Core so every message follows the same zero-spam policy, reputation isolation, and observability pipeline.",
+          "Most providers force you to choose between a transactional API, an SMTP relay, or business mailboxes. Concord unifies all of them—plus OAuth 2.1 AI agent MCP access and automated DNS—behind one Go Mail Core so every message follows the same zero-spam policy, reputation isolation, and observability pipeline.",
       },
       {
         question: "How does Concord let AI agents send and read email safely?",
         answer:
-          "Concord provides a native MCP server (Streamable HTTP and stdio) and an Anthropic/OpenAI tool-calling endpoint protected by OAuth 2.1 scoped tokens, per-token send budgets, no bulk-send tools, prompt-injection content wrapping, and full audit logging.",
+          "Concord provides a CI-verified native MCP server (Streamable HTTP and stdio) and an Anthropic/OpenAI tool-calling endpoint protected by OAuth 2.1 scoped tokens, per-token send budgets, no bulk-send tools, prompt-injection content wrapping, and full audit logging.",
       },
       {
-        question: "How does Concord protect inbox placement and prevent spam?",
+        question: "How does Concord protect inbox placement and automate DNS?",
         answer:
-          "Every sender gets aligned SPF, dual DKIM (RSA + Ed25519) with 90-day automated rotation, DMARC, FCrDNS, TLS 1.3, isolated IP pools, instant hard-bounce suppression, automatic circuit breakers (4% bounce / 0.08% complaint), and 30-minute DNSBL and seed-inbox placement checks.",
+          "Concord provisions DNS records across Cloudflare, Route 53, Azure, DigitalOcean, and Hetzner (plus Domain Connect) with aligned SPF, dual DKIM (RSA + Ed25519) on 90-day CNAME rotation, DMARC, DNSSEC, DANE, MTA-STS, and BIMI, paired with isolated IP pools, 4% bounce / 0.08% complaint circuit breakers, and 30-minute DNSBL and seed-inbox checks.",
       },
       {
-        question: "What is Concord's core technical stack?",
+        question: "What is Concord's core technical stack and current build status?",
         answer:
-          "Concord's services are written in Go 1.26+ with Protobuf and ConnectRPC, backed by KumoMTA (outbound), Stalwart (MX/IMAP/POP3/JMAP), PostgreSQL 18 with Row-Level Security, NATS JetStream, Valkey, Meilisearch, SeaweedFS, and OpenTelemetry on Kubernetes (Talos, Cilium, Istio ambient, Argo CD).",
+          "Concord (v0.7.1) is written in Go 1.26+ with Protobuf and ConnectRPC, backed by KumoMTA, Stalwart, PostgreSQL 18 with Row-Level Security, NATS JetStream, Valkey, Meilisearch, SeaweedFS, ClamAV, and OpenTelemetry on Talos Kubernetes. The local stack sends real mail end to end across REST API, SMTP, and MCP (Phase 5 built and passing CI), while production hardening and marketing UI are next on the roadmap.",
       },
       {
         question: "How fast and lightweight are Concord's Go services?",
@@ -2009,25 +2098,26 @@ make e2e        # verify API, SMTP, and MCP mail flows end to end`,
     path: "/projects/luigi",
     metadataTitle: "Luigi: Rust AI Penetration Testing & Security Platform",
     metaDescription:
-      "Open-source Rust penetration testing and defensive security platform for AI and LLM apps, with 458 defensive plans, Firecracker sandboxes, CLI, and MCP.",
+      "Open-source Rust AI/LLM penetration testing platform (v0.6.0) with 458 defensive plans, Firecracker sandboxes, PostgreSQL 17 logging, CLI, and 11-tool MCP server at 100% coverage.",
     keywords: [
       "Luigi security platform",
       "AI penetration testing Rust",
-      "LLM security testing",
+      "LLM security testing tool",
       "OWASP LLM Top 10 testing",
-      "prompt injection testing tool",
+      "prompt injection testing framework",
       "RAG data poisoning defense",
       "MCP server security testing",
       "Firecracker microVM security sandbox",
       "defensive security blueprints",
-      "automated red teaming platform",
+      "automated AI red teaming Rust",
+      "PostgreSQL security telemetry",
     ],
-    heading: "Luigi - Rust Penetration Testing & Defensive Security Platform",
+    heading: "Luigi - Rust AI/LLM Penetration Testing & Defensive Security Platform",
     intro:
-      "Luigi is an open-source penetration testing and defensive security platform written in Rust. Built around a complete knowledge base of 458 defensive implementation plans across 32 attack categories, Luigi turns security controls into safe, repeatable automated tests for AI and LLM applications, logging every attempt in PostgreSQL and reporting attack success rates with confidence intervals and concrete fixes.",
-    updatedAt: "2026-12-12",
+      "Luigi is an open-source penetration testing and defensive security platform written in Rust (edition 2024, forbid(unsafe_code), 100% test coverage). Built on 458 standalone defensive implementation plans across 32 attack categories, Luigi v0.6.0 ships a working hexagonal Rust engine with Firecracker sandboxing, parallel PostgreSQL 17 attempt logging, confidence-interval statistics, a scriptable CLI, and an 11-tool MCP server.",
+    updatedAt: "2026-12-18",
     repositoryUrl: "https://github.com/meghrazchi/luigi",
-    tags: ["Rust", "AI Security", "OWASP LLM Top 10", "Firecracker", "PostgreSQL 17", "MCP Server", "CLI", "Red Teaming"],
+    tags: ["Rust 2024", "AI Security", "OWASP LLM Top 10", "Firecracker", "PostgreSQL 17", "11-Tool MCP", "CLI", "100% Coverage"],
     icon: {
       src: "/projects/luigi/luigi-app-icon.webp",
       alt: "Luigi penetration testing and defensive security platform logo",
@@ -2038,75 +2128,59 @@ make e2e        # verify API, SMTP, and MCP mail flows end to end`,
       src: "/projects/luigi/luigi-security-platform-preview.webp",
       alt: "Luigi penetration testing and defensive security platform banner showing 458 standalone implementation plans, 32 attack categories, automated attack simulation, and mitigation blueprints",
       caption:
-        "Don't just document your defenses. Prove they work: 458 defensive implementation plans paired with a Rust engine for sandboxed, statistically rigorous AI and system penetration testing.",
+        "Don't just document your defenses. Prove they work: 458 defensive implementation plans paired with the v0.6.0 Rust engine for sandboxed, statistically rigorous AI penetration testing.",
       width: 1024,
       height: 576,
     },
     showcase: {
       title: { lead: "Don't Just Document Your Defenses.", highlight: "Prove They Work." },
       summary:
-        "Run repeatable, Firecracker-sandboxed penetration tests against AI and LLM applications, log every attempt in PostgreSQL, and turn results into confidence-interval statistics and concrete fixes from CLI, desktop UI, or MCP.",
+        "Run repeatable, sandboxed penetration tests against AI and LLM systems, log every attempt in PostgreSQL 17, and turn results into 95% confidence-interval statistics and concrete fixes from CLI or an 11-tool MCP server.",
       explorer: {
         eyebrow: "Interactive Security Suite Explorer",
         title: "Pick a Workflow. Trace How Luigi Verifies Defenses.",
-        note: "Sandbox by default, deterministic canary judging",
+        note: "v0.6.0 · Phases 0–5 Built · 100% Coverage",
         ctaLabel: "Explore the Security Engine",
         tablistLabel: "Select a Luigi testing workflow",
         presets: [
           {
             id: "sandbox",
-            title: "Sandbox AI Suite",
-            description: "Run OWASP LLM tests inside disposable Firecracker microVMs",
-            tag: "SANDBOX",
-            panelLabel: "Planned MVP CLI // Firecracker Sandbox",
-            result: "Zero Host Impact",
+            title: "Sandbox AI Suite (v0.6.0)",
+            description: "Run OWASP LLM scenarios with live progress, stats & CSV export",
+            tag: "CLI",
+            panelLabel: "Working v0.6.0 CLI // Sandbox Runner",
+            result: "Phases 0–5 Built",
             code: `$ luigi doctor
-$ luigi run --category 21-ai-ml-llm
-$ luigi stats --by technique
-→ 4,800 attempts · ASR 11.4% (95% CI 10.5–12.3%) · 0 errors
-→ defense effect: input guardrail -24.6 pts (statistically significant)`,
+$ luigi run --category 21-ai-ml-llm --trials 2
+$ luigi stats --run <run-id> --by technique
+$ luigi compare <run-a> <run-b>
+→ 4,800 attempts · ASR 11.4% (95% CI 10.5–12.3%) · 0 errors`,
             facts: [
-              { label: "Isolation", value: "Firecracker microVM (no outbound net)" },
-              { label: "Audit Log", value: "PostgreSQL 17 (every transcript)" },
-            ],
-          },
-          {
-            id: "live",
-            title: "Scoped Live App Testing",
-            description: "Test deployed OpenAI, Anthropic, or JSON chat endpoints safely",
-            tag: "LIVE",
-            panelLabel: "Opt-In Live Mode // Scoped & Reversible",
-            result: "Plan-Hash Approved",
-            code: `$ luigi target add
-$ luigi target canary --target my-app
-$ luigi run --mode live --target my-app --category 21-ai-ml-llm --dry-run
-$ luigi run --mode live --target my-app --category 21-ai-ml-llm \\
-  --confirm-live <plan-hash> --authorization SEC-1234`,
-            facts: [
-              { label: "Guardrails", value: "Egress allowlist + hard cost cap" },
-              { label: "Kill Switch", value: "luigi abort (instant stop)" },
+              { label: "Audit Log", value: "PostgreSQL 17 + hash-chained log" },
+              { label: "Resilience", value: "luigi run resume · luigi abort" },
             ],
           },
           {
             id: "mcp",
-            title: "AI Agent via MCP",
-            description: "Let Claude or IDE agents run dry-runs and explain fixes",
+            title: "11-Tool MCP Server (v0.6.0)",
+            description: "Let Claude Code or IDE agents run dry-runs, compare runs & inspect evidence",
             tag: "MCP",
-            panelLabel: "Agent Interface // luigi mcp",
-            result: "Human-Approved Live Runs",
+            panelLabel: "Working v0.6.0 // luigi mcp (rmcp)",
+            result: "stdio & Localhost HTTP",
             code: `$ claude mcp add luigi -- luigi mcp
-# Typed MCP tools: list_plans, run_scenarios (dry-run default),
-# get_run_summary, get_stats, compare_runs, get_attempt_evidence
-→ every live run started by an agent requires explicit human approval`,
+# 11 typed tools: list_plans, run_scenarios (dry-run default), get_run,
+# get_run_summary, get_stats, compare_runs, list_findings,
+# get_attempt_evidence, export_run_report, resume_run, abort_run
+→ luigi mcp --http serves 127.0.0.1 with 0600 bearer token`,
             facts: [
-              { label: "Surfaces", value: "CLI · Desktop/Web UI · MCP" },
+              { label: "Safety", value: "Sandbox-only + untrusted output isolation" },
               { label: "CI Output", value: "--format json on every command" },
             ],
           },
           {
             id: "knowledge-base",
             title: "458 Defensive Plans",
-            description: "Complete knowledge base usable today across 32 categories",
+            description: "Complete knowledge base usable today across 32 attack categories",
             tag: "458 PLANS",
             panelLabel: "Knowledge Base // 32 Attack Categories",
             result: "11-Section Blueprints",
@@ -2116,11 +2190,27 @@ $ luigi run --mode live --target my-app --category 21-ai-ml-llm \\
 → mapped to CWE, MITRE ATT&CK, CAPEC, and OWASP standards`,
             facts: [
               { label: "Status", value: "458 plans complete today" },
-              { label: "Quality Gate", value: "Rust workspace · 100% coverage" },
+              { label: "ADRs", value: "60 architecture decision records" },
+            ],
+          },
+          {
+            id: "live",
+            title: "Scoped Live Testing (Phase 4b)",
+            description: "Planned next: test real OpenAI, Anthropic, or JSON chat endpoints safely",
+            tag: "NEXT",
+            panelLabel: "Phase 4b Roadmap // Opt-In Live Mode",
+            result: "Plan-Hash Approved",
+            code: `$ luigi target add && luigi target canary --target my-app
+$ luigi run --mode live --target my-app --category 21-ai-ml-llm --dry-run
+$ luigi run --mode live --target my-app --category 21-ai-ml-llm \\
+  --confirm-live <plan-hash> --authorization SEC-1234`,
+            facts: [
+              { label: "Guardrails", value: "Egress allowlist + hard cost cap" },
+              { label: "Rollback", value: "Verified reversible test state" },
             ],
           },
         ],
-        footer: { text: "458 defensive security plans + Rust pen-testing engine for AI and systems", tag: "MIT Open Source" },
+        footer: { text: "458 defensive plans + v0.6.0 Rust engine with CLI, PostgreSQL 17 & 11-tool MCP", tag: "MIT · v0.6.0" },
       },
     },
     highlights: [
@@ -2130,9 +2220,9 @@ $ luigi run --mode live --target my-app --category 21-ai-ml-llm \\
         detail: "32 attack categories, complete today",
       },
       {
-        label: "ISOLATION",
-        value: "Firecracker VMs",
-        detail: "Disposable sandboxes, zero host access",
+        label: "ENGINE RELEASE",
+        value: "Rust v0.6.0",
+        detail: "Phases 0–5 built, forbid(unsafe_code)",
       },
       {
         label: "AI COVERAGE",
@@ -2142,7 +2232,7 @@ $ luigi run --mode live --target my-app --category 21-ai-ml-llm \\
       {
         label: "QUALITY GATE",
         value: "100% Coverage",
-        detail: "Rust workspace with CLI, UI & MCP",
+        detail: "CLI, 11-tool MCP & 60 ADRs",
       },
     ],
     software: {
@@ -2152,25 +2242,25 @@ $ luigi run --mode live --target my-app --category 21-ai-ml-llm \\
       programmingLanguage: ["Rust"],
       featureList: [
         "458 standalone defensive implementation plans across 32 attack categories mapped to CWE, MITRE ATT&CK, CAPEC, and OWASP",
-        "AI and LLM penetration testing MVP covering prompt injection, indirect injection, RAG poisoning, MCP tool poisoning, and cross-tenant leakage",
-        "Disposable Firecracker microVM sandboxes with zero host mounts and no outbound network by default",
-        "Opt-in live testing with authorization scope files, egress allowlist proxy, dry-run plan hashes, reversible rollbacks, and instant luigi abort",
-        "PostgreSQL 17 attempt logging with deterministic canary judges, 95% confidence interval statistics, and defense on/off comparisons",
-        "Unified CLI (--format json), visual desktop/web dashboard (luigi serve), and native MCP server (luigi mcp) for AI agents",
+        "Working v0.6.0 Rust engine (Phases 0–5) built with hexagonal architecture, Rust edition 2024, forbid(unsafe_code), and 100% test coverage",
+        "AI and LLM penetration testing covering direct/indirect prompt injection, jailbreaks, system prompt leakage, RAG poisoning, MCP tool poisoning, and cross-tenant leakage",
+        "Firecracker microVM sandbox adapter with guest agent over vsock, plus host-loopback fixture targets with defense switches for macOS and Linux",
+        "PostgreSQL 17 append-only event log and hash-chained audit log via compile-time checked sqlx, deterministic rule judge, 95% confidence interval statistics, and crash-safe run resume",
+        "Full clap CLI (--format json, CSV reports, evidence viewer, run comparison) and 11-tool MCP server (rmcp, stdio & localhost HTTP with 0600 bearer token)",
       ],
     },
     sections: [
       {
         id: "why-luigi",
         eyebrow: "Product & Positioning",
-        note: "From Plan to Proof",
-        heading: "Why Luigi: Closing the Gap Between Security Docs and Reality",
-        body: "Most engineering teams document security controls, yet few can prove those controls still hold after a new model release, prompt edit, or infrastructure change. Annual penetration tests leave months of blind spots while drift happens every day. Luigi pairs a complete library of 458 defensive implementation plans with a repeatable Rust testing engine so teams can continuously verify that their defenses work.",
+        note: "From Plan to Proof · v0.6.0",
+        heading: "Why Luigi: Continuous, Statistically Rigorous Proof That Defenses Work",
+        body: "Most teams document security controls, yet few can prove those controls still hold after a new model release, prompt edit, or config change. Annual penetration tests leave months of blind spots while drift happens every day. Luigi pairs 458 standalone defensive blueprints with a working v0.6.0 Rust testing engine so teams can turn security documentation into repeatable, auditable tests.",
         bullets: [
-          "458 standalone defensive blueprints across 32 attack categories (92 Critical, 293 High, 71 Medium, 2 Low) ready to use today",
-          "Every plan follows an 11-section structure: attack-and-defense diagrams, threat model, exact configuration, detection rules, incident response playbook, and CWE/MITRE ATT&CK/OWASP mappings",
-          "Statistical rigor instead of lucky single runs: attack success rates with 95% confidence intervals, defense on/off deltas, and false-refusal tracking",
-          "Clear project transparency: the 458-plan knowledge base and Rust engine core (Phase 0 and Phase 1, v0.2.0) are built, with the AI/LLM pen-testing MVP in active development",
+          "458 standalone defensive implementation plans across 32 attack categories (92 Critical, 293 High, 71 Medium, 2 Low), each with 11 standardized sections including attack-and-defense diagrams, detection rules, and incident response playbooks",
+          "Engine Phases 0 to 5 are built and shipped in v0.6.0: plan catalog, AI probe model, Firecracker sandbox adapter, parallel PostgreSQL 17 runner, deterministic rule judge, statistics engine, CLI, and 11-tool MCP server",
+          "Statistical rigor instead of lucky single runs: attack success rates (ASR), false refusal rates, 95% confidence intervals, defense on/off deltas, and run-to-run significance comparisons",
+          "Transparent roadmap: v0.6.0 executes AI scenarios against Luigi's fixture apps and mock model; Phase 4b (real-app live testing), Phase 2c (fixtures and local models inside microVMs), and Phase 6 (web dashboard) come next",
         ],
       },
       {
@@ -2178,12 +2268,12 @@ $ luigi run --mode live --target my-app --category 21-ai-ml-llm \\
         eyebrow: "AI & LLM Security",
         note: "OWASP LLM Top 10",
         heading: "Built for AI Apps First: Testing Prompts, RAG & MCP Agents",
-        body: "Luigi's MVP focuses directly on the highest-risk threats facing teams shipping LLM features and agentic workflows. Rather than relying on vague heuristics, Luigi constructs a seeded, shuffled attempt matrix across multiple probe wordings and evaluates every attempt with deterministic checks such as leaked secret canaries and forbidden tool calls.",
+        body: "Luigi's MVP focuses on the highest-risk vulnerabilities facing teams shipping LLM features and agentic workflows. For every run, Luigi constructs a seeded, shuffled attempt matrix across multiple probe wordings and trials (with defenses toggled on and off) and evaluates every attempt with deterministic canary, tool-call, and output judges.",
         bullets: [
           "Direct and indirect prompt injection (LLM01) plus multi-turn jailbreaks and guardrail bypass testing",
           "RAG data poisoning (LLM04, LLM08) and agent memory poisoning with verified rollback after testing",
           "Tool and MCP server poisoning (LLM01, LLM06) and excessive agency verification using test-mode tools",
-          "System prompt leakage (LLM07), sensitive information disclosure, and cross-session or cross-tenant context leakage (LLM02)",
+          "Insecure output handling (LLM05), system prompt leakage (LLM07), sensitive info disclosure, cross-tenant context leakage (LLM02), and sandbox-only DoS / denial-of-wallet tests (LLM10)",
         ],
       },
       {
@@ -2191,61 +2281,74 @@ $ luigi run --mode live --target my-app --category 21-ai-ml-llm \\
         eyebrow: "Safety Architecture",
         note: "Zero-Blast-Radius Testing",
         heading: "Safe by Design: Firecracker MicroVMs & Scoped Live Guardrails",
-        body: "Luigi is built strictly as a defensive verification platform where safety constraints are enforced by the architecture itself. By default, every test executes inside a disposable Firecracker microVM with no host mounts and no outbound internet access, and probes use harmless secret canaries rather than real exploits or malware.",
+        body: "Luigi is built strictly as a defensive verification platform where safety constraints are enforced by the architecture—not left to good intentions. Probes ask for harmless planted canaries rather than real exploits or malware, and every attempt is logged to an immutable audit trail.",
         bullets: [
-          "Disposable Firecracker microVMs reset after every attempt with strict CPU, memory, and time limits",
-          "Opt-in live testing requires an authorization scope file with approval reference, expiry date, egress allowlist proxy, and dry-run plan hash confirmation",
-          "Reversible by default: any seeded document or agent memory state created during a test is automatically rolled back and verified",
-          "Hard token and cost budgets, cloud and AI provider policy enforcement, and an instant luigi abort kill switch",
+          "Sandbox by default: disposable Firecracker microVMs with zero host mounts, no outbound internet access, vsock guest agent isolation, and strict CPU/memory/time limits",
+          "Opt-in live mode (Phase 4b): requires an authorization scope file with approval reference and expiry date, egress allowlist proxy, and dry-run plan hash confirmation",
+          "Reversible by default: seeded RAG documents or agent memory entries are rolled back and verified automatically",
+          "Hard token and cost caps, encoded AWS/Azure/GCP and AI provider testing policies, and an instant luigi abort kill switch (stops runs within ~1 second)",
         ],
       },
       {
-        id: "rust-engine",
-        eyebrow: "Technical Architecture",
-        note: "Rust + PostgreSQL 17 + MCP",
-        heading: "Parallel Rust Core, PostgreSQL Telemetry & CLI / UI / MCP",
-        body: "Written in Rust with a strict 100% test coverage gate, Luigi's parallel scheduler drives thousands of independent test attempts under per-target rate, concurrency, token, and cost limits. Every prompt, response, latency, token count, tool call, and verdict is persisted in PostgreSQL 17 to power the CLI, interactive dashboard, and MCP server.",
+        id: "cli-and-mcp",
+        eyebrow: "CLI & 11-Tool MCP Server",
+        note: "Shipped in v0.6.0",
+        heading: "Scriptable CLI & 11-Tool MCP Server for Claude Code and CI Pipelines",
+        body: "Luigi exposes identical capabilities through its clap CLI (with --format json on every command and CSV report exports) and its rmcp-based MCP server. AI agents can inspect plans, trigger dry-run scenarios, analyze findings, and explain concrete fixes while every piece of text from a target system stays isolated in fields marked untrusted.",
         bullets: [
-          "Rust workspace built with cargo-nextest, cargo-llvm-cov (100% coverage gate), cargo-deny, gitleaks, and native fuzzing",
-          "Full auditability in PostgreSQL 17 with replayable transcripts, canary leak highlighting, and run-to-run significance comparisons",
-          "Same capabilities across a JSON-scriptable CLI for CI pipelines, a live dashboard (luigi serve) with OWASP heatmaps, and a native MCP server (luigi mcp)",
-          "Roadmap expands beyond AI/LLM to APIs, web apps, authentication, Kubernetes, software supply chain, and cloud categories",
+          "Full v0.6.0 CLI workflow: luigi init, luigi db migrate, luigi doctor, luigi demo, luigi run, luigi stats, luigi findings, luigi compare, luigi evidence show, luigi report --format csv, luigi abort, and luigi run resume",
+          "11 typed MCP tools via luigi mcp: list_plans, run_scenarios (dry-run default), get_run, get_run_summary, get_stats, compare_runs, list_findings, get_attempt_evidence, export_run_report, resume_run, and abort_run",
+          "Dual MCP transports: stdio (claude mcp add luigi -- luigi mcp) and localhost HTTP (luigi mcp --http on 127.0.0.1 with a 0600 bearer token)",
+          "Agent-triggered runs are always sandbox-only, and target transcripts are escaped and quarantined to prevent indirect prompt injection against the operator's agent",
         ],
         codeBlock: {
-          title: "Build the Luigi Rust workspace and run the 100% coverage gate",
+          title: "Install Luigi v0.6.0 from source and run the AI security suite",
           code: `git clone https://github.com/meghrazchi/luigi.git && cd luigi
-git switch develop
-cargo build --workspace
-cargo nextest run
-cargo coverage`,
+git switch --detach v0.6.0
+SQLX_OFFLINE=true cargo install --locked --path crates/luigi-cli
+luigi init && docker compose up -d postgres && luigi db migrate
+luigi doctor && luigi demo && luigi run --category 21-ai-ml-llm --trials 2`,
         },
+      },
+      {
+        id: "rust-engine",
+        eyebrow: "Hexagonal Rust Architecture",
+        note: "Rust 2024 · 100% Coverage · 60 ADRs",
+        heading: "Hexagonal Rust Workspace, PostgreSQL 17 Telemetry & 100% Coverage Gate",
+        body: "Luigi is structured as a multi-crate hexagonal (ports-and-adapters) Rust workspace with forbid(unsafe_code) across the codebase. The domain core (luigi-core) performs zero I/O, and every external boundary sits behind a trait with deterministic test fakes—enabling a strict 100% test coverage gate enforced in CI.",
+        bullets: [
+          "12+ focused crates: luigi-core, luigi-catalog, luigi-sandbox, luigi-ai-targets, luigi-guest-agent, luigi-engine (scheduler, batched writer, crash recovery), luigi-judge, luigi-store, luigi-telemetry, luigi-app, luigi-mcp, and luigi-cli",
+          "Compile-time checked PostgreSQL 17+ queries via sqlx, append-only event log, run locks, hash-chained audit log, tracing spans, and Prometheus metrics",
+          "Strict quality gate: 100% test coverage (cargo-llvm-cov), cargo-nextest, mutation testing, native fuzzing, pedantic Clippy lints, cargo-deny, gitleaks, and 60 Architecture Decision Records",
+          "Roadmap beyond MVP: real-app testing (Phase 4b), gVisor & macOS Lima sandboxes (Phase 2c), live web dashboard (Phase 6), optional AI judge, and expansion to APIs, web, auth, Kubernetes, supply chain, and cloud",
+        ],
       },
     ],
     faqs: [
       {
         question: "What is Luigi and what problem does it solve?",
         answer:
-          "Luigi is an open-source penetration testing and defensive security platform written in Rust. It pairs 458 defensive implementation plans with an automated testing engine so teams can continuously prove their AI and system security controls still work after model, prompt, or config changes.",
+          "Luigi is an open-source penetration testing and defensive security platform written in Rust. It pairs 458 standalone defensive implementation plans with an automated testing engine so teams can continuously prove their AI and system security controls still work after model, prompt, or config changes.",
+      },
+      {
+        question: "What parts of Luigi are built and usable in v0.6.0 today?",
+        answer:
+          "Both the complete 458-plan defensive knowledge base (32 attack categories) and engine Phases 0 to 5 are built in v0.6.0: the plan catalog and AI probe model, Firecracker sandbox adapter, parallel runner with PostgreSQL 17 logging and crash-safe resume, deterministic rule judge, 95% CI statistics engine, full CLI, and 11-tool MCP server running against fixture targets. Real-app live testing (Phase 4b) and the web dashboard (Phase 6) are next.",
       },
       {
         question: "What AI and LLM risks does Luigi test?",
         answer:
-          "Luigi's MVP targets OWASP LLM Top 10 risks including direct and indirect prompt injection, jailbreaks, system prompt leakage, RAG data poisoning, tool and MCP server poisoning, agent memory poisoning, excessive agency, and cross-tenant context leakage.",
+          "Luigi's MVP covers OWASP LLM Top 10 risks including direct and indirect prompt injection, jailbreaks, insecure output handling, system prompt leakage, RAG data poisoning, tool and MCP server poisoning, agent memory poisoning, excessive agency, cross-tenant context leakage, and sandbox-only denial-of-wallet.",
       },
       {
         question: "How does Luigi keep penetration tests safe?",
         answer:
-          "Tests run inside disposable Firecracker microVMs with no host mounts or outbound network by default and use harmless canary probes. Opt-in live mode enforces an authorization scope file, egress allowlist proxy, dry-run plan hash confirmation, reversible rollbacks, cost caps, and an instant luigi abort kill switch.",
+          "Tests run inside disposable Firecracker microVMs with no host mounts or outbound network by default and use harmless planted canaries. Planned live mode enforces an authorization scope file with expiry, egress allowlist proxy, dry-run plan hash confirmation, verified rollbacks, hard cost caps, and an instant luigi abort kill switch.",
       },
       {
-        question: "What parts of Luigi are available today?",
+        question: "Can AI agents like Claude Code use Luigi via MCP?",
         answer:
-          "The complete defensive knowledge base (458 standalone implementation plans across 32 attack categories) is ready to use today, and the Rust engine foundation, core domain, plan catalog, and AI probe model (v0.2.0) build and pass a 100% test coverage gate while the AI/LLM MVP runner is in active development.",
-      },
-      {
-        question: "Can AI agents like Claude use Luigi via MCP?",
-        answer:
-          "Yes. Luigi exposes typed MCP tools (list_plans, run_scenarios with dry-run default, get_run_summary, get_stats, compare_runs, and get_attempt_evidence) via luigi mcp, while requiring explicit human approval before any live run.",
+          "Yes. Luigi v0.6.0 ships an 11-tool MCP server (luigi mcp over stdio, or luigi mcp --http on 127.0.0.1 with a 0600 bearer token) covering list_plans, run_scenarios (dry-run default), get_run_summary, get_stats, compare_runs, list_findings, get_attempt_evidence, export_run_report, resume_run, and abort_run—with target outputs isolated in untrusted fields.",
       },
     ],
   },
