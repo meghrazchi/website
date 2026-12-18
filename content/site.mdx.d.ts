@@ -3,7 +3,12 @@ import type { ComponentType } from "react";
 declare module "@/content/site.mdx" {
   export type MetricTone = "positive" | "neutral";
   export type IconName = import("@/components/shared/icon").IconName;
-  export type ProjectCategoryId = "ai-rag" | "mcp-cli" | "enterprise";
+  export type ProjectCategoryId =
+    | "ai-rag"
+    | "mcp-agents"
+    | "security"
+    | "desktop-cli"
+    | "backend-saas";
   export type ProjectShowcase = {
     readonly title: { readonly lead: string; readonly highlight: string };
     readonly summary: string;

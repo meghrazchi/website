@@ -174,55 +174,59 @@ export function ProjectSpotlight({ projects, categories, copy }: ProjectSpotligh
   const panelId = (slug: string) => `${baseId}-panel-${slug}`;
   const filters: { id: FilterId; label: string; count: number }[] = [
     { id: "all", label: copy.allLabel, count: projects.length },
-    ...categories.map((c) => ({
-      id: c.id,
-      label: c.label,
-      count: projects.filter((p) => p.categories.includes(c.id)).length,
-    })),
+    ...categories
+      .map((c) => ({
+        id: c.id,
+        label: c.label,
+        count: projects.filter((p) => p.categories.includes(c.id)).length,
+      }))
+      .filter((f) => f.count > 0),
   ];
 
   return (
     <div ref={rootRef} className="flex flex-col gap-5">
       {/* Toolbar: category filter + rotation control (kept outside the spotlight box,
-          so using it does not count as "focusing the box"). */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div
-          role="group"
-          aria-label="Filter projects by category"
-          className="no-scrollbar -mx-1 flex max-w-full items-center gap-1 overflow-x-auto px-1"
-        >
-          {filters.map((f) => {
-            const pressed = filter === f.id;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={pressed}
-                onClick={() => setFilter(f.id)}
-                className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
-                  pressed
-                    ? "bg-primary text-primary-foreground"
-                    : "border border-border bg-surface-low text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {f.label} <span className="tabular-nums opacity-80">({f.count})</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {canRotate ? (
-          <button
-            type="button"
-            onClick={() => setUserPaused((paused) => !paused)}
-            aria-label={userPaused ? copy.playLabel : copy.pauseLabel}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-low px-3 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+          so using it does not count as "focusing the box"). Hidden when only one project is shown. */}
+      {projects.length > 1 ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            role="group"
+            aria-label="Filter projects by category"
+            className="no-scrollbar -mx-1 flex max-w-full items-center gap-1 overflow-x-auto px-1"
           >
-            <Icon name={userPaused ? "play" : "pause"} className="size-3.5" />
-            <span aria-hidden="true">{running ? "Auto-rotating" : "Paused"}</span>
-          </button>
-        ) : null}
-      </div>
+            {filters.map((f) => {
+              const pressed = filter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => setFilter(f.id)}
+                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
+                    pressed
+                      ? "bg-primary text-primary-foreground"
+                      : "border border-border bg-surface-low text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {f.label} <span className="tabular-nums opacity-80">({f.count})</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {canRotate ? (
+            <button
+              type="button"
+              onClick={() => setUserPaused((paused) => !paused)}
+              aria-label={userPaused ? copy.playLabel : copy.pauseLabel}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-low px-3 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Icon name={userPaused ? "play" : "pause"} className="size-3.5" />
+              <span aria-hidden="true">{running ? "Auto-rotating" : "Paused"}</span>
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* The spotlight box: hovering or focusing it pauses rotation. */}
       <div

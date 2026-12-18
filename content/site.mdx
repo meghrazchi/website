@@ -47,7 +47,7 @@ export const siteCopy = {
     projects: {
       title: "Featured Engineering Projects",
       description:
-        "Open-source and production systems I designed and built, from self-hosted RAG and MCP servers to multi-tenant SaaS. Each one links to a full case study.",
+        "Flagship production systems I designed and built—starting with self-hosted RAG, plus unified Go email infrastructure, Rust AI security testing, offline media studios, and MCP servers.",
       allLabel: "All",
       caseStudyLabel: "View Case Study",
       repositoryLabel: "Repository",
@@ -259,9 +259,9 @@ export const statusItems = [
     icon: "sparkles",
     label: "Production AI, RAG & MCP Systems",
     description:
-      "Engineering end-to-end RAG pipelines (Rudix) and building native Model Context Protocol (MCP) servers (Fossil, Wandel) for AI agents.",
-    proof: "3 open-source MCP servers",
-    stack: "Qdrant · pgvector · MCP · Langfuse",
+      "Engineering end-to-end RAG pipelines (Rudix), AI security testing (Luigi), and native Model Context Protocol (MCP) servers (Concord, Wandel, Fossil) for AI agents.",
+    proof: "5 open-source MCP servers",
+    stack: "Qdrant · RAGAS · MCP · Langfuse",
   },
   {
     icon: "cloud",
@@ -291,8 +291,10 @@ export const statusItems = [
 
 export const projectCategories = [
   { id: "ai-rag", label: "AI & RAG" },
-  { id: "mcp-cli", label: "MCP & CLI" },
-  { id: "enterprise", label: "Enterprise" },
+  { id: "mcp-agents", label: "MCP & Agents" },
+  { id: "security", label: "Security" },
+  { id: "desktop-cli", label: "Desktop & CLI" },
+  { id: "backend-saas", label: "Backend & SaaS" },
 ];
 
 export const highlights = [
@@ -304,7 +306,7 @@ export const highlights = [
     subtitle: "Self-Hosted RAG Platform & Enterprise Knowledge Search",
     badge: "Flagship",
     tagline: "Self-hosted RAG with cited, auditable answers.",
-    categories: ["ai-rag", "mcp-cli", "enterprise"],
+    categories: ["ai-rag", "mcp-agents", "backend-saas"],
     icon: {
       src: "/projects/rudix/rudix-icon-96.webp",
       alt: "Rudix self-hosted RAG platform logo",
@@ -344,7 +346,7 @@ export const highlights = [
     subtitle: "Unified Email Infrastructure, Business Inboxes & Safe AI MCP",
     badge: "Flagship",
     tagline: "One email core for transactional, AI, and marketing mail.",
-    categories: ["enterprise", "mcp-cli", "ai-rag"],
+    categories: ["backend-saas", "mcp-agents"],
     icon: {
       src: "/projects/concord/concord-icon-96.webp",
       alt: "Concord unified email platform logo",
@@ -387,7 +389,7 @@ export const highlights = [
     subtitle: "Rust AI Penetration Testing & Defensive Security Platform",
     badge: "Flagship",
     tagline: "Prove your AI and system defenses work with repeatable pen tests.",
-    categories: ["ai-rag", "mcp-cli", "enterprise"],
+    categories: ["security", "ai-rag", "mcp-agents"],
     icon: {
       src: "/projects/luigi/luigi-icon-96.webp",
       alt: "Luigi penetration testing and defensive security platform logo",
@@ -429,7 +431,7 @@ export const highlights = [
     title: "Wandel",
     subtitle: "Offline Media Studio, Video Editor, Neural TTS & MCP Server",
     tagline: "Convert, edit, and voice images, video, audio & PDFs 100% offline.",
-    categories: ["mcp-cli", "ai-rag"],
+    categories: ["desktop-cli", "mcp-agents", "ai-rag"],
     icon: {
       src: "/projects/wandel/wandel-icon-96.webp",
       alt: "Wandel offline media studio logo",
@@ -467,7 +469,7 @@ export const highlights = [
     title: "Fossil",
     subtitle: "Rust Disk Space Analyzer, CLI & MCP Server",
     tagline: "Scan and clean millions of files at Rust speed.",
-    categories: ["mcp-cli"],
+    categories: ["desktop-cli", "mcp-agents"],
     icon: {
       src: "/projects/fossil/fossil-icon-96.webp",
       alt: "Fossil disk space analyzer logo",
@@ -532,7 +534,7 @@ export const highlights = [
     title: "BillPilot",
     subtitle: "Multi-Tenant Financial Operations Platform",
     tagline: "Team finance with Auth0 RBAC and AI receipt intake.",
-    categories: ["enterprise"],
+    categories: ["backend-saas"],
     icon: {
       src: "/projects/billpilot/billpilot-icon-96.webp",
       alt: "BillPilot financial operations platform logo",
@@ -647,9 +649,9 @@ export const stackGraph = {
   ],
   systems: [
     { id: "enterprise", label: "Enterprise Platforms", sub: "Arculus · E.ON · ONCARE", href: "/experience/", description: "Distributed backend platforms across robotics, energy, and healthcare." },
-    { id: "rudix", label: "Rudix", sub: "AI & RAG Platform", href: "/projects/rudix/", description: "Self-hosted enterprise knowledge search with verified citations, RBAC, and MCP." },
-    { id: "concord", label: "Concord", sub: "Email Core & MCP", href: "/projects/concord/", description: "One Go Mail Core for transactional API, SMTP relay, business inboxes, marketing lanes, and safe AI agent MCP." },
-    { id: "luigi", label: "Luigi", sub: "AI Security & Pen Testing", href: "/projects/luigi/", description: "Rust penetration testing and defensive security platform with 458 plans, Firecracker sandboxes, and MCP." },
+    { id: "rudix", label: "Rudix", sub: "AI & RAG Platform", href: "/projects/rudix/", description: "Self-hosted enterprise knowledge search with reranking, React Flow Pipeline Explorer, RAGAS evals, RBAC, and MCP." },
+    { id: "concord", label: "Concord", sub: "Email Core & MCP", href: "/projects/concord/", description: "One Go Mail Core (v0.7.1) for transactional API, SMTP relay, Stalwart business inboxes, automated DNS, and CI-verified AI agent MCP." },
+    { id: "luigi", label: "Luigi", sub: "AI Security & Pen Testing", href: "/projects/luigi/", description: "Rust penetration testing platform (v0.6.0) with 458 defensive plans, Firecracker sandboxes, 100% coverage, and an 11-tool MCP server." },
     { id: "wandel", label: "Wandel", sub: "Offline Media & TTS Studio", href: "/projects/wandel/", description: "Offline Rust media studio with multi-track video editor, neural TTS, pure-Rust PDF tools, and 12-tool MCP." },
     { id: "fossil", label: "Fossil", sub: "Rust Disk Analyzer", href: "/projects/fossil/", description: "Cross-platform disk analyzer with a Tauri UI, CLI, and MCP server." },
     { id: "bill-pilot", label: "BillPilot", sub: "Multi-Tenant FinOps", href: "/projects/bill-pilot/", description: "Spring Boot and Kotlin invoicing with Auth0 RBAC and connected bank accounts." },
