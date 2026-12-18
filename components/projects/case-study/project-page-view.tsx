@@ -175,7 +175,7 @@ export function ProjectPageView({ page }: { page: SeoPage }) {
             ) : null}
 
             <h1
-              style={order(2)}
+              style={order(0)}
               className="page-rise max-w-4xl text-balance font-display text-[32px] font-bold leading-[38px] tracking-tight text-foreground md:text-5xl md:leading-[56px]"
             >
               {showcase ? (
@@ -233,7 +233,7 @@ export function ProjectPageView({ page }: { page: SeoPage }) {
                   height={preview.height}
                   fetchPriority="high"
                   decoding="async"
-                  style={{ maxWidth: previewMaxWidth, "--i": 5 } as CSSProperties}
+                  style={{ maxWidth: previewMaxWidth, "--i": 0 } as CSSProperties}
                   className="media-rise mx-auto h-auto w-full rounded-2xl border border-border"
                 />
               ) : null}

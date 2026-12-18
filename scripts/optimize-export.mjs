@@ -35,15 +35,14 @@ const SCRIPT_PRELOAD =
 
 const LAZY_IMG = /<img\b[^>]*\bloading="lazy"[^>]*>/g;
 
-// Runs once the browser reports the first contentful paint. Browsers without
-// paint timing wait two frames instead (the second frame starts after the
-// first one was painted). The fallback timer covers background tabs, which
-// neither paint nor run requestAnimationFrame.
-// It first gives deferred images back their src/srcset (srcset first, so the
-// browser picks the right candidate once), then inserts the hydration scripts,
-// so React hydrates against the restored attributes.
+// 1. Restore deferred below-the-fold images right after first contentful paint
+//    (srcset first, so the browser picks the right candidate once).
+// 2. Load the Next.js hydration scripts on first user interaction (pointer,
+//    keyboard, touch, or scroll) or once the page is idle after `load`, so
+//    hydration never competes with LCP paint or creates a long main-thread task
+//    during initial load. Images are always restored before scripts attach.
 const loader = (scripts) =>
-  `<script>(function(){var s=${JSON.stringify(scripts)},d=0;function g(){if(d)return;d=1;var m=document.querySelectorAll("img[data-defer-src]");for(var j=0;j<m.length;j++){var im=m[j],ss=im.getAttribute("data-defer-srcset");if(ss!==null){im.setAttribute("srcset",ss);im.removeAttribute("data-defer-srcset")}im.setAttribute("src",im.getAttribute("data-defer-src"));im.removeAttribute("data-defer-src")}for(var i=0;i<s.length;i++){var e=document.createElement("script");e.src=s[i][0];e.async=true;if(s[i][1])e.id=s[i][1];document.body.appendChild(e)}}function a(){setTimeout(g,0)}try{if(PerformanceObserver.supportedEntryTypes.indexOf("paint")<0)throw 0;new PerformanceObserver(function(l){if(l.getEntriesByName("first-contentful-paint").length)a()}).observe({type:"paint",buffered:true})}catch(x){requestAnimationFrame(function(){requestAnimationFrame(a)})}setTimeout(g,3000)})()</script>`;
+  `<script>(function(){var s=${JSON.stringify(scripts)},ir=0,d=0;function r(){if(ir)return;ir=1;var m=document.querySelectorAll("img[data-defer-src]");for(var j=0;j<m.length;j++){var im=m[j],ss=im.getAttribute("data-defer-srcset");if(ss!==null){im.setAttribute("srcset",ss);im.removeAttribute("data-defer-srcset")}im.setAttribute("src",im.getAttribute("data-defer-src"));im.removeAttribute("data-defer-src")}}function g(){if(d)return;d=1;r();for(var i=0;i<s.length;i++){var e=document.createElement("script");e.src=s[i][0];e.async=true;if(s[i][1])e.id=s[i][1];document.body.appendChild(e)}}function a(){setTimeout(r,0)}try{if(PerformanceObserver.supportedEntryTypes.indexOf("paint")<0)throw 0;new PerformanceObserver(function(l){if(l.getEntriesByName("first-contentful-paint").length)a()}).observe({type:"paint",buffered:true})}catch(x){requestAnimationFrame(function(){requestAnimationFrame(a)})}var ev=["pointerdown","keydown","touchstart","scroll"];for(var k=0;k<ev.length;k++)addEventListener(ev[k],g,{once:true,passive:true});addEventListener("load",function(){if("requestIdleCallback"in window)requestIdleCallback(g,{timeout:2500});else setTimeout(g,2000)},{once:true});setTimeout(g,4000)})()</script>`;
 
 async function* htmlFiles(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
