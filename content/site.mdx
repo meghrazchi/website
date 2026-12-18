@@ -312,12 +312,12 @@ export const highlights = [
     thumbnail: "/projects/rudix/rudix-thumb.webp",
     status: "Self-Hosted & Air-Gapped",
     summary:
-      "Self-hosted RAG platform for AI document Q&A and enterprise knowledge search. Connect Google Drive, Notion, and Confluence or upload PDFs to get cited answers with confidence scores, RBAC access control, Langfuse observability, Slack and Teams bots, and a native MCP server.",
+      "Self-hosted RAG platform for AI document Q&A and enterprise knowledge search. Indexes PDFs, DOCX, and TXT through async Celery + RabbitMQ pipelines into Qdrant with reranking, a live React Flow RAG Pipeline Explorer, cited answers with confidence scores, organization RBAC, RAGAS evals, Langfuse + Prometheus/Grafana observability, Slack and Teams bots, and a standalone MCP server.",
     specs: [
-      { label: "Vector DB", value: "Qdrant" },
-      { label: "Workers", value: "Celery Async" },
-      { label: "Models", value: "Cloud / Local" },
-      { label: "Protocol", value: "MCP Native" },
+      { label: "Vector DB", value: "Qdrant + Rerank" },
+      { label: "Workers", value: "Celery + RabbitMQ" },
+      { label: "Models", value: "OpenAI / Local LLM" },
+      { label: "Protocol", value: "MCP · Slack · Teams" },
     ],
     cardImage: { src: "/projects/rudix/rudix-card.webp", width: 738, height: 461 },
     spotlightImages: [{ src: "/projects/rudix/rudix-spotlight-640.webp", width: 640 }, { src: "/projects/rudix/rudix-spotlight-738.webp", width: 738 }],
@@ -1603,27 +1603,28 @@ wandel mcp --http 127.0.0.1:3847 --token my-secret --allowed-dir ~/Documents/med
   },
   {
     path: "/projects/rudix",
-    metadataTitle: "Rudix: Self-Hosted RAG Platform & AI Search",
+    metadataTitle: "Rudix: Self-Hosted RAG Platform & Enterprise AI Search",
     metaDescription:
-      "Self-hosted RAG platform for AI document Q&A and enterprise search with cited answers, local LLMs (Ollama, vLLM), Langfuse, MCP, and Slack/Teams bots.",
+      "Self-hostable RAG platform (FastAPI + Next.js + Qdrant) for cited AI document Q&A with reranking, Pipeline Explorer UI, local LLMs (Ollama, vLLM), RAGAS evals, Slack/Teams bots & MCP.",
     keywords: [
       "Rudix RAG platform",
-      "self-hosted RAG",
-      "AI document Q&A",
+      "self-hosted RAG platform",
+      "AI document Q&A with citations",
       "enterprise knowledge search",
-      "internal AI assistant",
-      "local LLM Ollama vLLM RAG",
-      "Qdrant FastAPI Next.js",
+      "internal AI assistant self-hosted",
+      "local LLM Ollama vLLM LiteLLM RAG",
+      "Qdrant FastAPI Next.js RAG",
+      "RAG Pipeline Explorer React Flow",
       "MCP server RAG",
-      "Langfuse LLM observability",
-      "open source ChatGPT for documents",
+      "Langfuse RAGAS LLM observability",
+      "Slack Microsoft Teams RAG bot",
     ],
-    heading: "Rudix - Self-Hosted RAG Platform for AI Document Q&A",
+    heading: "Rudix - Self-Hosted RAG Platform for Cited AI Document Q&A",
     intro:
-      "Rudix is a self-hosted Retrieval-Augmented Generation (RAG) platform for AI document Q&A and enterprise knowledge search. Sync knowledge from Google Drive, Notion, and Confluence or upload PDFs, Word files, and text documents, then ask questions in plain language and get answers with source citations, confidence scores, and audit trails. It runs with OpenAI or fully offline local models, and includes organization-level access control, Langfuse observability, an MCP server, and Slack and Microsoft Teams bots.",
-    updatedAt: "2026-11-26",
+      "Rudix is a self-hostable Retrieval-Augmented Generation (RAG) platform for AI document Q&A, enterprise knowledge search, and internal AI assistants. Upload PDFs, DOCX, and TXT files into async Celery + RabbitMQ ingestion pipelines backed by Qdrant and MinIO, then ask natural-language questions and get source-grounded answers with citations, confidence calibration, reranking, a visual RAG Pipeline Explorer, organization-scoped RBAC, RAGAS + Langfuse observability, Slack and Microsoft Teams bots, and a standalone MCP server.",
+    updatedAt: "2026-12-16",
     repositoryUrl: "https://github.com/meghrazchi/rudix",
-    tags: ["RAG", "FastAPI", "Next.js", "Qdrant", "Celery", "MCP Server", "Langfuse", "Self-Hosted"],
+    tags: ["RAG", "FastAPI", "Next.js", "Qdrant", "Celery", "RAGAS", "Langfuse", "MCP Server", "Self-Hosted"],
     icon: {
       src: "/projects/rudix/rudix-app-icon.webp",
       alt: "Rudix self-hosted RAG platform logo",
@@ -1641,98 +1642,102 @@ wandel mcp --http 127.0.0.1:3847 --token my-secret --allowed-dir ~/Documents/med
     showcase: {
       title: { lead: "Ask Your Company Knowledge and Get", highlight: "Cited, Auditable Answers." },
       summary:
-        "Rudix syncs Google Drive, Notion, Confluence, and uploaded documents into a self-hosted RAG platform with source citations, confidence scores, RBAC, and Langfuse tracing, using cloud or fully local models.",
+        "Self-host a complete FastAPI + Next.js + Qdrant RAG platform with reranking, a live Pipeline Explorer, confidence scores, RBAC, RAGAS evals, Langfuse + Prometheus observability, Slack/Teams bots, and a standalone MCP server.",
       explorer: {
         eyebrow: "Interactive Pipeline Explorer",
-        title: "Pick a Stage. Trace the RAG Pipeline.",
-        note: "Deterministic retrieval before generation",
+        title: "Pick a Stage. Trace the Rudix RAG Pipeline.",
+        note: "Deterministic retrieval + reranking before generation",
         ctaLabel: "Explore the Pipeline",
         tablistLabel: "Select a pipeline stage",
         presets: [
           {
             id: "deploy",
-            title: "Self-Host with Docker",
-            description: "Clone, configure, and start the full stack",
+            title: "Self-Host with Docker & Local LLMs",
+            description: "Run the full stack or switch to 100% offline Ollama / vLLM",
             tag: "DOCKER",
-            panelLabel: "Deployment // Docker Compose",
-            result: "Your Infrastructure",
+            panelLabel: "Deployment // Docker Compose + Ollama",
+            result: "Cloud or Air-Gapped",
             code: `$ git clone https://github.com/meghrazchi/rudix.git && cd rudix
-$ cp .env.example .env
-$ docker compose up -d`,
+$ cp .env.example .env && make up && make migrate
+# Optional 100% offline local LLM profile:
+$ make up-ollama && make pull-local-model`,
             facts: [
               { label: "Models", value: "OpenAI · Ollama · vLLM · LiteLLM" },
-              { label: "Mode", value: "Cloud or air-gapped" },
+              { label: "Infra", value: "Postgres · Qdrant · MinIO · RabbitMQ · Redis" },
             ],
           },
           {
             id: "ingest",
-            title: "Ingest Knowledge",
-            description: "Connectors and uploads, processed asynchronously",
+            title: "Async Ingestion & Pipeline Explorer",
+            description: "Upload → Extract → Chunk → Embed → Upsert with live node diagnostics",
             tag: "CELERY",
-            panelLabel: "Pipeline Trace // Ingestion",
-            result: "Async Celery Workers",
-            code: `# Sources: Google Drive · Notion · Confluence · PDF · DOCX · TXT
-→ OCR → chunking → embeddings
-→ Qdrant vector index`,
+            panelLabel: "Pipeline Trace // /rag-pipeline (React Flow)",
+            result: "Live Node Diagnostics",
+            code: `# Sources: PDF, DOCX, TXT with OCR & multilingual handling
+→ Upload API → MinIO object storage + RabbitMQ queue
+→ Celery Worker: Extract (PyMuPDF/docx) → Clean & Chunk → Embed → Qdrant
+→ Inspect every node's inputs, outputs, metrics & logs in /rag-pipeline`,
             facts: [
-              { label: "API", value: "FastAPI" },
-              { label: "Vector Store", value: "Qdrant" },
+              { label: "Backend", value: "FastAPI (Python 3.12+) + SQLAlchemy Async" },
+              { label: "Portability", value: "Admin workspace import/export" },
             ],
           },
           {
             id: "ask",
-            title: "Ask with Citations",
-            description: "Permission-aware retrieval, grounded answers",
+            title: "Grounded Q&A with Reranking",
+            description: "Permission-aware retrieval, rerank, citations & conflict detection",
             tag: "RAG",
-            panelLabel: "Pipeline Trace // Query",
+            panelLabel: "Query Pipeline // Cited Answers",
             result: "Citations + Confidence",
-            code: `→ permission-aware retrieval (organization scope + RBAC)
-→ deterministic Qdrant search before generation
-→ answer with source citations, confidence score & conflict checks`,
+            code: `→ Organization & RBAC filter → Embed query → Qdrant retrieve
+→ Rerank chunks → Generate strictly grounded answer
+→ Return inline citations, confidence score & source-conflict checks
+→ Store audit events + Langfuse traces + RAGAS accuracy metrics`,
             facts: [
-              { label: "Surfaces", value: "Web · Slack · Teams" },
-              { label: "Tracing", value: "Langfuse (redacted)" },
+              { label: "Surfaces", value: "Web · Slack · Microsoft Teams" },
+              { label: "Observability", value: "Langfuse · Prometheus · Grafana · Sentry" },
             ],
           },
           {
             id: "agents",
-            title: "Agentic Mode via MCP",
-            description: "Tools, resources & prompts for AI agents",
+            title: "Agentic Mode & Standalone MCP",
+            description: "Read-only MCP server profile (:8010) and feature-flagged agent runs",
             tag: "MCP",
-            panelLabel: "Pipeline Trace // MCP Server",
+            panelLabel: "Agent Surface // make up-mcp",
             result: "Scoped Agent Retrieval",
-            code: `# MCP server exposes tools, resources & prompts
-→ agentic retrieval within explicit scope boundaries
-→ citation-grounded answers with an audit trail`,
+            code: `$ make up-mcp          # starts standalone MCP server on localhost:8010
+# Feature-flagged agent runs (FEATURE_ENABLE_AGENTS):
+→ POST /api/v1/agent/runs · GET /api/v1/agent/runs/{run_id}
+→ read-only context tools, resources & prompts with audit trail`,
             facts: [
-              { label: "Access", value: "Organization-scoped" },
-              { label: "Audit", value: "Ingestion + query paths" },
+              { label: "Access", value: "Organization-scoped + disabled by default" },
+              { label: "OpenAPI", value: "CI-verified typed frontend contracts" },
             ],
           },
         ],
-        footer: { text: "Web workspace, Slack & Microsoft Teams bots, and an MCP server", tag: "getrudix.com" },
+        footer: { text: "Complete self-hosted RAG application: web workspace, Slack/Teams bots & MCP", tag: "getrudix.com" },
       },
     },
     highlights: [
       {
         label: "DEPLOYMENT",
         value: "Self-Hosted",
-        detail: "Docker Compose, your infrastructure",
+        detail: "Docker Compose, full app out of the box",
       },
       {
         label: "MODELS",
         value: "Cloud or Local",
-        detail: "OpenAI, Ollama, vLLM, LiteLLM",
+        detail: "OpenAI, Ollama, vLLM & LiteLLM",
       },
       {
-        label: "TRUST",
-        value: "Cited Answers",
-        detail: "Confidence scores and audit logs",
+        label: "TRUST & EVALS",
+        value: "Cited + RAGAS",
+        detail: "Reranking, confidence & nightly evals",
       },
       {
         label: "INTEGRATIONS",
         value: "Web · Slack · Teams",
-        detail: "Plus MCP server for AI agents",
+        detail: "Plus Pipeline Explorer & MCP (:8010)",
       },
     ],
     software: {
@@ -1741,98 +1746,106 @@ $ docker compose up -d`,
       operatingSystem: "Linux, macOS, Windows (Docker)",
       programmingLanguage: ["Python", "TypeScript"],
       featureList: [
-        "Self-hostable RAG pipeline for PDF, DOCX, and TXT documents with OCR support",
-        "Source-grounded answers with citations, confidence calibration, and conflict detection",
-        "Organization-scoped data isolation with role-based access control",
-        "OpenAI-compatible and fully offline local LLM support via Ollama, vLLM, and LiteLLM",
-        "Langfuse LLM observability, audit logs, and usage and cost analytics",
-        "MCP server deployment mode and native Slack and Microsoft Teams bots",
+        "Complete self-hosted RAG application (FastAPI, Python 3.12+, Next.js, Qdrant, PostgreSQL, MinIO, RabbitMQ, Redis) ready to run via Docker Compose",
+        "Async Celery + RabbitMQ ingestion for PDF, DOCX, and TXT with OCR, multilingual UI and document controls, and chunk reranking",
+        "Interactive React Flow RAG Pipeline Explorer (/rag-pipeline) showing live node statuses, inputs, outputs, metrics, and logs across all 8 stages",
+        "Source-grounded citations, confidence calibration, source-conflict detection, RAGAS evaluation, and nightly accuracy-eval CI gates",
+        "Bring-your-own-model support: OpenAI-compatible out of the box or 100% offline local inference via Ollama, vLLM, and LiteLLM",
+        "Organization-scoped RBAC, native Slack and Microsoft Teams bots with mapped-user permissions, admin workspace import/export, Langfuse + Prometheus/Grafana observability, and standalone MCP server mode",
       ],
     },
     sections: [
       {
-        id: "architecture",
-        eyebrow: "Architecture",
-        note: "FastAPI + Celery + Qdrant",
-        heading: "Architecture & Pipeline Flow",
-        body: "Upload or connector sync → OCR and parsing → semantic chunking → embeddings → Qdrant vector search → permission-filtered context assembly → LLM generation. Asynchronous ingestion and indexing run on Celery workers so the FastAPI backend stays responsive under heavy document loads, paired with a Next.js workspace and Docker Compose deployment.",
+        id: "why-rudix",
+        eyebrow: "Product & Use Cases",
+        note: "Complete App, Not Just a Library",
+        heading: "Why Rudix: A Deployable RAG Platform Built for Real Teams",
+        body: "Unlike libraries such as LangChain or LlamaIndex where teams have to build auth, ingestion queues, UI, observability, and permissions from scratch, Rudix ships as a complete, self-hostable application. Every answer traces back to exact document passages with confidence scoring so teams across engineering, legal, HR, compliance, and support can trust what they read.",
         bullets: [
-          "FastAPI API and Celery workers for asynchronous document ingestion, OCR, chunking, and indexing",
-          "Qdrant vector search with deterministic retrieval before generation to reduce hallucinations",
-          "Next.js web workspace, RAG Pipeline Explorer UI, and native Slack and Microsoft Teams bots",
-          "Knowledge connectors for Google Drive, Notion, and Confluence alongside PDF, DOCX, and TXT uploads",
+          "Real-world enterprise workflows: internal SOP & HR policy assistant, support agent copilot, compliance & audit evidence lookup, legal contract Q&A, SRE incident runbooks, and sales/RFP search",
+          "Safe product guidance for onboarding, UI help, and source-scope questions when no document evidence is required",
+          "Multilingual UI locales paired with language-aware chat, OCR, and document controls",
+          "Admin-controlled workspace data import and export for metadata, collections, chats, evaluations, audit records, and safe configuration portability",
+        ],
+      },
+      {
+        id: "architecture",
+        eyebrow: "Architecture & Pipeline Explorer",
+        note: "FastAPI + Next.js + Qdrant + React Flow",
+        heading: "Async RAG Architecture & Live Pipeline Explorer UI (/rag-pipeline)",
+        body: "Rudix separates document ingestion from low-latency querying: uploads store in MinIO and queue through RabbitMQ to Celery workers (PyMuPDF, python-docx, OCR, cleaning, chunking, embedding, Qdrant upsert), while queries embed, retrieve from Qdrant, rerank chunks, and generate cited answers. The built-in React Flow Pipeline Explorer makes every stage inspectable live.",
+        bullets: [
+          "Live RAG Pipeline Explorer (/rag-pipeline): visual graph of Upload, Extract, Chunk, Embed, Upsert, Retrieve, Rerank, and LLM stages with queued/processing/success/failed status badges",
+          "Node-level diagnostics panel exposing inputs, outputs, config, metrics, and logs for specific runs, documents, or organizations without digging through raw server logs",
+          "Modern typed stack: FastAPI (Python 3.12+), SQLAlchemy Async, Alembic, Celery + Beat, Pydantic, Next.js, React Flow, TanStack Query, Zustand, Zod, Vitest, and Playwright",
+          "Infrastructure backed by PostgreSQL, Qdrant, MinIO, RabbitMQ, Redis caching/rate limiting, Sentry, and optional privacy-aware Matomo analytics",
         ],
         codeBlock: {
-          title: "Run Rudix locally with Docker Compose",
-          code: `git clone https://github.com/meghrazchi/rudix.git
-cd rudix
+          title: "Run Rudix locally with Docker Compose, migrations & local LLM profile",
+          code: `git clone https://github.com/meghrazchi/rudix.git && cd rudix
 cp .env.example .env
-docker compose up -d`,
+make up && make migrate          # API (:8000), Frontend (:3000), Qdrant, MinIO, RabbitMQ, Redis
+make up-observability            # Optional Prometheus (:9090) & Grafana (:3001)
+make up-mcp                      # Optional standalone MCP server (:8010)`,
         },
       },
       {
-        id: "connectors-and-models",
-        eyebrow: "Models & Agents",
-        note: "Bring Your Own Model",
-        heading: "Bring Your Own Model, Agentic Mode & MCP Server",
-        body: "Rudix is OpenAI-compatible out of the box and supports fully local, offline inference via Ollama, vLLM, or LiteLLM for both generation and embeddings. It also includes an MCP server deployment mode and agentic capabilities so external AI tools such as Claude, Cursor, and Antigravity can query organization knowledge safely.",
+        id: "models-and-agents",
+        eyebrow: "Local LLMs, Agents & MCP",
+        note: "OpenAI · Ollama · vLLM · LiteLLM",
+        heading: "100% Offline Local LLMs, Feature-Flagged Agentic Mode & MCP Server",
+        body: "Rudix works with OpenAI out of the box and supports fully air-gapped local inference through any OpenAI-compatible server (Ollama, vLLM, or LiteLLM) for both text generation and vector embeddings. External AI assistants can connect through a standalone read-only MCP profile, while built-in agent runs stay gated behind explicit feature flags.",
         bullets: [
-          "Cloud or air-gapped local LLM support (OpenAI, Ollama, vLLM, LiteLLM)",
-          "Model Context Protocol (MCP) server exposing tools, resources, and prompts",
-          "Agentic retrieval mode with explicit scope boundaries and citation grounding",
-          "Website: getrudix.com · Repository: github.com/meghrazchi/rudix",
+          "First-class local LLM setup: make up-ollama && make pull-local-model routes generation and embeddings locally with zero cloud dependency",
+          "Standalone MCP server profile (make up-mcp on localhost:8010, disabled by default) exposing read-only context tools, resources, and prompts",
+          "Feature-flagged Agentic Mode (FEATURE_ENABLE_AGENTS, POST /api/v1/agent/runs) with explicit scope boundaries and citation grounding",
+          "Native Slack and Microsoft Teams bot interfaces that enforce mapped-user permissions directly inside team channels",
         ],
       },
       {
-        id: "security",
-        eyebrow: "Security",
-        note: "Organization-Scoped RBAC",
-        heading: "Multi-Tenant Security & Access Control",
-        body: "Built for multi-organization deployments from the start. Every protected API route verifies authentication, organization membership, and document ownership before retrieval so context isolation is enforced before prompts ever reach the model.",
+        id: "security-and-ops",
+        eyebrow: "Security, Evals & 12 CI/CD Pipelines",
+        note: "RBAC · RAGAS · Langfuse · Signed Releases",
+        heading: "Multi-Tenant Security, Continuous Accuracy Evals & Automated Delivery",
+        body: "Rudix treats uploaded documents as untrusted input and enforces organization membership and document ownership on every protected route before retrieval. Twelve GitHub Actions workflows enforce OpenAPI type parity, security scans, RAGAS accuracy smoke tests, nightly evaluation gates, and digest-promoted releases.",
         bullets: [
-          "Organization-scoped data isolation and role-based access control (RBAC)",
-          "Permission-aware retrieval across web, Slack, and Microsoft Teams interfaces",
-          "Hardened production posture with rate limits, structured logging, and CI security gates",
-        ],
-      },
-      {
-        id: "observability",
-        eyebrow: "Trust & Observability",
-        note: "Langfuse Tracing",
-        heading: "Trust, Evaluation & Observability",
-        body: "Every response traces back to exact source passages with confidence scoring and source-conflict detection. Built-in Langfuse LLM observability, audit logs, and usage/cost analytics make retrieval quality, latency, and token spend measurable in production.",
-        bullets: [
-          "Source-grounded citations, confidence calibration, and conflict detection",
-          "Langfuse LLM tracing with redaction, sampling, and usage/cost visibility",
-          "Audit trails and operational monitoring across ingestion and query paths",
+          "Organization-scoped data isolation, role-based access control (RBAC), rate limiting, and audit logs covering upload, delete, query, evaluation, and admin actions with sensitive metadata redaction",
+          "Full observability stack: Langfuse LLM tracing (with redaction, sampling, and usage/cost analytics), Prometheus & Grafana dashboards/SLO alerts, and Sentry error tracking",
+          "Continuous quality & accuracy gates: RAGAS evaluation, accuracy-smoke.yml on chat PRs, nightly accuracy-eval.yml, openapi-contract.yml type checks, PostgreSQL test lane, and Playwright E2E",
+          "Hardened delivery: pip-audit, npm audit, Trivy image & filesystem scans, gitleaks secret scanning, Python/TypeScript CodeQL, and signed SBOM-attested images promoted from staging to production without rebuild",
         ],
       },
     ],
     faqs: [
       {
+        question: "How is Rudix different from LangChain or LlamaIndex?",
+        answer:
+          "LangChain and LlamaIndex are libraries you build an application on top of. Rudix is a complete, deployable RAG application—FastAPI backend, Next.js workspace, React Flow Pipeline Explorer, Celery workers, auth, RBAC, observability, and Docker Compose infrastructure—ready to run with make up.",
+      },
+      {
         question: "Can Rudix run 100% offline without OpenAI?",
         answer:
-          "Yes. Rudix supports fully local, offline inference through any OpenAI-compatible server, including Ollama, vLLM, and LiteLLM, for both text generation and vector embeddings.",
+          "Yes. Rudix supports fully local, offline inference through any OpenAI-compatible server—including Ollama (make up-ollama), vLLM, and LiteLLM—for both generation and vector embeddings, with no cloud dependency required.",
       },
       {
-        question: "Which knowledge sources and document formats does Rudix support?",
+        question: "What is the RAG Pipeline Explorer UI?",
         answer:
-          "Rudix supports syncing knowledge from Google Drive, Notion, and Confluence as well as direct uploads of PDF, DOCX, and TXT files with OCR and multilingual handling.",
+          "Available at /rag-pipeline, the React Flow Pipeline Explorer visualizes every ingestion and query stage (Upload, Extract, Chunk, Embed, Upsert, Retrieve, Rerank, LLM) with live node statuses, inputs, outputs, metrics, and logs so operators can debug runs without grepping raw backend logs.",
       },
       {
-        question: "How does Rudix prevent hallucinations?",
+        question: "How does Rudix prevent hallucinations and verify accuracy?",
         answer:
-          "Rudix runs deterministic vector retrieval before generation and grounds answers strictly in retrieved passages, exposing exact source citations, confidence calibration, and source-conflict detection.",
+          "Rudix runs deterministic Qdrant retrieval and chunk reranking before generation, grounds answers strictly in retrieved passages with inline citations, confidence calibration, and source-conflict checks, and runs automated RAGAS accuracy smoke tests on PRs plus nightly evaluation gates.",
       },
       {
-        question: "Does Rudix support multi-tenant teams and Slack or Microsoft Teams?",
+        question: "Does Rudix support multi-tenant teams, Slack/Teams, and MCP?",
         answer:
-          "Yes. Rudix is organization-scoped by design with role-based access control (RBAC) and native Slack and Microsoft Teams bot interfaces that enforce mapped-user permissions.",
+          "Yes. Rudix is organization-scoped by design with RBAC, native Slack and Microsoft Teams bots enforcing mapped-user permissions, an optional standalone read-only MCP server profile (make up-mcp on port 8010), and audit logs with sensitive metadata redaction.",
       },
       {
-        question: "How is Rudix monitored in production?",
+        question: "What license does Rudix use?",
         answer:
-          "Rudix integrates Langfuse LLM observability with trace redaction, sampling, audit logs, and usage/cost analytics across both document ingestion and query pipelines.",
+          "Rudix is source-available under the PolyForm Noncommercial License 1.0.0—free to use, modify, and self-host for noncommercial purposes, with commercial licensing available separately.",
       },
     ],
   },
